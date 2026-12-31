@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { documents } from '../data/site';
+---
+<Base title="Certificates and PAIA, Ican" description="Our certificates, and the manuals and forms for requesting information from us.">
+  <section class="hero on-black" data-tone="dark"><div class="wrap grid">
+    <h1 class="t-display">Certificates and PAIA</h1>
+    <p class="intro t-title">Our certificates, and the manuals and forms for requesting information from us.</p>
+  </div></section>
+  <div class="on-white section docs" data-tone="light">
+    <section class="wrap split"><h2 class="t-heading">Certificates</h2>
+      <ul>{documents.certificates.map((d) => <li><div><h3 class="t-title">{d.name}</h3><p class="t-body muted">{d.text}</p></div>
+        {d.file ? <a class="link" href={d.file} download aria-label={`Download ${d.name}, PDF`}>Download PDF <Arrow kind="down" /></a> : <a class="link" href={`/contact?ask=${d.ask}`} aria-label={`Ask for ${d.name}`}>Ask for a copy <Arrow /></a>}</li>)}</ul>
+    </section>
+    <section class="wrap split" id="paia"><div><h2 class="t-heading">PAIA</h2><p class="t-title about">The Promotion of Access to Information Act lets people ask for records we hold.</p></div>
+      <ul>{documents.paia.map((d) => <li><div><h3 class="t-title">{d.name}</h3><p class="t-body muted">{d.text}</p></div><a class="link" href={d.file} download aria-label={`Download ${d.name}, PDF`}>Download PDF <Arrow kind="down" /></a></li>)}</ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .docs { display: grid; gap: 96px; padding-bottom: 120px; grid-template-columns: minmax(0, 1fr); }
+  .docs .wrap { width: 100%; }
+  .about { margin-top: 22px; max-width: 340px; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; border-top: 1px solid var(--line-light); padding: 24px 0; }
+  li:last-child { border-bottom: 1px solid var(--line-light); }
+  li p { margin-top: 4px; }
+  li .link { flex: none; }
+  @media (max-width: 1099px) { .about { max-width: 480px; margin-top: 12px; } .docs { gap: 72px; } }
+  @media (max-width: 599px) { li { flex-direction: column; align-items: flex-start; } }
+</style>

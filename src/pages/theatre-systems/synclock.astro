@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import Device from '../../components/Device.astro';
+import Specs from '../../components/Specs.astro';
+import Pic from '../../components/Pic.astro';
+import { theatreProducts } from '../../data/products';
+const product = theatreProducts.find((p) => p.id === 'synclock')!;
+const versions = [
+  { name: 'Large format', image: 'synclock-large', text: '24 to 75 inch, for larger spaces such as a reception.' },
+  { name: 'Ward', image: 'synclock-ward', text: '7 inch, for wards and waiting areas.' },
+  { name: 'Call', image: 'synclock-call', text: '7 inch. Also shows calls from the Alex DCP for the next patient, soil and tearoom.' },
+];
+---
+<Base title="SynClock, Ican" description="Synchronised wall clocks that show the time, date, location and temperature.">
+  <ProductHero name="SynClock" intro="Synchronised wall clocks that show the time, date, location and temperature." />
+  <Device drawing="synclock" label="Line drawing of a SynClock wall clock" box={[0, 0, 560]} photo="synclock" alt="SynClock mounted on a wall"
+    notes={[{ text: 'Synchronised time', y: 321 }, { text: 'Date, location and temperature', y: 409 }, { text: 'Mounts on the wall', y: 531 }]} />
+  <Specs product={product} rows={[
+    ['Shows', 'Time, date, location and temperature'], ['Large format', '24 to 75 inch'], ['Ward', '7 inch'],
+    ['Call', '7 inch, with theatre calls'], ['Works with', 'Alex DCP, which sends calls to SynClock Call'],
+  ]} />
+  <section class="section on-grey versions" data-tone="light"><div class="wrap">
+    <h2 class="label">Versions</h2>
+    <div class="three">
+      {versions.map((v) => <figure><Pic name={v.image} alt={`SynClock ${v.name}`} ratio="424/304" sizes="(min-width: 700px) 31vw, 100vw" /><figcaption><h3 class="t-title">{v.name}</h3><p class="t-body-small muted">{v.text}</p></figcaption></figure>)}
+    </div>
+  </div></section>
+</Base>
+<style>
+  .versions { padding-bottom: 92px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 44px; margin-top: 37px; }
+  figcaption { padding-top: 18px; } figcaption p { margin-top: 4px; max-width: 400px; }
+  @media (max-width: 1099px) { .three { column-gap: 20px; } }
+  @media (max-width: 699px) { .three { grid-template-columns: 1fr; } }
+</style>

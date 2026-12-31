@@ -1,0 +1,24 @@
+---
+/** Labelled line drawing beside a photo. Positions are percentages of the 780 x 760 drawing area in Figma. */
+import Drawing from './Drawing.astro';
+import Pic from './Pic.astro';
+interface Props { drawing: string; label: string; box: [number, number, number]; notes: { text: string; y: number }[]; photo: string; alt: string }
+const { drawing, label, box, notes, photo, alt } = Astro.props;
+const [x, y, w] = box.map((v, i) => `${(v / (i === 1 ? 760 : 780)) * 100}%`);
+---
+<section class="device on-black" data-tone="dark">
+  <div class="area">
+    <Drawing name={drawing} label={label} class="device-art" />
+    {notes.map((n) => <p class="t-label" style={`top:${(n.y / 760) * 100}%`}>{n.text}</p>)}
+  </div>
+  <Pic name={photo} alt={alt} sizes="(min-width: 900px) 46vw, 100vw" class="device-photo" />
+</section>
+<style define:vars={{ x, y, w }}>
+  .device { display: grid; grid-template-columns: minmax(0, 780fr) minmax(0, 660fr); }
+  .area { position: relative; aspect-ratio: 780 / 760; }
+  .area :global(.device-art) { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
+  .area p { position: absolute; left: 70.25%; right: 8px; max-width: 220px; transform: translateY(-9.5px); margin-top: 9.5px; }
+  .device :global(.device-photo) { height: 100%; }
+  @media (max-width: 899px) { .device { grid-template-columns: 1fr; } .device :global(.device-photo) { aspect-ratio: 1; height: auto; } }
+  @media (max-width: 599px) { .area p { font: 500 13px/16px var(--font); } }
+</style>

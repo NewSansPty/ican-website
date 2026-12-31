@@ -1,0 +1,18 @@
+---
+import Actions from './Actions.astro';
+import type { Product } from '../data/products';
+interface Props { rows: [string, string][]; product: Product }
+const { rows, product } = Astro.props;
+---
+<section class="specs section on-white" data-tone="light"><div class="wrap split">
+  <h2 class="label">Specification</h2>
+  <div>
+    <dl class="facts t-title">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <Actions product={product} specLabel={product.specSheet ? 'Download spec sheet (PDF)' : 'Ask for the spec sheet (PDF)'} />
+  </div>
+</div></section>
+<style>
+  .specs { padding-bottom: 96px; }
+  .label { align-self: start; }
+  .specs :global(.actions) { margin-top: 39px; }
+</style>

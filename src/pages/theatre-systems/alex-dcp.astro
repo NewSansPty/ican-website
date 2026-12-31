@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import Device from '../../components/Device.astro';
+import Specs from '../../components/Specs.astro';
+import Pic from '../../components/Pic.astro';
+import { theatreProducts } from '../../data/products';
+const product = theatreProducts.find((p) => p.id === 'alex-dcp')!;
+---
+<Base title="Alex DCP, Ican" description="A theatre control panel with a 32 inch touch screen and a built-in digital clock.">
+  <ProductHero name="Alex DCP" intro="A theatre control panel with a 32 inch touch screen and a built-in digital clock." />
+  <Device drawing="alex" label="Line drawing of the Alex DCP" box={[40, 74, 500]} photo="alex-surface" alt="Alex DCP, surface mount version"
+    notes={[{ text: 'Integrated digital clock', y: 150 }, { text: '32 inch touch screen', y: 289 }, { text: 'Gas and electrical sockets, surface mount version', y: 520 }]} />
+  <Specs product={product} rows={[
+    ['Screen', '32 inch touch screen'], ['Clock', 'Digital, built in'], ['Mounting', 'Recessed or surface mount'],
+    ['Sockets', 'Gas and electrical, on the surface mount version'], ['Works with', 'SynClock Call: next patient, soil, tearoom'],
+  ]} />
+  <section class="section on-grey mounting" data-tone="light"><div class="wrap">
+    <h2 class="label">Mounting</h2>
+    <div class="two">
+      <figure><Pic name="alex-recessed" alt="Alex DCP recessed in a theatre wall" ratio="670/480" sizes="(min-width: 700px) 48vw, 100vw" /><figcaption><h3 class="t-title">Recessed</h3><p class="t-body-small muted">Sits flush in the theatre wall.</p></figcaption></figure>
+      <figure><Pic name="alex-surface" alt="Alex DCP fixed to the surface of a theatre wall" ratio="670/480" sizes="(min-width: 700px) 48vw, 100vw" /><figcaption><h3 class="t-title">Surface mount</h3><p class="t-body-small muted">Fixed to the wall. This version has gas and electrical sockets.</p></figcaption></figure>
+    </div>
+  </div></section>
+</Base>
+<style>
+  .mounting { padding-bottom: 92px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; margin-top: 37px; }
+  figcaption { padding-top: 18px; } figcaption p { margin-top: 4px; }
+  @media (max-width: 699px) { .two { grid-template-columns: 1fr; } }
+</style>

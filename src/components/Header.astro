@@ -1,0 +1,62 @@
+---
+import { nav, contact } from '../data/site';
+import Arrow from './Arrow.astro';
+import Logo from './Logo.astro';
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
+const here = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="header">
+  <a class="brand" href="/" aria-label="Ican, home" data-brand>
+    <span class="brand-dark"><Logo /></span>
+    <span class="brand-light" aria-hidden="true"><Logo /></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      {nav.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : here(n.href) ? 'true' : undefined}>{n.label}</a></li>)}
+    </ul>
+    <a class="btn btn-tinted btn-tile" href="/contact" aria-current={here('/contact') ? 'page' : undefined}>Contact us <i class="tile"><Arrow /></i></a>
+  </nav>
+  <button class="burger" aria-expanded="false" aria-controls="menu" data-burger><span data-burger-label>Menu</span><i class="tile" aria-hidden="true"><b></b><b></b></i></button>
+</header>
+<div class="menu" id="menu" hidden data-menu data-lenis-prevent>
+  <nav aria-label="Menu">
+    <ul>
+      {[...nav, { label: 'Contact us', href: '/contact' }].map((n) => <li><a class="t-heading" href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}<Arrow /></a></li>)}
+    </ul>
+  </nav>
+  <p class="t-label"><a href={contact.phoneHref}>{contact.phone}</a><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+</div>
+<style>
+  .header { position: fixed; z-index: 50; inset: 0 0 auto; height: 0; }
+  .brand { position: absolute; left: max(var(--margin), calc((100vw - 1840px) / 2 + var(--margin))); top: 34px; width: 81px; height: 28px; z-index: 2; }
+  .brand::before { content: ''; position: absolute; inset: -10px; }
+  .brand span { position: absolute; inset: 0; }
+  .brand-dark { color: var(--black); }
+  .brand-light { color: var(--white); }
+  .brand span :global(svg) { width: 100%; height: 100%; }
+  html:not(.js) .brand-light { display: none; }
+  .nav { position: absolute; top: 20px; right: max(var(--margin), calc((100vw - 1840px) / 2 + var(--margin))); display: flex; gap: 4px; padding: 4px; border-radius: 54px; background: var(--black); color: var(--white); }
+  .nav ul { display: flex; gap: 4px; }
+  .nav li a { display: flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 24px; font: var(--label); letter-spacing: -0.012em; transition: background-color 0.2s; }
+  .nav li a[aria-current]::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 8px; }
+  @media (hover: hover) { .nav li a:hover { background: var(--grey-700); } }
+  .nav a:focus-visible { outline-offset: -3px; }
+  .burger { display: none; position: absolute; z-index: 2; top: 20px; right: var(--margin); height: 56px; padding: 0 8px 0 24px; border-radius: 54px; background: var(--black); color: var(--white); font: var(--label); align-items: center; gap: 16px; }
+  .burger:focus-visible { outline-color: var(--red); }
+  .burger .tile { position: relative; }
+  .burger b { position: absolute; left: 13px; width: 14px; height: 1.3px; background: currentColor; transition: transform 0.35s var(--ease); }
+  .burger b:first-child { transform: translateY(-3px); }
+  .burger b:last-child { transform: translateY(3px); }
+  .burger[aria-expanded='true'] b:first-child { transform: rotate(45deg); }
+  .burger[aria-expanded='true'] b:last-child { transform: rotate(-45deg); }
+  .menu { position: fixed; inset: 0; z-index: 40; background: var(--grey-800); color: var(--white); padding: 128px var(--margin) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; overflow-y: auto; }
+  .menu li + li { border-top: 1px solid var(--line-dark); }
+  .menu li a { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .menu li a[aria-current]::before { content: ''; order: 2; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-right: 2px; }
+  .menu li a[aria-current] :global(.arrow) { display: none; }
+  .menu li :global(.arrow) { width: 22px; height: 22px; }
+  .menu p { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+  @media (max-width: 899px) { .nav { display: none; } .burger { display: inline-flex; } }
+  @media (max-width: 699px) { .brand { top: 30px; } .burger, .nav { top: 16px; } }
+  @media (min-width: 900px) { .menu { display: none; } }
+</style>

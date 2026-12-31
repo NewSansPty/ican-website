@@ -1,0 +1,11 @@
+---
+/** Enquire (black button) and Spec sheet (quiet link), as on Theatre systems. */
+import Arrow from './Arrow.astro';
+import { enquireHref, specSheetHref, type Product } from '../data/products';
+interface Props { product: Product; specLabel?: string }
+const { product, specLabel = 'Spec sheet' } = Astro.props;
+---
+<div class="actions">
+  <a class="btn btn-black" href={enquireHref(product.id)} aria-label={`Enquire about ${product.name}`}>Enquire <Arrow /></a>
+  <a class="link" href={specSheetHref(product)} download={product.specSheet ? '' : undefined} aria-label={`${specLabel}, ${product.name}`}>{specLabel} <Arrow kind="down" /></a>
+</div>

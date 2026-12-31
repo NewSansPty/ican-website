@@ -1,0 +1,14 @@
+---
+import Arrow from './Arrow.astro';
+interface Props { name: string; intro: string }
+const { name, intro } = Astro.props;
+---
+<section class="hero product-hero on-white" data-tone="light"><div class="wrap">
+  <a class="back" href="/theatre-systems" aria-label="Back to Theatre systems"><i><Arrow kind="back" /></i>Theatre systems</a>
+  <div class="grid"><h1 class="t-display">{name}</h1><p class="intro t-title">{intro}</p></div>
+</div></section>
+<style>
+  .product-hero { padding-top: 136px; }
+  .grid { margin-top: 24px; }
+  @media (max-width: 899px) { .product-hero { padding-top: 112px; } }
+</style>

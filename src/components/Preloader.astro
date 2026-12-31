@@ -1,0 +1,18 @@
+---
+/** Plays once per visit, on the first page only. See scripts/preloader.ts. */
+import Logo from './Logo.astro';
+---
+<div class="preloader" data-preloader aria-hidden="true">
+  <div class="mover" data-mover><span class="ghost"><Logo /></span><span class="fill" data-fill><Logo /></span></div>
+</div>
+<style is:global>
+  .preloader { display: none; position: fixed; inset: 0; z-index: 100; background: var(--grey-800); }
+  .preload .preloader { display: block; }
+  .preload body { overflow: hidden; }
+  .preloader .mover { position: absolute; top: 34px; left: max(var(--margin), calc((100vw - 1840px) / 2 + var(--margin))); width: 81px; height: 28px; transform-origin: 0 0; }
+  .preloader .mover span { position: absolute; inset: 0; }
+  .preloader svg { width: 100%; height: 100%; }
+  .preloader .ghost { color: var(--grey-700); }
+  .preloader .fill { color: var(--white); clip-path: inset(100% 0 0 0); }
+  @media (max-width: 699px) { .preloader .mover { top: 30px; } }
+</style>

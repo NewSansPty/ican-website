@@ -1,0 +1,12 @@
+---
+/** Inlines a line drawing from src/assets/svg so that it can be animated later. */
+interface Props { name: string; class?: string; label?: string }
+const { name, class: cls, label } = Astro.props;
+const files = import.meta.glob<string>('../assets/svg/*.svg', { eager: true, query: '?raw', import: 'default' });
+let svg = files[`../assets/svg/${name}.svg`];
+if (!svg) throw new Error(`No drawing called ${name}.svg in src/assets/svg`);
+// Keep ids unique when several drawings share a page.
+svg = svg.replace(/id="([^"]+)"/g, `id="${name}-$1"`).replace(/url\(#([^)]+)\)/g, `url(#${name}-$1)`).replace(/(xlink:)?href="#([^"]+)"/g, `$1href="#${name}-$2"`);
+---
+<div class:list={['drawing', cls]} data-drawing={name} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} set:html={svg} />
+<style is:global>.drawing svg { width: 100%; height: auto; overflow: visible; }</style>

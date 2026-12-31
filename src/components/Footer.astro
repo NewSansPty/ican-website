@@ -1,0 +1,95 @@
+---
+import { nav, contact } from '../data/site';
+import Arrow from './Arrow.astro';
+import Drawing from './Drawing.astro';
+import Logo from './Logo.astro';
+interface Props { variant?: 'default' | 'contact' }
+const { variant = 'default' } = Astro.props;
+---
+<footer class="footer" data-footer data-tone="dark">
+  <div class="wrap">
+    <div class="top">
+      <div class="cta">
+        {variant === 'default' ? (
+          <>
+            <p class="t-heading">Get in touch.<br /><span class="dim">We’d love to hear from you.</span></p>
+            <a class="btn btn-white btn-tile" href="/contact">Send a message <i class="tile"><Arrow /></i></a>
+          </>
+        ) : (
+          <a class="big-logo" href="/" aria-label="Ican, home"><Logo /></a>
+        )}
+        <div class="details">
+          <p class="t-label">
+            <a class="flink" href={contact.phoneHref}>{contact.phone}<Arrow /></a>
+            <a class="flink" href={`mailto:${contact.email}`}>{contact.email}<Arrow /></a>
+          </p>
+          <a class="flink address t-body-small dim" href={contact.mapHref} target="_blank" rel="noopener"><span>{contact.address}</span><Arrow kind="out" /><span class="vh"> (opens Google Maps)</span></a>
+        </div>
+      </div>
+      <nav class="main-links t-lead" aria-label="Footer">
+        {[...nav, { label: 'Contact us', href: '/contact' }].map((n) => <a class="flink" href={n.href}>{n.label}<Arrow /></a>)}
+      </nav>
+      <div class="small-links t-label">
+        <a class="flink" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn<Arrow kind="out" /></a>
+        <a class="flink" href="/certificates">Certificates<Arrow /></a>
+        <a class="flink" href="/certificates#paia">PAIA manuals and forms<Arrow /></a>
+      </div>
+    </div>
+    <div class="marks t-caption">
+      <div><Drawing name="sancert" class="mark" /><p>ISO 13485:2016<br /><span class="dim">SANCERT certified</span></p></div>
+      <div><Drawing name="bbbee" class="mark" /><p>B-BBEE<br /><span class="dim">Level 2</span></p></div>
+      <div><Drawing name="barco" class="mark mark-barco" /><p>Barco<br /><span class="dim">Gold Partner</span></p></div>
+      <p class="clock"><span>Cape Town</span><br /><time class="dim" data-clock>SAST</time></p>
+    </div>
+    <p class="legal t-caption dim">© <span data-year>{new Date().getFullYear()}</span> Ican. All rights reserved.</p>
+  </div>
+  <canvas class="dots" data-dots aria-hidden="true"></canvas>
+</footer>
+<style>
+  .footer { background: var(--black); color: var(--white); position: relative; z-index: 0; overflow: hidden; }
+  .footer.is-revealed { position: sticky; bottom: 0; }
+  .wrap { padding-top: 72px; position: relative; z-index: 1; pointer-events: none; }
+  .wrap :global(a) { pointer-events: auto; }
+  .top { display: grid; grid-template-columns: 690px 406px 1fr; min-height: 428px; padding-bottom: 60px; }
+  .cta .btn { margin-top: 32px; }
+  .big-logo { display: block; width: 160px; height: 55.5px; margin-top: 4px; }
+  .big-logo :global(svg) { width: 100%; height: 100%; }
+  .details { display: flex; gap: 40px; margin-top: 50px; }
+  .details p { display: grid; gap: 4px; align-content: start; width: 224px; padding-top: 2px; }
+  .address { max-width: 336px; }
+  .main-links { display: grid; gap: 16px; align-content: start; justify-items: start; padding-top: 4px; }
+  .small-links { display: grid; gap: 14px; align-content: start; justify-items: start; padding-top: 10px; }
+  .flink { position: relative; display: inline-block; }
+  .flink::before { content: ''; position: absolute; inset: -7px 0; }
+  .flink :global(.arrow) { position: absolute; left: calc(100% + 10px); top: 50%; margin-top: -7px; opacity: 0; transition: opacity 0.2s; }
+  .main-links :global(.arrow) { width: 20px; height: 20px; margin-top: -9px; }
+  .address :global(.arrow) { position: static; display: inline-block; vertical-align: -2px; margin: 0 0 0 8px; }
+  .address:hover, .address:focus-visible { color: var(--white); }
+  .address { transition: color 0.2s; }
+  @media (hover: hover) { .flink:hover :global(.arrow) { opacity: 1; } }
+  .flink:focus-visible :global(.arrow) { opacity: 1; }
+  .marks { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding-bottom: 30px; border-bottom: 1px solid var(--line-dark); }
+  .marks > div { display: flex; align-items: center; gap: 14px; }
+  .marks :global(.mark) { width: 48px; }
+  .marks :global(.mark-barco) { width: 76px; }
+  .clock { margin-left: auto; position: relative; width: 247px; }
+  .clock::before { content: ''; position: absolute; left: -17px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+  .clock time { font-variant-numeric: tabular-nums; }
+  .legal { padding: 19px 0 0; }
+  .dots { width: 100%; height: 189px; margin-top: -40px; }
+  @media (max-width: 1379px) { .top { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 2.4fr); column-gap: 24px; } .details { flex-wrap: wrap; gap: 20px 32px; } .clock { width: auto; } }
+  @media (max-width: 899px) {
+    .top { grid-template-columns: 1fr 1fr; row-gap: 56px; padding-bottom: 64px; }
+    .cta { grid-column: 1 / -1; }
+  }
+  @media (max-width: 699px) {
+    .wrap { padding-top: 56px; }
+    .top { grid-template-columns: 1fr; row-gap: 48px; }
+    .details p { width: auto; gap: 14px; }
+    .small-links { gap: 20px; }
+    .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .clock { margin-left: 17px; }
+    .address :global(.arrow) { opacity: 1; }
+    .dots { height: 169px; margin-top: -20px; }
+  }
+</style>
