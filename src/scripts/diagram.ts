@@ -2,20 +2,20 @@ import { gsap } from 'gsap';
 import { openDrawing, RED } from './drawing';
 
 type Area = [number, number, number, number];
-interface Device { area: Area; dot: SVGPathElement; route: string; answer: () => gsap.core.Timeline }
+interface Device { dot: SVGPathElement; route: string; answer: () => gsap.core.Timeline }
 
 const SPEED = 560; // Drawing units per second. The drawing is 1017 wide.
 const START = 'M404.5 424V440H';
 
 /**
  * Home: a key lights up on the control panel, a signal runs along the red cable and each
- * device answers. A click on a device sends it a signal again; the panel sends one to all three.
+ * device answers. It plays once.
  * Returns the function that waits for the visitor to reach the drawing.
  */
 export function initDiagram() {
   const art = openDrawing('theatre');
   if (!art) return;
-  const { svg, starts, inside, square, bright, light, beat, settle, add } = art;
+  const { svg, starts, square, bright, light, beat, settle, add } = art;
   const [clockDot, panelDot, screenDot, remoteDot] = art.dots;
   const trace = starts('M742.5 165');
   const key = starts('M397.3 214');
@@ -33,21 +33,13 @@ export function initDiagram() {
   // The clock waits at a quarter to four, then the signal sets it to the time in the drawing.
   gsap.set(minute, { rotation: -90, svgOrigin: '126.5 234' });
   gsap.set(hour, { rotation: -7.5, svgOrigin: '126.5 234' });
-  let late = true;
 
   const clock: Device = {
-    area: clockArea, dot: clockDot, route: `${START}126.5V324`,
-    answer() {
-      const t = light(gsap.timeline(), clockLines);
-      // Later signals only nudge the hands, so that they never jump.
-      if (!late) t.to(minute, { rotation: -18, svgOrigin: '126.5 234', duration: 0.5, ease: 'power2.inOut' }, 0).to(hour, { rotation: -1.5, svgOrigin: '126.5 234', duration: 0.5, ease: 'power2.inOut' }, 0);
-      t.to([minute, hour], { rotation: 0, duration: late ? 1.4 : 0.8, ease: 'power2.inOut' }, late ? 0 : 0.5);
-      late = false;
-      return t;
-    },
+    dot: clockDot, route: `${START}126.5V324`,
+    answer: () => light(gsap.timeline(), clockLines).to([minute, hour], { rotation: 0, duration: 1.4, ease: 'power2.inOut' }, 0),
   };
   const screen: Device = {
-    area: screenArea, dot: screenDot, route: `${START}732.5V372`,
+    dot: screenDot, route: `${START}732.5V372`,
     answer() {
       const t = light(gsap.timeline(), screenLines);
       light(t, [trace], { hold: 1.5 });
@@ -57,17 +49,15 @@ export function initDiagram() {
     },
   };
   const remote: Device = {
-    area: remoteArea, dot: remoteDot, route: `${START}960.5V328`,
+    dot: remoteDot, route: `${START}960.5V328`,
     answer: () => light(light(gsap.timeline(), remoteLines), keys, { hold: 0.12, stagger: 0.07, out: 0.5 }),
   };
 
   const dotLayer = panelDot.parentNode!.parentNode!;
-  let playing: gsap.core.Timeline | undefined;
-  const send = (to: Device[]) => {
-    if (playing?.isActive()) return;
-    const t = (playing = gsap.timeline({ onComplete: () => settle(late ? art.dots : [...art.dots, minute, hour]) }));
+  const play = () => {
+    const t = gsap.timeline({ onComplete: () => settle([...art.dots, minute, hour]) });
     light(t, [key], { hold: 0.35 }).add(beat(panelDot), 0.15);
-    for (const d of to) {
+    for (const d of [clock, screen, remote]) {
       // 1.5px on every screen, although the drawing itself is scaled.
       const pulse = add(d.route, { stroke: RED, 'stroke-width': String(Math.min(7, (1.5 * 1017) / (svg.clientWidth || 1017))) }, dotLayer, dotLayer.parentNode!);
       const length = pulse.getTotalLength();
@@ -81,8 +71,5 @@ export function initDiagram() {
     }
   };
 
-  const everyone = [clock, screen, remote];
-  art.onClick([286, 15, 237, 410], () => send(everyone));
-  everyone.forEach((d) => art.onClick(d.area, () => send([d])));
-  return () => art.whenReached(() => send(everyone));
+  return () => art.whenReached(play);
 }

@@ -55,17 +55,6 @@ export function openDrawing(name: string) {
     return p;
   };
 
-  /** An invisible area over a part of the drawing that plays it again. */
-  const onClick = (area: Area, play: () => void) => {
-    const hit = document.createElementNS(NS, 'rect');
-    ['x', 'y', 'width', 'height'].forEach((k, i) => hit.setAttribute(k, String(area[i])));
-    hit.setAttribute('fill', 'transparent');
-    hit.style.cursor = 'pointer';
-    hit.style.setProperty('-webkit-tap-highlight-color', 'transparent');
-    hit.addEventListener('click', play);
-    svg.append(hit);
-  };
-
   /** Plays once, a moment after three quarters of the drawing has come into view. */
   const whenReached = (play: () => void) => {
     const io = new IntersectionObserver(([e]) => {
@@ -76,5 +65,5 @@ export function openDrawing(name: string) {
     io.observe(art);
   };
 
-  return { svg, dots, box, starts, inside, square, bright, light, beat, settle, add, onClick, whenReached };
+  return { svg, dots, box, starts, square, bright, light, beat, settle, add, whenReached };
 }

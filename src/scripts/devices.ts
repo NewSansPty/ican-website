@@ -3,16 +3,12 @@ import { openDrawing } from './drawing';
 
 type Area = [number, number, number, number];
 
-/** Plays the parts of a drawing one after the other, or one part again after a click. */
-function inTurn(art: NonNullable<ReturnType<typeof openDrawing>>, parts: { area: Area; dot: SVGPathElement; answer: () => gsap.core.Timeline }[], done: () => void) {
-  let playing: gsap.core.Timeline | undefined;
-  const play = (some: typeof parts) => {
-    if (playing?.isActive()) return;
-    playing = gsap.timeline({ onComplete: () => { art.settle(art.dots); done(); } });
-    some.forEach((p, i) => playing!.add(art.beat(p.dot), i * 1.25).add(p.answer(), i * 1.25 + 0.1));
-  };
-  parts.forEach((p) => art.onClick(p.area, () => play([p])));
-  return () => art.whenReached(() => play(parts));
+/** Plays the parts of a drawing once, one after the other. */
+function inTurn(art: NonNullable<ReturnType<typeof openDrawing>>, parts: { dot: SVGPathElement; answer: () => gsap.core.Timeline }[], done: () => void) {
+  return () => art.whenReached(() => {
+    const t = gsap.timeline({ onComplete: () => { art.settle(art.dots); done(); } });
+    parts.forEach((p, i) => t.add(art.beat(p.dot), i * 1.25).add(p.answer(), i * 1.25 + 0.1));
+  });
 }
 
 /** Alex DCP: the clock sets itself, a touch spreads over the keys, the sockets light up in a row. */
@@ -35,28 +31,21 @@ function alex() {
 
   gsap.set(minute, { rotation: -90, svgOrigin: centre });
   gsap.set(hour, { rotation: -7.5, svgOrigin: centre });
-  let late = true;
 
   return inTurn(art, [
     {
-      area: clockArea, dot: art.dots[0],
-      answer() {
-        const t = light(gsap.timeline(), clockLines);
-        if (!late) t.to(minute, { rotation: -18, svgOrigin: centre, duration: 0.5, ease: 'power2.inOut' }, 0).to(hour, { rotation: -1.5, svgOrigin: centre, duration: 0.5, ease: 'power2.inOut' }, 0);
-        t.to([minute, hour], { rotation: 0, duration: late ? 1.4 : 0.8, ease: 'power2.inOut' }, late ? 0 : 0.5);
-        late = false;
-        return t;
-      },
+      dot: art.dots[0],
+      answer: () => light(gsap.timeline(), clockLines).to([minute, hour], { rotation: 0, duration: 1.4, ease: 'power2.inOut' }, 0),
     },
     {
-      area: screenArea, dot: art.dots[1],
+      dot: art.dots[1],
       answer: () => light(light(gsap.timeline(), screenLines), keys, { at: 0.15, hold: 0.1, out: 0.6, stagger: (_, p) => { const [x, y] = middle(p); return Math.hypot(x - tx, y - ty) * 0.0045; } }),
     },
     {
-      area: socketArea, dot: art.dots[2],
+      dot: art.dots[2],
       answer: () => light(gsap.timeline(), sockets, { hold: 0.45, stagger: (_, p) => Math.floor((middle(p)[0] - 34) / 74) * 0.16 }),
     },
-  ], () => { if (!late) art.settle([minute, hour]); });
+  ], () => art.settle([minute, hour]));
 }
 
 /** SynClock: light runs round the dial as the hands move to the time, then the date lines, then the case. */
@@ -74,38 +63,29 @@ function synclock() {
 
   // Both hands are one line in the drawing. Two lines stand in for it while they move.
   const pair = ['M310 360L324 326', 'M310 360L292 376'].map((d) => add(d, { stroke: '#7A7A7A', 'stroke-width': '1.5' }, hands, layer));
-  const swap = (moving: boolean) => {
-    hands.style.display = moving ? 'none' : '';
-    pair.forEach((p) => { p.style.display = moving ? '' : 'none'; });
-    if (!moving) hands.removeAttribute('style');
-  };
+  hands.style.display = 'none';
   const [minute, hour] = pair;
   gsap.set(minute, { rotation: -90, svgOrigin: centre });
   gsap.set(hour, { rotation: -7.5, svgOrigin: centre });
-  swap(true);
-  let late = true;
 
   return inTurn(art, [
     {
-      area: [259, 309, 102, 102], dot: art.dots[0],
+      dot: art.dots[0],
       answer() {
-        const t = light(gsap.timeline({ onStart: () => swap(true) }), [dial], { hold: 1.1 });
-        const long = late ? 1.5 : 0.8;
-        if (!late) t.to(minute, { rotation: -18, svgOrigin: centre, duration: 0.5, ease: 'power2.inOut' }, 0).to(hour, { rotation: -1.5, svgOrigin: centre, duration: 0.5, ease: 'power2.inOut' }, 0);
-        t.to(pair, { rotation: 0, duration: long, ease: 'power2.inOut' }, late ? 0 : 0.5);
+        const t = light(gsap.timeline(), [dial], { hold: 1.1 });
+        t.to(pair, { rotation: 0, duration: 1.5, ease: 'power2.inOut' }, 0);
         t.to(pair, { attr: { stroke: '#C4C4C4' }, duration: 0.35 }, 0).to(pair, { attr: { stroke: '#7A7A7A' }, duration: 0.9, ease: 'power1.inOut' }, 1.45);
         // The marks are one line too: a copy of each runs clockwise from twelve.
         const marks = ticks.getAttribute('d')!.split('M').slice(1);
         const run = [...marks.slice(9), ...marks.slice(0, 9)].map((d) => add(`M${d}`, { stroke: '#C4C4C4', opacity: '0' }, hands, layer));
         t.to(run, { attr: { opacity: 1 }, duration: 0.2, stagger: 0.1 }, 0.1)
           .to(run, { attr: { opacity: 0 }, duration: 0.7, stagger: 0.1, onComplete: () => run.forEach((p) => p.remove()) }, 0.5);
-        late = false;
         return t;
       },
     },
-    { area: [140, 318, 110, 110], dot: art.dots[1], answer: () => light(gsap.timeline(), details, { hold: 0.5, stagger: 0.22 }) },
-    { area: [40, 511, 420, 99], dot: art.dots[2], answer: () => light(gsap.timeline(), wall, { hold: 0.6, stagger: 0.12 }) },
-  ], () => { if (!late) swap(false); });
+    { dot: art.dots[1], answer: () => light(gsap.timeline(), details, { hold: 0.5, stagger: 0.22 }) },
+    { dot: art.dots[2], answer: () => light(gsap.timeline(), wall, { hold: 0.6, stagger: 0.12 }) },
+  ], () => { hands.removeAttribute('style'); pair.forEach((p) => p.remove()); });
 }
 
 /** Returns the functions that wait for the visitor to reach each drawing. */
