@@ -27,7 +27,7 @@
   /* Where the large footer links start, measured from the left margin. The FAQ questions use it too. */
   --links-at: 690px;
   /* Where the first word of the menu starts, measured from the right margin. scripts/header.ts keeps it exact. */
-  --menu-at: 628px;
+  --menu-at: 670px;
 }
 @media (max-width: 1379px) { :root { --links-at: calc((100% - 48px) * 6 / 11.4 + 24px); } }
 @media (max-width: 1099px) {

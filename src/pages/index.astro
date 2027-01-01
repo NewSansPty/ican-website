@@ -77,7 +77,7 @@ const steps: { icon: Icon; title: string; text: string }[] = [
 <style>
   .home-hero { padding-top: 146px; }
   /* The long title gives the intro room to line up with the menu on a laptop. */
-  @media (min-width: 1200px) and (max-width: 1399px) { .home-hero h1 { font-size: 58px; } }
+  @media (min-width: 1200px) { .home-hero h1 { font-size: clamp(54px, calc(54px + (100vw - 1360px) / 14), 64px); line-height: 1.094; } }
 
   .systems .wrap { display: grid; grid-template-columns: 276px minmax(0, 1016px); justify-content: space-between; gap: 48px; padding-block: 67px 72px; align-items: end; }
   .list { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; }
