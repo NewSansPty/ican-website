@@ -20,13 +20,13 @@ export const faq = [
   ] },
   { title: 'Enquiries and service', items: [
     ['Where can I find the specifications?', 'Choose Spec sheet next to the product to ask us for it.'],
-    ['How do I ask about a product?', 'Choose Enquire next to the product, or go to Contact us and pick it from the product list.'],
+    ['How do I ask about a product?', 'Choose Enquire next to the product or on its page, or go to Contact us and pick it from the product list.'],
     ['Do you service panels that are already installed?', 'Yes. Send us the hospital, the theatre number and a short description of the problem.'],
   ] },
 ] as { title: string; items: [string, string][] }[];
 
 /** Placeholder questions for the product pages. Answers use facts from Ican's own pages and specifications; Ican still has to approve them. */
-export const productFaq: Record<'alex-dcp' | 'ally', [string, string][]> = {
+export const productFaq: Record<'alex-dcp' | 'ally' | 'synclock', [string, string][]> = {
   'alex-dcp': [
     ['What does the Alex DCP control?', 'Theatre controls such as lights, temperature, calls and alarms, on one 32 inch touch screen. It also has a built-in digital clock.'],
     ['Should I choose recessed or surface mount?', 'The recessed version sits flush in the theatre wall. The surface mount version is fixed to the wall and has gas and electrical sockets, so choose it if you need those on the panel.'],
@@ -41,5 +41,12 @@ export const productFaq: Record<'alex-dcp' | 'ally', [string, string][]> = {
     ['What else can it show?', 'PACS images, a whiteboard and surgical timers, as well as the time, date and temperature.'],
     ['How much wall space does it need?', 'Ally is 1379 mm high, 750 mm wide and 100 mm deep, and weighs 50 kg. It is mounted on the wall inside the theatre.'],
     ['How is it different from the Alex DCP?', 'Ally has a larger screen, 49.5 inch against 32 inch, and adds video. The Alex DCP can be recessed in the wall, and its surface mount version has gas and electrical sockets.'],
+  ],
+  synclock: [
+    ['What do the clocks show?', 'The time, date, location and temperature. SynClock Call also shows calls from the theatre.'],
+    ['Which version do I need?', 'Large format, from 24 to 75 inch, is for larger spaces such as a reception. Ward is 7 inch, for wards and waiting areas. Call is also 7 inch, and adds the theatre calls.'],
+    ['Do all the clocks show the same time?', 'Yes. All three versions are synchronised, so the time matches from one clock to the next.'],
+    ['Which calls does SynClock Call show?', 'Calls for the next patient, soil and tearoom. They come from the Alex DCP in the theatre.'],
+    ['Do I need an Alex DCP to use SynClock?', 'Only for the theatre calls. Large format and Ward work without one.'],
   ],
 };
