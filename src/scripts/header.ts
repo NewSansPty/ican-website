@@ -70,7 +70,21 @@ export function initHeader(lenis?: Lenis) {
   const label = $('[data-burger-label]')!;
   const menu = $('[data-menu]')!;
   const rest = [main, $('[data-footer]')!];
-  const items = $$('li, p', menu);
+  const items = $$(':scope > nav > ul > li, p', menu);
+  // Theatre systems and Displays open their links under their own title, one at a time.
+  const groups = $$('[data-menu-sub]', menu);
+  const expand = (group: HTMLElement, open: boolean, now = false) => {
+    const button = $('button', group)!;
+    const links = button.nextElementSibling as HTMLElement;
+    if ((button.getAttribute('aria-expanded') === 'true') === open) return;
+    button.setAttribute('aria-expanded', String(open));
+    links.inert = !open;
+    gsap.to(links, { height: open ? 'auto' : 0, duration: reduced || now ? 0 : 0.45, ease: 'power3.inOut', overwrite: true });
+  };
+  groups.forEach((group) => $('button', group)!.addEventListener('click', () => {
+    const open = $('button', group)!.getAttribute('aria-expanded') !== 'true';
+    groups.forEach((g) => expand(g, g === group && open));
+  }));
   const toggle = (open: boolean) => {
     if (open === menuOpen) return;
     burger.setAttribute('aria-expanded', String(open));
@@ -81,6 +95,7 @@ export function initHeader(lenis?: Lenis) {
     gsap.killTweensOf([menu, ...items]);
     const d = reduced ? 0 : 1;
     if (open) {
+      groups.forEach((g) => expand(g, false, true));
       menu.hidden = false;
       menuOpen = true;
       gsap.fromTo(menu, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.55 * d, ease: 'power3.inOut' });
@@ -95,7 +110,8 @@ export function initHeader(lenis?: Lenis) {
   // The open menu fades straight into the next page. It closes for links that stay here,
   // and when the browser's back button returns to this page.
   $$<HTMLAnchorElement>('a', menu).forEach((a) => a.addEventListener('click', (e) => {
-    if (a.protocol !== location.protocol || e.metaKey || e.ctrlKey || e.shiftKey) toggle(false);
+    const stays = a.hash && a.pathname === location.pathname;
+    if (stays || a.protocol !== location.protocol || e.metaKey || e.ctrlKey || e.shiftKey) toggle(false);
   }));
   addEventListener('pageshow', (e) => {
     if (!e.persisted || !menuOpen) return;

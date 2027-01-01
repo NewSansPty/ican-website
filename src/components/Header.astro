@@ -33,7 +33,20 @@ const here = (href: string) => path === href || path.startsWith(href + '/');
 <div class="menu" id="menu" hidden data-menu data-lenis-prevent>
   <nav aria-label="Menu">
     <ul>
-      {[...nav, { label: 'Contact us', href: '/contact' }].map((n) => <li><a class="t-heading" href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}<Arrow /></a></li>)}
+      {[...nav, { label: 'Contact us', href: '/contact' }].map((n) => {
+        const sub = submenus[n.href];
+        const id = `menu${n.href.replace('/', '-')}`;
+        return sub ? (
+          <li data-menu-sub>
+            <button class="row t-heading" aria-expanded="false" aria-controls={id} aria-current={here(n.href) ? 'true' : undefined}>{n.label}<svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m2.5 4.8 4.5 4.5 4.5-4.5" /></svg></button>
+            <div class="links" id={id} inert style="height:0"><ul aria-label={n.label}>
+              {[...sub.links, sub.all].map((l) => <li class:list={[l === sub.all && 'all']}><a class="t-title" href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.name}</a></li>)}
+            </ul></div>
+          </li>
+        ) : (
+          <li><a class="row t-heading" href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}<Arrow /></a></li>
+        );
+      })}
     </ul>
   </nav>
   <p class="t-label"><a href={contact.phoneHref}>{contact.phone}</a><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
@@ -84,12 +97,23 @@ const here = (href: string) => path === href || path.startsWith(href + '/');
   .burger b:last-child { transform: translateY(3px); }
   .burger[aria-expanded='true'] b:first-child { transform: rotate(45deg); }
   .burger[aria-expanded='true'] b:last-child { transform: rotate(-45deg); }
-  .menu { position: fixed; inset: 0; z-index: 40; background: var(--grey-800); color: var(--white); padding: 128px var(--margin) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; overflow-y: auto; }
-  .menu li + li { border-top: 1px solid var(--line-dark); }
-  .menu li a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0 15px; }
-  .menu li a[aria-current]::before { content: ''; order: 2; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-right: 4px; }
-  .menu li a[aria-current] :global(.arrow) { display: none; }
-  .menu li :global(.arrow) { width: 24px; height: 24px; }
+  .menu { position: fixed; inset: 0; z-index: 40; background: var(--grey-800); color: var(--white); border-top: 92px solid var(--grey-800); padding: 36px var(--margin) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; overflow-y: auto; }
+  .menu nav > ul > li + li { border-top: 1px solid var(--line-dark); }
+  .row { display: flex; align-items: center; width: 100%; padding: 16px 0 15px; text-align: left; }
+  .row :global(.arrow) { width: 24px; height: 24px; margin-left: auto; transition: transform 0.35s var(--ease); }
+  .menu [aria-current]::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; }
+  .row[aria-current]::after { order: 1; margin-left: auto; margin-right: 8px; }
+  button.row[aria-current]::after { margin-right: 16px; }
+  .row[aria-current] :global(.arrow) { order: 2; margin-left: 0; }
+  a.row[aria-current] :global(.arrow) { display: none; }
+  .row[aria-expanded='true'] .arrow { transform: rotate(180deg); }
+  /* The border keeps the links from sliding under the logo when a long menu scrolls. */
+  /* The same links as in the panels on desktop. They open under their own title, one group at a time. */
+  .links { overflow: hidden; }
+  .links ul { padding-bottom: 16px; }
+  .links a { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 0; }
+  .links .all { border-top: 1px solid var(--line-dark); margin-top: 8px; padding-top: 7px; }
+  .menu a:focus-visible, .row:focus-visible { outline-offset: -2px; }
   .menu p { display: flex; flex-wrap: wrap; gap: 16px 32px; }
   @media (max-width: 899px) { .nav { display: none; } .burger { display: inline-flex; } }
   @media (max-width: 699px) { .burger, .nav { top: 16px; } }
