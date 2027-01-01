@@ -34,7 +34,7 @@ const steps: { icon: Icon; title: string; text: string }[] = [
 
   <section class="about on-grey" data-tone="light"><div class="wrap">
     <div class="about-top">
-      <h2 class="t-heading">Digital theatres and medical displays, from <br class="phone" />first plan to commissioning.</h2>
+      <h2 class="t-heading">Digital theatres and medical displays, from first plan to&nbsp;commissioning.</h2>
       <Pic name="alex-surface" alt="Alex DCP touch control panel on a theatre wall" ratio="670/520" sizes="(min-width: 900px) 48vw, 100vw" />
     </div>
     <div class="about-text">
@@ -112,8 +112,8 @@ const steps: { icon: Icon; title: string; text: string }[] = [
   .about .wrap { padding-block: var(--clear) 112px; }
   .about-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: end; padding-bottom: 64px; border-bottom: 1px solid var(--line-light); }
   .about-top h2 { max-width: 632px; padding-right: 24px; }
-  .phone { display: none; }
-  @media (max-width: 699px) { .phone { display: inline; } .about-top h2 { padding-right: 0; } }
+  /* Space on the right and even lines, so that no word ends up alone. */
+  @media (max-width: 699px) { .about-top h2 { padding-right: 40px; text-wrap: balance; } }
   .about-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 56px; }
   .about-text .label { align-self: start; margin-top: 8px; }
   .about-text .t-lead { display: grid; gap: 32px; max-width: 640px; }
