@@ -4,8 +4,7 @@ import Group from '../components/Group.astro';
 import Pic from '../components/Pic.astro';
 import { projects, provinces } from '../data/projects';
 const groups = provinces.map((name) => {
-  const items = projects.filter((p) => p.province === name);
-  return { name, id: name.toLowerCase().replace(/\s/g, '-'), items, cities: [...new Set(items.map((p) => p.city))].sort() };
+  return { name, id: name.toLowerCase().replace(/\s/g, '-'), items: projects.filter((p) => p.province === name) };
 });
 ---
 <Base title="Hospital projects, Ican" description="Hospitals in South Africa where Ican has installed theatre systems, video routing and cabling.">
@@ -20,7 +19,6 @@ const groups = provinces.map((name) => {
   <div class="on-white" data-tone="light" data-filter-list>
     {groups.map((g, n) => (
       <Group id={g.id} title={g.name}>
-        <span slot="text" class="muted">{g.cities.join(', ')}</span>
         {g.items.map((p, i) => (
           <li>
             <Pic name={p.image} alt={p.name} ratio="424/289" sizes="(min-width: 1280px) 22vw, (min-width: 900px) 32vw, (min-width: 480px) 48vw, 100vw" eager={n === 0 && i < 3} />
