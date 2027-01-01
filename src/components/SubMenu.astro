@@ -1,36 +1,25 @@
 ---
-/** Panel under a main menu item: its links on the left, one featured product on the right. See scripts/submenu.ts. */
+/** Small panel under a main menu item. Its pills copy the size and margins of the menu bar. See scripts/submenu.ts. */
 import Arrow from './Arrow.astro';
-import Pic from './Pic.astro';
-interface Props { id: string; label: string; links: { name: string; href: string; text?: string }[]; featured: { name: string; text: string; href: string; image: string; alt: string; /** A product shot on white, which takes the grey ground instead. */ cutout?: boolean } }
-const { id, label, links, featured } = Astro.props;
+interface Props { id: string; label: string; links: { name: string; href: string }[]; all: { name: string; href: string } }
+const { id, label, links, all } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '');
 ---
 <div class="sub" id={id} data-sub>
   <ul aria-label={label}>
-    {links.map((l) => <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}><span class="t-title">{l.name}</span>{l.text && <span class="t-body-small dim">{l.text}</span>}</a></li>)}
+    {[...links, all].map((l) => <li class:list={[l === all && 'all']}><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.name}<Arrow /></a></li>)}
   </ul>
-  <a class:list={['featured', featured.cutout && 'is-cutout']} href={featured.href}>
-    <Pic name={featured.image} alt={featured.alt} ratio="312/232" sizes="320px" />
-    <span class="t-caption dim">Featured</span>
-    <span class="t-title name">{featured.name}<Arrow /></span>
-    <span class="t-body-small dim">{featured.text}</span>
-  </a>
 </div>
 <style>
-  .sub { position: absolute; top: calc(100% + 8px); left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; border-radius: 28px; background: var(--black); color: var(--white); visibility: hidden; clip-path: inset(0 0 100% 0 round 28px); transition: clip-path 0.3s var(--ease), visibility 0s 0.3s; }
+  .sub { position: absolute; top: calc(100% + 12px); left: -4px; min-width: 264px; padding: 4px; border-radius: 28px; background: var(--grey-800); color: var(--white); visibility: hidden; clip-path: inset(0 0 100% 0 round 28px); transition: clip-path 0.3s var(--ease), visibility 0s 0.3s; }
   .sub:global(.is-open) { visibility: visible; clip-path: inset(0 0 0 0 round 28px); transition: clip-path 0.4s var(--ease), visibility 0s; }
-  ul { display: flex; flex-direction: column; gap: 2px; }
-  li a { display: block; position: relative; padding: 11px 20px; border-radius: 20px; transition: background-color 0.2s; }
-  li a span { display: block; }
-  li a .dim { margin-top: 2px; }
-  li a[aria-current] .t-title { display: flex; align-items: center; }
-  li a[aria-current] .t-title::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 10px; }
-  .featured { display: block; border-radius: 20px; padding-bottom: 14px; transition: background-color 0.2s; background: var(--grey-800); }
-  .featured :global(.pic) { border-radius: 20px 20px 0 0; margin-bottom: 14px; }
-  .is-cutout :global(.pic img) { mix-blend-mode: multiply; }
-  .featured > span { display: block; padding-inline: 18px; }
-  .featured .name { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
-  @media (hover: hover) { li a:hover, .featured:hover { background: var(--grey-700); } }
+  ul { display: flex; flex-direction: column; gap: 4px; }
+  .all { border-top: 1px solid var(--line-dark); padding-top: 4px; }
+  a { display: flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 24px; font: var(--label); letter-spacing: -0.012em; white-space: nowrap; transition: background-color 0.2s; }
+  a[aria-current]::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 8px; }
+  /* The arrow keeps its place, so the title does not move when it shows. */
+  a :global(.arrow) { margin-left: 10px; opacity: 0; transition: opacity 0.2s; }
+  a:focus-visible :global(.arrow) { opacity: 1; }
+  @media (hover: hover) { a:hover { background: var(--grey-700); } a:hover :global(.arrow) { opacity: 1; } }
   a:focus-visible { outline-offset: -3px; }
 </style>

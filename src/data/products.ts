@@ -106,21 +106,15 @@ export const productOptions = [
 export const enquireHref = (id: string) => `/contact?product=${id}`;
 export const specSheetHref = (p: Product) => p.specSheet ?? `/contact?product=${p.id}&ask=spec-sheet`;
 
-/** The one product shown with a photo in each submenu. Change the id to feature another. */
-const FEATURED_SYSTEM = 'ally';
-const FEATURED_DISPLAY = 'mdnc-6121';
-const system = theatreProducts.find((p) => p.id === FEATURED_SYSTEM)!;
-const display = displayGroups.flatMap((g) => g.items).find((d) => d.id === FEATURED_DISPLAY)!;
-const systemHref = (p: TheatreProduct) => p.href ?? `/theatre-systems#${p.id}`;
-
 /** Panels under the main menu, by the address of their menu item. */
-export const submenus: Record<string, { links: { name: string; href: string; text?: string }[]; featured: { name: string; text: string; href: string; image: string; alt: string; cutout?: boolean } }> = {
+type Link = { name: string; href: string };
+export const submenus: Record<string, { links: Link[]; all: Link }> = {
   '/theatre-systems': {
-    links: theatreProducts.map((p) => ({ name: p.name, href: systemHref(p) })),
-    featured: { name: system.name, text: system.description, href: systemHref(system), image: system.image, alt: '' },
+    links: theatreProducts.map((p) => ({ name: p.name, href: p.href ?? `/theatre-systems#${p.id}` })),
+    all: { name: 'All theatre systems', href: '/theatre-systems' },
   },
   '/displays': {
-    links: displayGroups.map((g) => ({ name: g.name, href: `/displays#${g.id}`, text: g.audience })),
-    featured: { name: display.name, text: display.detail, href: `/displays#${display.id}`, image: display.image, alt: '', cutout: true },
+    links: displayGroups.map((g) => ({ name: g.name, href: `/displays#${g.id}` })),
+    all: { name: 'All displays', href: '/displays' },
   },
 };
