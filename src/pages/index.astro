@@ -50,7 +50,7 @@ const steps: { icon: Icon; title: string; text: string }[] = [
     {bands.map((b) => (
       <section class:list={['card', b.id]} data-stack-card data-tone="dark"><div class="wrap">
         <div class="card-top">
-          <h2 class="t-heading" data-stack-title>{b.title}</h2>
+          <h2 class="t-heading">{b.title}</h2>
           <p class="t-label" data-stack-fade>{b.label}</p>
           <div class="card-pic" data-stack-fade><Pic name={b.image} alt={b.alt} ratio="440/304" sizes="(min-width: 768px) 440px, 100vw" /></div>
         </div>
@@ -83,6 +83,8 @@ const steps: { icon: Icon; title: string; text: string }[] = [
   .systems .wrap { height: 100%; display: grid; grid-template-columns: 276px minmax(0, 1016px); grid-template-rows: minmax(0, 1fr); justify-content: space-between; gap: 48px; padding-block: clamp(26px, 7svh, 67px); }
   .systems :global(.art) { min-height: 0; }
   .systems :global(.art svg) { height: 100%; }
+  /* On tall windows the list also starts below the logo's clear space. */
+  @media (min-width: 900px) and (min-height: 760px) { .list { padding-top: calc(var(--clear) - 4px - clamp(26px, 7svh, 67px)); } }
   .list { display: flex; flex-direction: column; justify-content: space-between; }
   .list li { border-top: 1px solid var(--line-dark); padding: clamp(6px, 1.4svh, 12px) 0; }
   @media (max-width: 1279px) { .systems .wrap { grid-template-columns: 200px minmax(0, 1fr); gap: 36px; } }
@@ -104,7 +106,7 @@ const steps: { icon: Icon; title: string; text: string }[] = [
     .list li { border: 0; padding: 0; }
   }
 
-  .about .wrap { padding-block: var(--band) 112px; }
+  .about .wrap { padding-block: var(--clear) 112px; }
   .about-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: end; padding-bottom: 64px; border-bottom: 1px solid var(--line-light); }
   .about-top h2 { max-width: 630px; padding-right: 20px; }
   .about-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-top: 58px; }
@@ -116,6 +118,7 @@ const steps: { icon: Icon; title: string; text: string }[] = [
   .theatre { background: var(--grey-600); }
   .displays { background: var(--grey-700); }
   .card-top { display: grid; grid-template-columns: minmax(0, 1fr) 440px; grid-template-rows: auto 1fr; padding: 30px 0 31px; border-bottom: 1px solid var(--line-dark); }
+  .card-top h2 { margin-top: calc(var(--clear) - var(--cap) - 30px); }
   .card-top .t-label { align-self: end; max-width: 150px; }
   .card-pic { grid-column: 2; grid-row: 1 / 3; padding-top: 2px; }
   .card-bottom { display: grid; grid-template-columns: minmax(0, 1fr) 440px; padding: 31px 0 44px; }
@@ -126,15 +129,16 @@ const steps: { icon: Icon; title: string; text: string }[] = [
   .is-stacking .theatre .wrap { min-height: 536px; }
   @media (max-width: 1099px) { .card-top, .card-bottom { grid-template-columns: minmax(0, 1fr) minmax(0, 48%); } }
   @media (max-width: 767px) {
-    .card-top { grid-template-columns: 1fr; grid-template-rows: none; gap: 14px; padding: 40px 0 28px; }
+    .card-top { grid-template-columns: 1fr; grid-template-rows: none; gap: 14px; padding: calc(var(--clear) - var(--cap)) 0 28px; }
+    .card-top h2 { margin-top: 0; }
     .card-pic { grid-column: 1; grid-row: auto; padding-top: 14px; }
     .card-top .t-label { max-width: none; }
     .card-bottom { grid-template-columns: 1fr; gap: 28px; padding: 24px 0 48px; }
     .go { border: 0; padding: 0; min-height: 0; }
   }
 
-  .steps .wrap { padding-block: 128px 80px; position: relative; }
-  .steps .wrap::before { content: ''; position: absolute; top: 80px; left: var(--margin); right: var(--margin); height: 1px; background: var(--line-light); }
+  .steps .wrap { padding-block: calc(var(--clear) + 48px) 80px; position: relative; }
+  .steps .wrap::before { content: ''; position: absolute; top: var(--clear); left: var(--margin); right: var(--margin); height: 1px; background: var(--line-light); }
   .steps ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 45px; }
   /* Icon at the top, text at the bottom, and the space between them left empty. */
   .steps li { display: flex; flex-direction: column; min-height: 400px; padding: 32px 32px 30px; }
@@ -142,7 +146,7 @@ const steps: { icon: Icon; title: string; text: string }[] = [
   .steps li p { margin-top: 12px; max-width: 290px; }
   .pager { display: none; }
   @media (max-width: 1279px) { .steps ul { grid-template-columns: 1fr 1fr; } .steps li { min-height: 340px; } }
-  @media (max-width: 699px) { .steps .wrap { padding-block: 96px 56px; } .steps .wrap::before { top: 56px; } .steps ul { display: flex; gap: 12px; margin: 32px calc(var(--margin) * -1) 0; padding-inline: var(--margin); scroll-padding-inline: var(--margin); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  @media (max-width: 699px) { .steps .wrap { padding-block: calc(var(--clear) + 40px) 56px; } .steps ul { display: flex; gap: 12px; margin: 32px calc(var(--margin) * -1) 0; padding-inline: var(--margin); scroll-padding-inline: var(--margin); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .steps ul::-webkit-scrollbar { display: none; }
     .steps li { flex: 0 0 min(300px, 78vw); min-height: 360px; padding: 28px 24px 26px; scroll-snap-align: start; }
     .pager { display: flex; gap: 10px; margin-top: 24px; }

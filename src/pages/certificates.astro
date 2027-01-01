@@ -19,13 +19,15 @@ import { documents } from '../data/site';
   </div>
 </Base>
 <style>
-  .docs { display: grid; gap: 96px; padding-bottom: 120px; grid-template-columns: minmax(0, 1fr); }
+  .docs { display: grid; gap: var(--clear); padding-bottom: 120px; grid-template-columns: minmax(0, 1fr); }
   .docs .wrap { width: 100%; }
+  .split h2 { margin-top: calc(var(--cap) * -1); }
+  #paia { scroll-margin-top: calc(var(--clear) - 110px); }
   .about { margin-top: 22px; max-width: 340px; }
   li { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; border-top: 1px solid var(--line-light); padding: 24px 0; }
   li:last-child { border-bottom: 1px solid var(--line-light); }
   li p { margin-top: 4px; }
   li .link { flex: none; }
-  @media (max-width: 1099px) { .about { max-width: 480px; margin-top: 12px; } .docs { gap: 72px; } }
+  @media (max-width: 1099px) { .about { max-width: 480px; margin-top: 12px; } }
   @media (max-width: 599px) { li { flex-direction: column; align-items: flex-start; } }
 </style>

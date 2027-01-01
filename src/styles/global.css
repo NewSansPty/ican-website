@@ -24,6 +24,12 @@
   --font: 'Inter Variable', Inter, system-ui, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --band: 80px;
+  /* Clear space around the logo: as much below it as above it. Every section under the first screen starts
+     this far down, so nothing touches the logo when a section arrives. --cap is the empty part of a heading's
+     line above its capitals, taken off so that the letters, not their line, sit on the edge. */
+  --logo-top: 34px;
+  --clear: calc(var(--logo-top) * 2 + 28px);
+  --cap: 10px;
   /* Where the large footer links start, measured from the left margin. The FAQ questions use it too. */
   --links-at: 690px;
   /* Where the first word of the menu starts, measured from the right margin. scripts/header.ts keeps it exact. */
@@ -31,10 +37,10 @@
 }
 @media (max-width: 1379px) { :root { --links-at: calc((100% - 48px) * 6 / 11.4 + 24px); } }
 @media (max-width: 1099px) {
-  :root { --margin: 32px; --heading: 400 38px/46px var(--font); --lead: 400 26px/33px var(--font); --title: 400 21px/27px var(--font); --band: 72px; }
+  :root { --margin: 32px; --heading: 400 38px/46px var(--font); --lead: 400 26px/33px var(--font); --title: 400 21px/27px var(--font); --band: 72px; --cap: 9px; }
 }
 @media (max-width: 699px) {
-  :root { --margin: 20px; --display: 400 clamp(32px, 10.5vw, 42px)/1.094 var(--font); --heading: 400 34px/40px var(--font); --lead: 400 24px/31px var(--font); --title: 400 20px/26px var(--font); --body: 400 17px/25px var(--font); --band: 56px; }
+  :root { --margin: 20px; --display: 400 clamp(32px, 10.5vw, 42px)/1.094 var(--font); --heading: 400 34px/40px var(--font); --lead: 400 24px/31px var(--font); --title: 400 20px/26px var(--font); --body: 400 17px/25px var(--font); --band: 56px; --cap: 8px; --logo-top: 30px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -75,7 +81,7 @@ main { position: relative; z-index: 1; background: var(--white); }
 .on-white { background: var(--white); }
 .on-grey { background: var(--grey-100); }
 .on-black { background: var(--grey-800); color: var(--white); }
-.section { padding-block: var(--band); }
+.section { padding-block: var(--clear) var(--band); }
 
 /* 12-column grid, 20px gutters: 101px + 20px steps on the 1440 frame */
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; }
@@ -83,6 +89,7 @@ main { position: relative; z-index: 1; background: var(--white); }
 
 /* Section label with the round red marker */
 .label { display: inline-flex; align-items: center; gap: 9px; font: var(--label); letter-spacing: -0.012em; }
+.section .wrap > .label:first-child { display: flex; margin-top: -4px; }
 .label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; }
 
 /* Page hero: title left, intro right with its last line on the title's baseline */
@@ -157,9 +164,9 @@ main { position: relative; z-index: 1; background: var(--white); }
 
 /* Group titles that stay in view. Beside the group on wide screens; below 900px a white
    strip that runs behind the logo and menu, until the next group pushes it away. */
-.stick { position: sticky; top: 112px; align-self: start; }
+.stick { position: sticky; top: calc(var(--clear) - var(--cap)); align-self: start; }
 @media (max-width: 899px) {
-  .stick { top: 0; z-index: 3; background: var(--white); margin-inline: calc(var(--margin) * -1); padding: 84px var(--margin) 14px; border-bottom: 1px solid var(--line-light); }
+  .stick { top: 0; z-index: 3; background: var(--white); margin-inline: calc(var(--margin) * -1); padding: calc(var(--clear) - 7px) var(--margin) 14px; border-bottom: 1px solid var(--line-light); }
   .stick.t-heading, .stick .t-heading { font-size: 28px; line-height: 34px; letter-spacing: -0.035em; }
 }
 

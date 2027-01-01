@@ -12,9 +12,9 @@ const { id, title } = Astro.props;
   <ul><slot /></ul>
 </div></section>
 <style>
-  .group { display: grid; grid-template-columns: 393px minmax(0, 1fr); padding-block: 80px; }
+  .group { display: grid; grid-template-columns: 393px minmax(0, 1fr); padding-block: var(--clear) 80px; }
   section[data-filter-item]:not([hidden]) ~ section .group { border-top: 1px solid var(--line-light); }
-  .side { position: sticky; top: 112px; align-self: start; margin-top: -8px; }
+  .side { position: sticky; top: calc(var(--clear) - var(--cap)); align-self: start; margin-top: calc(var(--cap) * -1); }
   .side .head { position: static; }
   .who { max-width: 290px; margin-top: 28px; }
   ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 80px 44px; }

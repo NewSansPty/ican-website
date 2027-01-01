@@ -47,7 +47,7 @@ const { variant = 'default' } = Astro.props;
      cuts through the header logo. Spare height goes between the links and the certification marks. */
   .footer { background: var(--black); color: var(--white); position: relative; z-index: 0; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; }
   .footer.is-revealed { position: sticky; bottom: 0; }
-  .wrap { padding-top: 128px; position: relative; z-index: 1; pointer-events: none; width: 100%; flex: 1; display: flex; flex-direction: column; }
+  .wrap { padding-top: calc(var(--clear) - var(--cap)); position: relative; z-index: 1; pointer-events: none; width: 100%; flex: 1; display: flex; flex-direction: column; }
   .wrap :global(a) { pointer-events: auto; }
   .top { display: grid; grid-template-columns: var(--links-at) 406px 1fr; flex: 1; align-content: start; padding-bottom: 44px; }
   .cta .btn { margin-top: 32px; }
@@ -89,7 +89,6 @@ const { variant = 'default' } = Astro.props;
     .clock { width: auto; }
   }
   @media (max-width: 699px) {
-    .wrap { padding-top: 56px; }
     .top { grid-template-columns: 1fr; row-gap: 48px; }
     .details p { width: auto; gap: 14px; }
     .small-links { gap: 20px; }
