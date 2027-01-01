@@ -7,12 +7,14 @@ const slug = (s: string) => s.toLowerCase().replace(/\s/g, '-');
 <Base title="Hospital projects, Ican" description="Hospitals in South Africa where Ican has installed theatre systems, video routing and cabling.">
   <section class="hero on-black" data-tone="dark"><div class="wrap">
     <h1 class="t-display">Hospital projects</h1>
+  </div></section>
+  <div class="bar on-black" data-tone="dark" data-filter-bar><div class="wrap">
     <div class="pills filters" role="group" aria-label="Filter projects by province" data-filters="cards">
       <button class="pill" value="all" aria-pressed="true">South Africa</button>
       {provinces.map((p) => <button class="pill" value={slug(p)} aria-pressed="false">{p}</button>)}
     </div>
     <p class="vh" role="status" data-filter-status></p>
-  </div></section>
+  </div></div>
   <section class="section on-white list" data-tone="light"><ul class="wrap" data-filter-list>
     {projects.map((p, i) => (
       <li data-filter-item={slug(p.province)}>
@@ -24,6 +26,18 @@ const slug = (s: string) => s.toLowerCase().replace(/\s/g, '-');
   </ul></section>
 </Base>
 <style>
+  /* The filters stay under the menu while the projects scroll past. The bar reaches up behind
+     the logo and menu; at the top of the page the title lies over that part. */
+  .hero { position: relative; z-index: 4; padding-bottom: 30px; }
+  .bar { --reach: 92px; position: sticky; top: 0; z-index: 3; margin-top: calc(var(--reach) * -1); padding-top: var(--reach); padding-bottom: 24px; }
+  .bar .filters { margin-top: 0; }
+  /* Once the filters stick, the title makes way for the logo. */
+  h1 { transition: opacity 0.2s; }
+  .hero:has(+ .bar:global(.is-stuck)) h1 { opacity: 0; }
+  @media (max-width: 899px) {
+    .bar { --reach: 76px; padding-bottom: 13px; }
+    .bar .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--margin) * -1); padding: 5px var(--margin); }
+  }
   .list { padding-bottom: 96px; }
   .list ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 96px 44px; position: relative; }
   h2 { margin-top: 18px; }
