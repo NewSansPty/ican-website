@@ -26,7 +26,7 @@ const { variant = 'default' } = Astro.props;
       <nav class="main-links t-lead" aria-label="Footer">
         {[...nav, { label: 'Contact us', href: '/contact' }].map((n) => <a class="flink" href={n.href}>{n.label}<Arrow /></a>)}
       </nav>
-      <div class="small-links t-label">
+      <div class="small-links t-label" data-small-links>
         <a class="flink" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn<Arrow kind="out" /></a>
         <a class="flink" href="/certificates">Certificates<Arrow /></a>
         <a class="flink" href="/certificates#paia">PAIA manuals and forms<Arrow /></a>
@@ -73,15 +73,17 @@ const { variant = 'default' } = Astro.props;
   .marks > div { display: flex; align-items: center; gap: 14px; }
   .marks :global(.mark) { width: 48px; }
   .marks :global(.mark-barco) { width: 76px; }
-  .clock { margin-left: auto; position: relative; width: 247px; }
-  .clock::before { content: ''; position: absolute; left: -17px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+  /* The clock starts where the column of small links starts: see .top for the columns. */
+  .clock { --links: 1096px; margin-left: auto; position: relative; width: calc(100% - var(--links)); padding-left: 17px; }
+  .clock::before { content: ''; position: absolute; left: 0; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
   .clock time { font-variant-numeric: tabular-nums; }
   .legal { padding: 19px 0 0; }
   .dots { flex: none; width: 100%; height: 189px; margin-top: -40px; }
-  @media (max-width: 1379px) { .top { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 2.4fr); column-gap: 24px; } .details { flex-wrap: wrap; gap: 20px 32px; } .clock { width: auto; } }
+  @media (max-width: 1379px) { .top { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 2.4fr); column-gap: 24px; } .details { flex-wrap: wrap; gap: 20px 32px; } .clock { --links: calc((100% - 48px) * 9 / 11.4 + 48px); } }
   @media (max-width: 899px) {
     .top { grid-template-columns: 1fr 1fr; row-gap: 56px; padding-bottom: 64px; }
     .cta { grid-column: 1 / -1; }
+    .clock { width: auto; }
   }
   @media (max-width: 699px) {
     .wrap { padding-top: 56px; }
@@ -89,7 +91,7 @@ const { variant = 'default' } = Astro.props;
     .details p { width: auto; gap: 14px; }
     .small-links { gap: 20px; }
     .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
-    .clock { margin-left: 17px; }
+    .clock { margin-left: 0; }
     .address :global(.arrow) { opacity: 1; }
     .dots { height: 169px; margin-top: -20px; }
   }

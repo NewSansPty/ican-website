@@ -9,15 +9,28 @@ export function initFooter() {
   new ResizeObserver(fit).observe(footer);
   addEventListener('resize', fit);
 
-  // Seven rows of dots that grow downwards, with one red dot in the last row.
-  dotField($<HTMLCanvasElement>('[data-dots]', footer)!, footer, (w, h) => {
-    const cols = Math.round(w / 20);
-    const step = w / cols;
-    const redCol = Math.round((1150 / 1440) * cols - 0.5);
+  // Seven rows of dots that grow downwards, with one red dot in the last row. On desktop its left
+  // edge, like that of the dot beside the clock, lines up with the small links.
+  const RED = 4;
+  const canvas = $<HTMLCanvasElement>('[data-dots]', footer)!;
+  const links = $('[data-small-links]', footer)!;
+  const desktop = matchMedia('(min-width: 900px)');
+  dotField(canvas, footer, (w, h) => {
+    let step = 20;
+    let redX = 0;
+    if (desktop.matches) redX = links.getBoundingClientRect().left - canvas.getBoundingClientRect().left + RED;
+    else {
+      const cols = Math.round(w / step);
+      step = w / cols;
+      redX = (Math.round((1150 / 1440) * cols - 0.5) + 0.5) * step;
+    }
+    const redCol = Math.floor(redX / step);
+    const first = redX - redCol * step;
+    const cols = Math.floor((w - first) / step) + 1;
     return Array.from({ length: 7 * cols }, (_, i) => {
       const row = Math.floor(i / cols);
       const red = row === 6 && i % cols === redCol;
-      return { x: ((i % cols) + 0.5) * step, y: h - 130 + row * 20, r: red ? 4 : 0.9 + row * 0.28, red };
+      return { x: first + (i % cols) * step, y: h - 130 + row * 20, r: red ? RED : 0.9 + row * 0.28, red };
     });
   });
 
