@@ -1,0 +1,27 @@
+---
+/** A titled group of products or projects. The title stays in view while its items scroll past. */
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<section class="wrap" data-filter-item={id} aria-labelledby={`${id}-title`}><div class="group">
+  <div class="head stick"><h2 class="t-heading" id={`${id}-title`}>{title}</h2></div>
+  <div class="who"><p class="t-title"><slot name="text" /></p></div>
+  <ul><slot /></ul>
+</div></section>
+<style>
+  .group { display: grid; grid-template-columns: 393px minmax(0, 1fr); padding-block: 80px; }
+  section[data-filter-item]:not([hidden]) ~ section .group { border-top: 1px solid var(--line-light); }
+  .head { grid-area: 1 / 1; margin-top: -8px; }
+  .who { grid-area: 1 / 1; position: sticky; top: 192px; align-self: start; margin-top: 72px; }
+  .who p { max-width: 290px; }
+  ul { grid-area: 1 / 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 80px 44px; }
+  @media (max-width: 1279px) { .group { grid-template-columns: 300px minmax(0, 1fr); } ul { column-gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .who p { max-width: 260px; } }
+  @media (max-width: 899px) {
+    .group { grid-template-columns: minmax(0, 1fr); padding-block: 0 56px; }
+    .head, .who, ul { grid-area: auto; }
+    .head { margin-top: 0; }
+    .who { position: static; margin: 20px 0 32px; } .who p { max-width: 480px; }
+    ul { gap: 48px 20px; }
+  }
+  @media (max-width: 479px) { ul { grid-template-columns: 1fr; } }
+</style>
