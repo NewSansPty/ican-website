@@ -1,14 +1,14 @@
 ---
 import Actions from './Actions.astro';
 import type { TheatreProduct } from '../data/products';
-interface Props { rows: [string, string][]; product: TheatreProduct }
+interface Props { rows: [string, string][]; /** Adds Enquire and Spec sheet below the table. */ product?: TheatreProduct }
 const { rows, product } = Astro.props;
 ---
 <section class="specs section on-white" data-tone="light"><div class="wrap split">
   <h2 class="label">Specification</h2>
   <div>
     <dl class="facts t-title">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-    <Actions product={product} specLabel={product.specSheet ? 'Download spec sheet (PDF)' : 'Ask for the spec sheet (PDF)'} />
+    {product && <Actions product={product} specLabel={product.specSheet ? 'Download spec sheet (PDF)' : 'Ask for the spec sheet (PDF)'} />}
   </div>
 </div></section>
 <style>

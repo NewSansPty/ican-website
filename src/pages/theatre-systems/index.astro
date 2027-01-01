@@ -19,7 +19,7 @@ const alts: Record<string, string> = { 'alex-dcp': 'Alex DCP control panel on a 
       {theatreProducts.map((p) => (
         <li id={p.id}>
           <h3 class="t-lead">{p.name}</h3>
-          <div class="text"><p class="t-body muted">{p.description}</p><Actions product={p.options && !p.mounts ? { ...p, id: p.options[0].id } : p} learnHref={p.id === 'alex-dcp' ? p.href : undefined} /></div>
+          <div class="text"><p class="t-body muted">{p.description}</p><Actions product={p.options && !p.mounts && !p.href ? { ...p, id: p.options[0].id } : p} learnHref={p.id === 'alex-dcp' ? p.href : undefined} /></div>
           {p.href ? (
             <a class="shot" href={p.href} aria-label={`See more about ${p.name}`}><Pic name={p.image} alt={alts[p.id]} ratio="440/240" sizes="(min-width: 900px) 440px, 100vw" /></a>
           ) : (

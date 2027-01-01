@@ -34,7 +34,9 @@ export interface DisplayGroup {
 }
 
 export const theatreProducts: TheatreProduct[] = [
-  { id: 'alex-dcp', name: 'Alex DCP', image: 'alex-surface', href: '/theatre-systems/alex-dcp', description: 'A 32 inch touch control panel with a built-in clock.' },
+  { id: 'alex-dcp', name: 'Alex DCP', image: 'alex-surface', href: '/theatre-systems/alex-dcp', description: 'A 32 inch touch control panel with a built-in clock.',
+    options: [{ id: 'alex-dcp-recessed', name: 'Alex DCP, recessed' }, { id: 'alex-dcp-surface', name: 'Alex DCP, surface mount' }],
+  },
   { id: 'ally', name: 'Ally', image: 'ally', description: 'A touch panel that mounts on the wall.',
     // The two mounts are named after the Alex DCP's. Ican to confirm.
     mounts: [{ id: 'ally-recessed', label: 'Recessed' }, { id: 'ally-surface', label: 'Surface mount' }],
