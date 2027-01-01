@@ -126,7 +126,7 @@ main { position: relative; z-index: 1; background: var(--white); }
 .btn-white { background: var(--white); color: var(--black); }
 .btn-black { background: var(--grey-800); color: var(--white); }
 .btn-tinted { background: var(--grey-700); color: var(--white); }
-.btn-tile { padding-right: 4px; }
+.btn-tile { padding-right: 4px; gap: 20px; } /* 20px keeps the menu as wide as the footer links need: both "Theatre systems" line up. */
 .tile { width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: var(--white); display: grid; place-items: center; flex: none; }
 @media (hover: hover) { .btn:hover { background: var(--red); color: var(--white); } }
 .btn:active { background: var(--red); color: var(--white); }

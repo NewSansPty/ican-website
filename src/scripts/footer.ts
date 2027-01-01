@@ -12,6 +12,9 @@ export function initFooter() {
   // Seven rows of dots that grow downwards, with one red dot in the last row. On desktop its left
   // edge, like that of the dot beside the clock, lines up with the small links.
   const RED = 4;
+  const size = (row: number) => 0.9 + row * 0.28;
+  // The space under the last row equals the space between the last two rows, from edge to edge.
+  const below = 20 - size(5);
   const canvas = $<HTMLCanvasElement>('[data-dots]', footer)!;
   const links = $('[data-small-links]', footer)!;
   const desktop = matchMedia('(min-width: 900px)');
@@ -30,7 +33,7 @@ export function initFooter() {
     return Array.from({ length: 7 * cols }, (_, i) => {
       const row = Math.floor(i / cols);
       const red = row === 6 && i % cols === redCol;
-      return { x: first + (i % cols) * step, y: h - 130 + row * 20, r: red ? RED : 0.9 + row * 0.28, red };
+      return { x: first + (i % cols) * step, y: h - below - (6 - row) * 20, r: red ? RED : size(row), red };
     });
   });
 
