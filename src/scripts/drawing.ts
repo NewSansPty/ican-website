@@ -19,7 +19,8 @@ export function openDrawing(name: string) {
   if (!svg || reduced) return null;
   const all = [...svg.querySelectorAll('path')];
   const dots = all.filter((p) => p.getAttribute('fill') === RED);
-  const lines = all.filter((p) => p.getAttribute('stroke') !== RED && !dots.includes(p));
+  // A shape without a stroke, such as the Ally logo, stays as it is.
+  const lines = all.filter((p) => p.hasAttribute('stroke') && p.getAttribute('stroke') !== RED && !dots.includes(p));
   const box = new Map(lines.map((p) => [p, p.getBBox()]));
   const ink = new Map(lines.map((p) => [p, p.getAttribute('stroke')!]));
 
