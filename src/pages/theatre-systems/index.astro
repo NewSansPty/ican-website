@@ -34,17 +34,17 @@ const alts: Record<string, string> = { 'alex-dcp': 'Alex DCP control panel on a 
 </Base>
 <style>
   /* From edge to edge, and straight into the white section. Cropped when the window is too short for all of it. */
-  .fold { --least: 220px; --most: calc(270px + 47.06vw); }
+  .fold { --least: 216px; --most: calc(264px + 47.06vw); }
   .photo :global(.pic) { width: 100%; height: 100%; }
-  @media (max-width: 899px) { .fold { --least: 170px; --most: calc(286px + 47.06vw); } }
-  @media (max-width: 699px) { .fold { --most: calc(272px + 56vw); } }
-  .products { margin-top: 37px; border-bottom: 1px solid var(--line-light); }
-  .products li { display: grid; grid-template-columns: 460px minmax(0, 1fr) 440px; border-top: 1px solid var(--line-light); padding-block: 47px 48px; min-height: 336px; }
-  .products h3 { margin-top: -5px; padding-right: 20px; }
+  @media (max-width: 899px) { .fold { --least: 168px; --most: calc(304px + 47.06vw); } }
+  @media (max-width: 699px) { .fold { --most: calc(300px + 56vw); } }
+  .products { margin-top: 40px; border-bottom: 1px solid var(--line-light); }
+  .products li { display: grid; grid-template-columns: 464px minmax(0, 1fr) 440px; border-top: 1px solid var(--line-light); padding-block: 47px 48px; min-height: 336px; }
+  .products h3 { margin-top: -5px; padding-right: 24px; }
   .text { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-right: 24px; margin-top: -3px; }
-  .text .t-body { max-width: 436px; }
+  .text .t-body { max-width: 440px; }
   .shot { display: block; }
   a.shot:focus-visible { outline-offset: 4px; }
-  @media (max-width: 1279px) { .products li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.2fr); column-gap: 20px; } }
-  @media (max-width: 899px) { .products li { grid-template-columns: 1fr; gap: 20px; padding-block: 32px 40px; } .products h3, .text { margin: 0; padding: 0; } .shot { order: -1; } .text { gap: 24px; } }
+  @media (max-width: 1279px) { .products li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.2fr); column-gap: 24px; } }
+  @media (max-width: 899px) { .products li { grid-template-columns: 1fr; gap: 24px; padding-block: 31px 40px; } .products h3, .text { margin: 0; padding: 0; } .shot { order: -1; } .text { gap: 24px; } }
 </style>

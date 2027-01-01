@@ -20,7 +20,7 @@ import { displayGroups, enquireHref, specSheetHref } from '../data/products';
         <Fragment slot="text">{g.audience}{g.note && <span class="muted"> {g.note}</span>}</Fragment>
           {g.items.map((d) => (
             <li id={d.id}>
-              <Pic name={d.image} alt={`Barco ${d.name}`} ratio="293/220" sizes="(min-width: 1100px) 22vw, (min-width: 700px) 32vw, 50vw" />
+              <Pic name={d.image} alt={`Barco ${d.name}`} ratio="293/220" sizes="(min-width: 1280px) 22vw, (min-width: 900px) 32vw, (min-width: 480px) 48vw, 100vw" />
               <h3 class="t-title">{d.name}</h3>
               <p class="t-body-small muted">{d.detail}</p>
               <div class="quiet">
@@ -36,7 +36,7 @@ import { displayGroups, enquireHref, specSheetHref } from '../data/products';
 <style>
   li { display: flex; flex-direction: column; }
   li :global(.pic img) { mix-blend-mode: multiply; }
-  h3 { margin-top: 20px; }
-  li .t-body-small { margin-top: 3px; }
-  .quiet { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: auto; padding-top: 18px; }
+  h3 { margin-top: 24px; }
+  li .t-body-small { margin-top: 4px; }
+  .quiet { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: auto; padding-top: 16px; }
 </style>

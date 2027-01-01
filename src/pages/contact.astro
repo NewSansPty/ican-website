@@ -51,47 +51,47 @@ const after = [
   </div></section>
 </Base>
 <style>
-  .contact .wrap { padding-block: 157px 100px; }
-  form { margin-top: 43px; }
+  .contact .wrap { padding-block: var(--hero-top) 96px; }
+  form { margin-top: 40px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .row { display: grid; grid-template-columns: 460px minmax(0, 1fr); }
+  .row { display: grid; grid-template-columns: 464px minmax(0, 1fr); }
   .row > .t-title { padding-block: 24px; }
   .reason { display: block; position: relative; }
-  .reason legend { float: left; width: 460px; padding: 31px 20px 29px 0; margin-top: 4px; }
-  .reason .pills { padding: 22px 0 21px; }
-  .reason::after { content: ''; position: absolute; left: 460px; right: 0; bottom: 0; height: 1px; background: var(--line-dark); }
+  .reason legend { float: left; width: 464px; padding: 31px 24px 29px 0; margin-top: 4px; }
+  .reason .pills { padding: 20px 0 19px; }
+  .reason::after { content: ''; position: absolute; left: 464px; right: 0; bottom: 0; height: 1px; background: var(--line-dark); }
   .cell, .row > :global(.select) { padding-block: 24px 23px; border-bottom: 1px solid var(--line-dark); position: relative; transition: border-color 0.2s, box-shadow 0.2s; }
   @media (hover: hover) { .cell:hover, .row > :global(.select:hover) { border-color: var(--white); } }
   .cell:focus-within, .row > :global(.select:focus-within) { border-color: var(--white); box-shadow: inset 0 -1px var(--white); }
   .has-error .cell { border-color: var(--red); box-shadow: inset 0 -1px var(--red); }
   .cell { display: grid; grid-template-columns: minmax(0, 1fr); }
   input:not([type='checkbox'], [type='radio']), textarea { width: 100%; background: none; border: 0; padding: 0; outline: none; color: var(--white); min-height: 28px; }
-  textarea { resize: none; height: 100px; overflow: hidden; }
+  textarea { resize: none; height: 112px; overflow: hidden; }
   ::placeholder { color: var(--hint); opacity: 1; }
   input:-webkit-autofill { -webkit-text-fill-color: var(--white); box-shadow: inset 0 0 0 100px var(--grey-800); caret-color: var(--white); }
   .star { color: var(--red); margin-left: 2px; }
-  .note-required { margin-top: 20px; }
+  .note-required { margin-top: 16px; }
   .note-required .star { margin: 0 2px 0 0; }
   .err { grid-column: 1; display: flex; align-items: center; gap: 8px; padding-top: 8px; }
-  .err::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
+  .err::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; }
   .extra { height: 0; opacity: 0; overflow: hidden; visibility: hidden; position: relative; z-index: 5; }
-  .tick { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; cursor: pointer; position: relative; max-width: 640px; }
-  .tick input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; }
-  .tick i { width: 18px; height: 18px; border: 1.5px solid var(--grey-300); border-radius: 3px; margin-top: 2.5px; display: grid; place-items: center; color: transparent; transition: background-color 0.2s, border-color 0.2s; }
+  .tick { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; cursor: pointer; position: relative; max-width: 640px; }
+  .tick input { position: absolute; opacity: 0; width: 20px; height: 20px; margin: 0; }
+  .tick i { width: 20px; height: 20px; border: 1.5px solid var(--grey-300); border-radius: 3px; margin-top: 2px; display: grid; place-items: center; color: transparent; transition: background-color 0.2s, border-color 0.2s; }
   .tick:hover i { border-color: var(--white); background: var(--grey-700); }
   .tick input:checked + i { background: var(--white); border-color: var(--white); color: var(--black); }
   .tick input:focus-visible + i { outline: 1.5px solid var(--white); outline-offset: 3px; }
   .has-error .tick i { border-color: var(--red); }
-  .consent .cell { padding-top: 28px; } /* the smaller text sits on the baseline of "Your consent" */
-  .note { margin-left: 30px; }
-  .send { padding: 40px 0 0 460px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
-  .send p { max-width: 420px; } .send p a { text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 1099px) { .row { grid-template-columns: 260px minmax(0, 1fr); } .reason legend { width: 260px; } .reason::after { left: 260px; } .send { padding-left: 260px; } }
+  .consent .cell { padding-top: 26px; } /* the smaller text sits on the baseline of "Your consent" */
+  .note { margin-left: 32px; }
+  .send { padding: 40px 0 0 464px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+  .send p { max-width: 424px; } .send p a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1099px) { .row { grid-template-columns: 264px minmax(0, 1fr); } .reason legend { width: 264px; } .reason::after { left: 264px; } .send { padding-left: 264px; } }
   @media (max-width: 799px) {
-    .contact .wrap { padding-block: 128px 72px; }
-    .row { grid-template-columns: 1fr; } .row > .t-title { padding-block: 22px 0; }
+    .contact .wrap { padding-block: var(--hero-top) 72px; }
+    .row { grid-template-columns: 1fr; } .row > .t-title { padding-block: 24px 0; }
     .reason legend { float: none; width: auto; padding: 0; } .reason .pills { padding: 16px 0 24px; } .reason::after { left: 0; }
-    .cell, .row > :global(.select) { padding-block: 10px 18px; } .send { padding-left: 0; padding-top: 32px; }
+    .cell, .row > :global(.select) { padding-block: 8px 15px; } .send { padding-left: 0; padding-top: 32px; }
     .consent .cell { padding-top: 16px; }
   }
 </style>

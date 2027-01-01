@@ -47,19 +47,19 @@ const { variant = 'default' } = Astro.props;
      cuts through the header logo. Spare height goes between the links and the certification marks. */
   .footer { background: var(--black); color: var(--white); position: relative; z-index: 0; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; }
   .footer.is-revealed { position: sticky; bottom: 0; }
-  .wrap { padding-top: calc(var(--clear) - var(--cap)); position: relative; z-index: 1; pointer-events: none; width: 100%; flex: 1; display: flex; flex-direction: column; }
+  .wrap { padding-top: 128px; position: relative; z-index: 1; pointer-events: none; width: 100%; flex: 1; display: flex; flex-direction: column; }
   .wrap :global(a) { pointer-events: auto; }
-  .top { display: grid; grid-template-columns: var(--links-at) 406px 1fr; flex: 1; align-content: start; padding-bottom: 44px; }
+  .top { display: grid; grid-template-columns: var(--links-at) 406px 1fr; flex: 1; align-content: start; padding-bottom: 48px; }
   .cta .btn { margin-top: 32px; }
-  .details { display: flex; gap: 40px; margin-top: 50px; }
+  .details { display: flex; gap: 40px; margin-top: 48px; }
   .details p { display: grid; gap: 4px; align-content: start; justify-items: start; width: 224px; padding-top: 2px; }
   /* Without the invitation the details start the row: the tops of the letters line up with the links. */
   .details:first-child { margin-top: 0; }
-  .details:first-child p { padding-top: 7.5px; }
-  .details:first-child .address { padding-top: 5.5px; }
+  .details:first-child p { padding-top: 5px; }
+  .details:first-child .address { padding-top: 3px; }
   .address { max-width: 336px; }
-  .main-links { display: grid; gap: 16px; align-content: start; justify-items: start; padding-top: 4px; }
-  .small-links { display: grid; gap: 14px; align-content: start; justify-items: start; padding-top: 7.5px; }
+  .main-links { display: grid; gap: 16px; align-content: start; justify-items: start; padding-top: 2px; }
+  .small-links { display: grid; gap: 16px; align-content: start; justify-items: start; padding-top: 5px; }
   .flink { position: relative; display: inline-block; }
   .flink::before { content: ''; position: absolute; inset: -7px 0; }
   .flink :global(.arrow) { position: absolute; left: calc(100% + 10px); top: 50%; margin-top: -7px; opacity: 0; transition: opacity 0.2s; }
@@ -70,31 +70,33 @@ const { variant = 'default' } = Astro.props;
   .address { transition: color 0.2s; }
   @media (hover: hover) { .flink:hover :global(.arrow) { opacity: 1; } }
   .flink:focus-visible :global(.arrow) { opacity: 1; }
-  .marks { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding-bottom: 30px; border-bottom: 1px solid var(--line-dark); }
-  .marks > a { display: flex; align-items: center; gap: 14px; }
+  .marks { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding-bottom: 31px; border-bottom: 1px solid var(--line-dark); }
+  .marks > a { display: flex; align-items: center; gap: 16px; }
   .marks .dim { transition: color 0.2s; }
   @media (hover: hover) { .marks > a:hover .dim { color: var(--white); } }
   .marks :global(.mark) { width: 48px; }
   .marks :global(.mark-barco) { width: 76px; }
   /* The clock starts where the column of small links starts: see .top for the columns. */
-  .clock { --links: 1096px; margin-left: auto; position: relative; width: calc(100% - var(--links)); padding-left: 17px; }
-  .clock::before { content: ''; position: absolute; left: 0; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+  .clock { --links: 1096px; margin-left: auto; position: relative; width: calc(100% - var(--links)); padding-left: 16px; }
+  .clock::before { content: ''; position: absolute; left: 0; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
   .clock time { font-variant-numeric: tabular-nums; }
-  .legal { padding: 19px 0 0; }
-  .dots { flex: none; width: 100%; height: 189px; margin-top: -40px; }
-  @media (max-width: 1379px) { .top { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 2.4fr); column-gap: 24px; } .details { flex-wrap: wrap; gap: 20px 32px; } .clock { --links: calc((100% - 48px) * 9 / 11.4 + 48px); } }
+  .legal { padding: 24px 0 0; }
+  .dots { flex: none; width: 100%; height: 192px; margin-top: -40px; }
+  @media (max-width: 1379px) { .top { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 2.4fr); column-gap: 24px; } .details { flex-wrap: wrap; gap: 24px 32px; } .clock { --links: calc((100% - 48px) * 9 / 11.4 + 48px); } }
+  @media (min-width: 700px) and (max-width: 1099px) { .main-links { padding-top: 1px; } .small-links, .details:first-child p { padding-top: 3px; } .details:first-child .address { padding-top: 1px; } }
   @media (max-width: 899px) {
     .top { grid-template-columns: 1fr 1fr; row-gap: 56px; padding-bottom: 64px; }
     .cta { grid-column: 1 / -1; }
     .clock { width: auto; }
   }
   @media (max-width: 699px) {
+    .wrap { padding-top: 112px; }
     .top { grid-template-columns: 1fr; row-gap: 48px; }
-    .details p { width: auto; gap: 14px; }
-    .small-links { gap: 20px; }
-    .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .details p { width: auto; gap: 16px; }
+      .small-links { gap: 24px; }
+    .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 16px; }
     .clock { margin-left: 0; }
     .address :global(.arrow) { opacity: 1; }
-    .dots { height: 169px; margin-top: -20px; }
+    .dots { height: 168px; margin-top: -24px; }
   }
 </style>

@@ -12,20 +12,20 @@ const { id, title } = Astro.props;
   <ul><slot /></ul>
 </div></section>
 <style>
-  .group { display: grid; grid-template-columns: 393px minmax(0, 1fr); padding-block: var(--clear) 80px; }
+  .group { display: grid; grid-template-columns: 392px minmax(0, 1fr); padding-block: var(--clear) 80px; }
   section[data-filter-item]:not([hidden]) ~ section .group { border-top: 1px solid var(--line-light); }
   .side { position: sticky; top: calc(var(--clear) - var(--cap)); align-self: start; margin-top: calc(var(--cap) * -1); }
   .side .head { position: static; }
-  .who { max-width: 290px; margin-top: 28px; }
-  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 80px 44px; }
-  @media (max-width: 1279px) { .group { grid-template-columns: 300px minmax(0, 1fr); } ul { column-gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .who { max-width: 260px; } }
+  .who { max-width: 288px; margin-top: 24px; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 80px 40px; }
+  @media (max-width: 1279px) { .group { grid-template-columns: 304px minmax(0, 1fr); } ul { column-gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .who { max-width: 264px; } }
   @media (max-width: 899px) {
     .group { grid-template-columns: minmax(0, 1fr); padding-block: 0 56px; }
     .side { display: contents; }
     .side .head { position: sticky; }
-    .who { max-width: 480px; margin: 20px 0 32px; }
+    .who { max-width: 480px; margin: 24px 0 32px; }
     .head:only-child { margin-bottom: 24px; }
-    ul { gap: 48px 20px; }
+    ul { gap: 48px 24px; }
   }
   @media (max-width: 479px) { ul { grid-template-columns: 1fr; } }
 </style>

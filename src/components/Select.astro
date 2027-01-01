@@ -25,11 +25,11 @@ const { name, placeholder, labelledby, groups } = Astro.props;
   button svg { color: var(--white); transition: transform 0.25s var(--ease); }
   button[aria-expanded='true'] svg { transform: rotate(180deg); }
   button.is-filled { color: var(--white); }
-  [role='listbox'] { position: absolute; z-index: 20; left: 0; top: calc(100% + 26px); width: min(440px, 100%); max-height: 360px; overflow-y: auto; overscroll-behavior: contain; background: var(--black); border-radius: 4px; padding: 8px 0; scrollbar-color: var(--grey-600) transparent; }
-  [role='listbox'] p { padding: 16px 16px 6px; }
-  [role='option'] { padding: 8px 16px; display: flex; justify-content: space-between; gap: 16px; cursor: pointer; font: var(--label); min-height: 35px; }
-  [role='option'] .dim { font: var(--caption); line-height: 19px; }
+  [role='listbox'] { position: absolute; z-index: 20; left: 0; top: calc(100% + 24px); width: min(440px, 100%); max-height: 360px; overflow-y: auto; overscroll-behavior: contain; background: var(--black); border-radius: 4px; padding: 8px 0; scrollbar-color: var(--grey-600) transparent; }
+  [role='listbox'] p { padding: 16px 16px 8px; }
+  [role='option'] { padding: 8px 16px; display: flex; justify-content: space-between; gap: 16px; cursor: pointer; font: var(--label); min-height: 36px; }
+  [role='option'] .dim { font: var(--caption); line-height: 20px; }
   [role='option']:global(.is-active) { background: var(--grey-700); }
-  [role='option'][aria-selected='true']::before { content: ''; order: 3; align-self: center; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  [role='option'][aria-selected='true']::before { content: ''; order: 3; align-self: center; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
   @media (max-width: 699px) { [role='option'] { padding-block: 12px; } }
 </style>

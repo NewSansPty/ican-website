@@ -11,19 +11,19 @@ const [, y, w, h] = view;
     <Drawing name={drawing} label={label} view={view} class="device-art" />
     <div class="notes">{notes.map((n) => <p class="t-label" style={`top:${((n.y - y) / h) * 100}%`}>{n.text}</p>)}</div>
   </div></div>
-  <Pic name={photo} alt={alt} sizes="(min-width: 900px) 52vw, 100vw" class="device-photo" eager />
+  <Pic name={photo} alt={alt} sizes="(min-width: 900px) 52vw, 100vw" tall="75vh" class="device-photo" eager />
 </section>
 <style>
-  .device { --edge: max(var(--margin), calc((100% - 1840px) / 2 + var(--margin))); display: grid; grid-template-columns: minmax(0, 1fr) calc(50% - 10px); }
+  .device { --edge: max(var(--margin), calc((100% - 1840px) / 2 + var(--margin))); display: grid; grid-template-columns: minmax(0, 1fr) calc(50% - 12px); }
   @media (min-width: 1200px) { .device { grid-template-columns: minmax(0, 1fr) calc(var(--menu-at) + var(--edge)); } }
-  .area { container-type: size; margin: clamp(24px, 5svh, 56px) 12px clamp(24px, 5svh, 56px) max(var(--margin), calc((100vw - 1840px) / 2 + var(--margin))); }
+  .area { container-type: size; margin: clamp(24px, round(5svh, 8px), 56px) 16px clamp(24px, round(5svh, 8px), 56px) max(var(--margin), calc((100vw - 1840px) / 2 + var(--margin))); }
   /* As tall as the space allows, with room beside it for the notes. */
-  .set { --tall: min(100cqh, 820px, calc((100cqw - 150px) * var(--h) / var(--w))); display: flex; align-items: center; height: 100%; }
+  .set { --tall: min(100cqh, 824px, calc((100cqw - 150px) * var(--h) / var(--w))); display: flex; align-items: center; height: 100%; }
   .set :global(.device-art) { flex: none; height: var(--tall); width: calc(var(--tall) * var(--w) / var(--h)); }
   .set :global(.device-art svg) { height: 100%; }
   .notes { position: relative; flex: 1; height: var(--tall); }
-  .notes p { position: absolute; left: 10px; right: 0; max-width: 220px; transform: translateY(-9.5px); }
+  .notes p { position: absolute; left: 8px; right: 0; max-width: 224px; transform: translateY(-10px); }
   .device :global(.device-photo) { height: 100%; }
-  @media (max-width: 899px) { .device { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); } .area { margin: 28px var(--margin); } }
-  @media (max-width: 699px) { .area { margin-block: 18px; } .set { --tall: min(100cqh, calc((100cqw - 120px) * var(--h) / var(--w))); } .notes p { font: 500 13px/16px var(--font); transform: translateY(-8px); } }
+  @media (max-width: 899px) { .device { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); } .area { margin: 32px var(--margin); } }
+  @media (max-width: 699px) { .area { margin-block: 16px; } .set { --tall: min(100cqh, calc((100cqw - 120px) * var(--h) / var(--w))); } .notes p { font: 500 13px/16px var(--font); transform: translateY(-8px); } }
 </style>

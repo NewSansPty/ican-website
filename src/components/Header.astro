@@ -66,7 +66,7 @@ const here = (href: string) => path === href || path.startsWith(href + '/');
   /* The current pill grows 16px to the left for its dot, which gets the same 26px margin as the arrow on the right.
      The words keep their places: after the first item the pill takes the room from the space before it. */
   .nav .top[aria-current] { padding-left: 42px; }
-  .nav .top[aria-current]::before { content: ''; position: absolute; left: 26px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .nav .top[aria-current]::before { content: ''; position: absolute; left: 26px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
   .nav > ul > li.here:not(:first-child) { margin-left: -16px; }
   @media (hover: hover) { .nav .top:hover { background: var(--grey-700); } }
   .nav .top svg { margin-left: 8px; transition: transform 0.25s var(--ease); }
@@ -86,11 +86,11 @@ const here = (href: string) => path === href || path.startsWith(href + '/');
   .burger[aria-expanded='true'] b:last-child { transform: rotate(-45deg); }
   .menu { position: fixed; inset: 0; z-index: 40; background: var(--grey-800); color: var(--white); padding: 128px var(--margin) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; overflow-y: auto; }
   .menu li + li { border-top: 1px solid var(--line-dark); }
-  .menu li a { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
-  .menu li a[aria-current]::before { content: ''; order: 2; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-right: 2px; }
+  .menu li a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0 15px; }
+  .menu li a[aria-current]::before { content: ''; order: 2; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-right: 4px; }
   .menu li a[aria-current] :global(.arrow) { display: none; }
-  .menu li :global(.arrow) { width: 22px; height: 22px; }
-  .menu p { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+  .menu li :global(.arrow) { width: 24px; height: 24px; }
+  .menu p { display: flex; flex-wrap: wrap; gap: 16px 32px; }
   @media (max-width: 899px) { .nav { display: none; } .burger { display: inline-flex; } }
   @media (max-width: 699px) { .burger, .nav { top: 16px; } }
   @media (min-width: 900px) { .menu { display: none; } }
