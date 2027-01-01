@@ -12,7 +12,7 @@ Astro, GSAP and Lenis. Built from the Figma page "Front-end Design".
 - `src/data/products.ts`: products and displays. Set `specSheet` to a file in `public/documents/` and the "Spec sheet" links become downloads.
 - `src/data/site.ts`: menu, contact details and the service options in the form.
 - `src/data/projects.ts`, `src/data/faq.ts`: projects and questions.
-- `src/scripts/`: one file for each interaction (preloader, dither, header, footer, scroll, filters, faq, contact).
+- `src/scripts/`: one file for each interaction (preloader, header, footer, scroll, filters, faq, contact).
 - `src/assets/svg/`: line drawings, placed inline so that they can be animated.
 
 ## Before launch

@@ -1,15 +1,15 @@
 ---
-/** A photo that loads as a black and grey dither, then turns to full colour. Hero photos skip the dither and load first. */
+/** A photo on a very light dotted ground, which shows only until the photo has loaded. Hero photos are `eager`: they load first. */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
-interface Props { name: string; alt: string; ratio?: string; sizes: string; eager?: boolean; hero?: boolean; class?: string; position?: string }
-const { name, alt, ratio, sizes, hero = false, eager = hero, class: cls, position } = Astro.props;
+interface Props { name: string; alt: string; ratio?: string; sizes: string; eager?: boolean; class?: string; position?: string }
+const { name, alt, ratio, sizes, eager = false, class: cls, position } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*.jpg', { eager: true });
 const src = files[`../assets/img/${name}.jpg`]?.default;
 if (!src) throw new Error(`No image called ${name}.jpg in src/assets/img`);
 const widths = [480, 800, 1200, 1600, 2400].filter((w) => w < src.width);
 const img = await getImage({ src, widths: [...widths, src.width], format: 'webp', quality: 80 });
 ---
-<div class:list={['pic', hero && 'is-ready', cls]} data-pic={hero ? undefined : ''} style={ratio && `aspect-ratio:${ratio}`}>
-  <img src={img.src} srcset={img.srcSet.attribute} sizes={sizes} width={src.width} height={src.height} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding={hero ? 'sync' : 'async'} style={position && `object-position:${position}`} />
+<div class:list={['pic', cls]} style={ratio && `aspect-ratio:${ratio}`}>
+  <img src={img.src} srcset={img.srcSet.attribute} sizes={sizes} width={src.width} height={src.height} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding={eager ? 'sync' : 'async'} onload="this.parentNode.classList.add('is-loaded')" style={position && `object-position:${position}`} />
 </div>

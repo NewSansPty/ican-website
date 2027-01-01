@@ -3,7 +3,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { reduced } from './env';
 import { runPreloader } from './preloader';
-import { initDither } from './dither';
 import { initHeader } from './header';
 import { initFooter } from './footer';
 import { initStack } from './scroll';
@@ -37,6 +36,5 @@ document.documentElement.classList.add('ready');
 lenis?.stop();
 runPreloader().then(() => {
   lenis?.start();
-  initDither();
   drawings.forEach((wait) => wait?.());
 });
