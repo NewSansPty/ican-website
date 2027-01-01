@@ -42,8 +42,9 @@ import { faq } from '../data/faq';
   button[aria-expanded='true'] i::after { transform: rotate(0); }
   .panel { overflow: hidden; }
   .panel p { max-width: 680px; padding: 12px 64px 36px 0; }
-  @media (min-width: 900px) { .split h2 { margin-top: -8px; } }
-  @media (min-width: 900px) and (max-width: 1099px) { .faq { gap: 72px; } .split { grid-template-columns: 280px minmax(0, 1fr); } }
+  /* On desktop the questions line up with the large links in the footer. */
+  @media (min-width: 900px) { .split { grid-template-columns: var(--links-at) minmax(0, 1fr); } .split h2 { margin-top: -8px; } }
+  @media (min-width: 900px) and (max-width: 1099px) { .faq { gap: 72px; } .panel p { padding-right: 40px; } }
   @media (max-width: 899px) { .faq { padding-block: 0 72px; gap: 16px; } .split { row-gap: 0; grid-template-columns: minmax(0, 1fr); } .item:first-child { border-top: 0; } }
   @media (max-width: 699px) { .panel p { padding-right: 0; padding-top: 4px; } }
 </style>
