@@ -4,7 +4,7 @@ import { dotField } from './dots';
 export function initFooter() {
   const footer = $('[data-footer]')!;
   // The page lifts off the footer, if the whole footer fits on the screen.
-  const fit = () => footer.classList.toggle('is-revealed', footer.offsetHeight <= innerHeight);
+  const fit = () => footer.classList.toggle('is-revealed', footer.offsetHeight <= innerHeight + 1);
   fit();
   new ResizeObserver(fit).observe(footer);
   addEventListener('resize', fit);

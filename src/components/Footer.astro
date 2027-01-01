@@ -46,11 +46,13 @@ const { variant = 'default' } = Astro.props;
   <canvas class="dots" data-dots aria-hidden="true"></canvas>
 </footer>
 <style>
-  .footer { background: var(--black); color: var(--white); position: relative; z-index: 0; overflow: hidden; }
+  /* At least as tall as the window, so that the page above is out of sight at the end and never
+     cuts through the header logo. Spare height goes between the links and the certification marks. */
+  .footer { background: var(--black); color: var(--white); position: relative; z-index: 0; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; }
   .footer.is-revealed { position: sticky; bottom: 0; }
-  .wrap { padding-top: 72px; position: relative; z-index: 1; pointer-events: none; }
+  .wrap { padding-top: 128px; position: relative; z-index: 1; pointer-events: none; width: 100%; flex: 1; display: flex; flex-direction: column; }
   .wrap :global(a) { pointer-events: auto; }
-  .top { display: grid; grid-template-columns: 690px 406px 1fr; min-height: 428px; padding-bottom: 60px; }
+  .top { display: grid; grid-template-columns: 690px 406px 1fr; flex: 1; align-content: start; padding-bottom: 44px; }
   .cta .btn { margin-top: 32px; }
   .big-logo { display: block; width: 160px; height: 55.5px; margin-top: 4px; }
   .big-logo :global(svg) { width: 100%; height: 100%; }
@@ -76,7 +78,7 @@ const { variant = 'default' } = Astro.props;
   .clock::before { content: ''; position: absolute; left: -17px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
   .clock time { font-variant-numeric: tabular-nums; }
   .legal { padding: 19px 0 0; }
-  .dots { width: 100%; height: 189px; margin-top: -40px; }
+  .dots { flex: none; width: 100%; height: 189px; margin-top: -40px; }
   @media (max-width: 1379px) { .top { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 2.4fr); column-gap: 24px; } .details { flex-wrap: wrap; gap: 20px 32px; } .clock { width: auto; } }
   @media (max-width: 899px) {
     .top { grid-template-columns: 1fr 1fr; row-gap: 56px; padding-bottom: 64px; }
