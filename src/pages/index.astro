@@ -79,7 +79,7 @@ const steps = [
   .systems .wrap { display: grid; grid-template-columns: 276px minmax(0, 1016px); justify-content: space-between; gap: 48px; padding-block: 67px 72px; align-items: end; }
   .list { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; }
   .list li { border-top: 1px solid var(--line-dark); padding: 12px 0; }
-  @media (max-width: 1099px) { .systems .wrap { grid-template-columns: 1fr; } .list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } }
+  @media (max-width: 1099px) { .systems .wrap { grid-template-columns: 1fr; } .systems :global(.art) { order: -1; } .list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } }
   @media (max-width: 699px) { .systems .wrap { padding-block: 48px; gap: 40px; } .list { grid-template-columns: 1fr; gap: 28px; } .systems :global(.art) { margin-inline: calc(var(--margin) * -0.6); } }
 
   .about .wrap { padding-block: var(--band) 112px; }
