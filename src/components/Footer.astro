@@ -11,7 +11,7 @@ const { variant = 'default' } = Astro.props;
       <div class="cta">
         {variant === 'default' && (
           <>
-            <p class="t-heading">Get in touch.<br /><span class="dim">We’d love to hear from you.</span></p>
+            <p class="t-heading">How can we help?<span class="dim second">Ask about a product, a service or a project.</span></p>
             <a class="btn btn-white btn-tile" href="/contact">Send a message <i class="tile"><Arrow /></i></a>
           </>
         )}
@@ -43,6 +43,7 @@ const { variant = 'default' } = Astro.props;
   <canvas class="dots" data-dots aria-hidden="true"></canvas>
 </footer>
 <style>
+  .second { display: block; text-wrap: balance; }
   /* At least as tall as the window, so that the page above is out of sight at the end and never
      cuts through the header logo. Spare height goes between the links and the certification marks. */
   .footer { background: var(--black); color: var(--white); position: relative; z-index: 0; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; }

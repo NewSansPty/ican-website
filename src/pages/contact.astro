@@ -12,9 +12,9 @@ const after = [
   { id: 'phone', label: 'Phone', placeholder: 'Include the area code', type: 'tel', autocomplete: 'tel' },
 ];
 ---
-<Base title="Contact us, Ican" description="Get in touch about a product, a project or a service." footer="contact">
+<Base title="Contact us, Ican" description="Ask about a product, a service or a project." footer="contact">
   <section class="contact on-black" data-tone="dark"><div class="wrap">
-    <h1 class="t-display">Get in touch.<br /><span class="dim">We’d love to hear from you.</span></h1>
+    <h1 class="t-display">How can we help?<span class="dim second">Ask about a product, a service or a project.</span></h1>
     <p class="t-body-small dim note-required"><span class="star" aria-hidden="true">*</span>Required fields</p>
     <form data-contact data-families={JSON.stringify(Object.fromEntries(theatreProducts.filter((p) => p.options).map((p) => [p.id, p.name])))} data-to={contact.email} novalidate>
       <fieldset class="row reason">
@@ -51,6 +51,7 @@ const after = [
   </div></section>
 </Base>
 <style>
+  .second { display: block; text-wrap: balance; }
   .contact .wrap { padding-block: var(--hero-top) 96px; }
   form { margin-top: 40px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
