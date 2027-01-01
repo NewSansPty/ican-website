@@ -42,7 +42,7 @@ export const theatreProducts: TheatreProduct[] = [
     description: 'Both route video in the theatre. We have installed SLiM AV for general, gynae and cardiac surgery. SLiM iP works with Barco Nexxis, which carries the video over an IP network.',
     options: [{ id: 'slim-av', name: 'SLiM AV' }, { id: 'slim-ip', name: 'SLiM iP' }],
   },
-  { id: 'connectanywhere', name: 'ConnectAnywhere', image: 'christiaan-barnard', description: 'Specialized cabling and medical network infrastructure for theatres.' },
+  { id: 'connectanywhere', name: 'ConnectAnywhere', image: 'christiaan-barnard', description: 'Specialised cabling and medical network infrastructure for theatres.' },
   { id: 'synclock', name: 'SynClock', image: 'synclock', href: '/theatre-systems/synclock', description: 'Synchronised clocks: large format from 24 to 75 inch, 7 inch for wards, and 7 inch with theatre calls.' },
 ];
 
