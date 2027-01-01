@@ -16,7 +16,8 @@ import { displayGroups, enquireHref, specSheetHref } from '../data/products';
   <div class="on-white" data-tone="light" data-filter-list>
     {displayGroups.map((g) => (
       <section class="wrap" data-filter-item={g.id} aria-labelledby={`${g.id}-title`}><div class="group">
-        <div class="head"><h2 class="t-heading" id={`${g.id}-title`}>{g.name}</h2><p class="t-title">{g.audience}{g.note && <span class="muted"> {g.note}</span>}</p></div>
+        <div class="head stick"><h2 class="t-heading" id={`${g.id}-title`}>{g.name}</h2></div>
+        <div class="who"><p class="t-title">{g.audience}{g.note && <span class="muted"> {g.note}</span>}</p></div>
         <ul>
           {g.items.map((d) => (
             <li>
@@ -38,18 +39,22 @@ import { displayGroups, enquireHref, specSheetHref } from '../data/products';
   .group { display: grid; grid-template-columns: 393px minmax(0, 1fr); padding-block: 80px; }
   section[data-filter-item]:not([hidden]) ~ section .group { border-top: 1px solid var(--line-light); }
   /* The heading stays in view while its products scroll past, as on embera.com. */
-  .head { position: sticky; top: 112px; align-self: start; margin-top: -8px; }
-  .head p { margin-top: 28px; max-width: 290px; }
+  .head { grid-area: 1 / 1; margin-top: -8px; }
+  .who { grid-area: 1 / 1; position: sticky; top: 192px; align-self: start; margin-top: 72px; }
+  .who p { max-width: 290px; }
+  .group ul { grid-area: 1 / 2; }
   .group ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 80px 44px; }
   .group li { display: flex; flex-direction: column; }
   .group :global(.pic img) { mix-blend-mode: multiply; }
   .group h3 { margin-top: 20px; }
   .group li .t-body-small { margin-top: 3px; }
   .quiet { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: auto; padding-top: 18px; }
-  @media (max-width: 1279px) { .group { grid-template-columns: 300px minmax(0, 1fr); } .group ul { column-gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .head p { max-width: 260px; } }
+  @media (max-width: 1279px) { .group { grid-template-columns: 300px minmax(0, 1fr); } .group ul { column-gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .who p { max-width: 260px; } }
   @media (max-width: 899px) {
-    .group { grid-template-columns: 1fr; row-gap: 36px; padding-block: 56px; }
-    .head { position: static; } .head p { margin-top: 12px; max-width: 480px; }
+    .group { grid-template-columns: minmax(0, 1fr); padding-block: 0 56px; }
+    .head, .who, .group ul { grid-area: auto; }
+    .head { margin-top: 0; }
+    .who { position: static; margin: 20px 0 32px; } .who p { max-width: 480px; }
     .group ul { gap: 48px 20px; }
   }
   @media (max-width: 479px) { .group ul { grid-template-columns: 1fr; } }

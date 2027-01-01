@@ -1,11 +1,22 @@
 ---
 /** Enquire (black button) and Spec sheet (quiet link), as on Theatre systems. */
 import Arrow from './Arrow.astro';
-import { enquireHref, specSheetHref, type Product } from '../data/products';
-interface Props { product: Product; specLabel?: string }
-const { product, specLabel = 'Spec sheet' } = Astro.props;
+import { enquireHref, specSheetHref, type TheatreProduct } from '../data/products';
+interface Props { product: TheatreProduct; specLabel?: string; /** Opens the product's page instead of the contact form. */ learnHref?: string }
+const { product, specLabel = 'Spec sheet', learnHref } = Astro.props;
 ---
-<div class="actions">
-  <a class="btn btn-black" href={enquireHref(product.id)} aria-label={`Enquire about ${product.name}`}>Enquire <Arrow /></a>
+<div class:list={['actions', product.mounts && 'has-mounts']}>
+  {product.mounts ? product.mounts.map((m) => (
+    <div><p class="t-label">{m.label}</p><a class="btn btn-black" href={enquireHref(m.id)} aria-label={`Enquire about ${product.name}, ${m.label.toLowerCase()}`}>Enquire <Arrow /></a></div>
+  )) : learnHref ? (
+    <a class="btn btn-black" href={learnHref} aria-label={`Learn more about ${product.name}`}>Learn more <Arrow /></a>
+  ) : (
+    <a class="btn btn-black" href={enquireHref(product.id)} aria-label={`Enquire about ${product.name}`}>Enquire <Arrow /></a>
+  )}
   <a class="link" href={specSheetHref(product)} download={product.specSheet ? '' : undefined} aria-label={`${specLabel}, ${product.name}`}>{specLabel} <Arrow kind="down" /></a>
 </div>
+<style>
+  .has-mounts { align-items: flex-end; gap: 24px; }
+  .has-mounts .t-label { margin-bottom: 14px; }
+  .has-mounts .link { margin-bottom: 6px; }
+</style>

@@ -11,7 +11,7 @@ export function initHeader(lenis?: Lenis) {
   const [dark, light] = [$('.brand-dark', brand)!, $('.brand-light', brand)!];
   const main = $('main')!;
   const bands = $$('[data-tone]', main);
-  const photo = $('[data-enlarge] [data-pic]', main);
+  const photo = $('[data-pale] [data-pic]', main);
   let last = '';
   let menuOpen = false;
 
@@ -27,7 +27,7 @@ export function initHeader(lenis?: Lenis) {
       }
       const end = main.getBoundingClientRect().bottom - box.top;
       if (end < h) ranges.push([Math.max(0, end), h]);
-      // The big theatre photo is pale: once it reaches the logo, the logo turns black.
+      // The big theatre photo is pale: where it passes behind the logo, the logo is black.
       const r = photo?.getBoundingClientRect();
       if (r && r.left < box.left + 10) {
         const [a, b] = [Math.max(0, r.top - box.top), Math.min(h, r.bottom - box.top)];

@@ -1,7 +1,7 @@
 ---
 import Actions from './Actions.astro';
-import type { Product } from '../data/products';
-interface Props { rows: [string, string][]; product: Product }
+import type { TheatreProduct } from '../data/products';
+interface Props { rows: [string, string][]; product: TheatreProduct }
 const { rows, product } = Astro.props;
 ---
 <section class="specs section on-white" data-tone="light"><div class="wrap split">

@@ -9,7 +9,7 @@ import { faq } from '../data/faq';
   </div></section>
   <div class="on-white section faq" data-tone="light">
     {faq.map((g, gi) => (
-      <section class="wrap split"><h2 class="t-heading">{g.title}</h2>
+      <section class="wrap split"><h2 class="t-heading stick">{g.title}</h2>
         <div>
           {g.items.map(([q, a], i) => {
             const open = gi === 0 && i === 0;
@@ -42,6 +42,8 @@ import { faq } from '../data/faq';
   button[aria-expanded='true'] i::after { transform: rotate(0); }
   .panel { overflow: hidden; }
   .panel p { max-width: 680px; padding: 12px 64px 36px 0; }
-  @media (max-width: 1099px) { .faq { gap: 72px; } .split { row-gap: 20px; } }
+  @media (min-width: 900px) { .split h2 { margin-top: -8px; } }
+  @media (min-width: 900px) and (max-width: 1099px) { .faq { gap: 72px; } .split { grid-template-columns: 280px minmax(0, 1fr); } }
+  @media (max-width: 899px) { .faq { padding-block: 0 72px; gap: 16px; } .split { row-gap: 0; grid-template-columns: minmax(0, 1fr); } .item:first-child { border-top: 0; } }
   @media (max-width: 699px) { .panel p { padding-right: 0; padding-top: 4px; } }
 </style>

@@ -6,7 +6,8 @@ import { runPreloader } from './preloader';
 import { initDither } from './dither';
 import { initHeader } from './header';
 import { initFooter } from './footer';
-import { initStack, initEnlarge } from './scroll';
+import { initStack } from './scroll';
+import { initSteps } from './steps';
 import { initFilters } from './filters';
 import { initFaq } from './faq';
 import { initContact } from './contact';
@@ -24,7 +25,7 @@ if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
 initHeader(lenis);
 initFooter();
 initStack();
-initEnlarge();
+initSteps();
 initFilters(lenis);
 initFaq();
 initContact();

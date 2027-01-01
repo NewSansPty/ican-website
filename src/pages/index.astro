@@ -9,10 +9,10 @@ const bands = [
   { id: 'displays', title: 'Displays', label: 'Barco Gold Partner', text: 'Medical displays for diagnosis, surgery and clinical review.', image: 'radiologist', alt: 'Radiologist reading images on a Barco display', link: 'See displays', href: '/displays' },
 ];
 const steps = [
-  { title: 'Consulting', text: 'We work out what each theatre needs, clinically and technically.', art: 'consulting' },
-  { title: 'Planning', text: 'We draw up the layout, cabling plan and equipment schedule.', art: 'planning' },
-  { title: 'Implementation', text: 'We install and integrate the equipment on site.', art: 'implementation' },
-  { title: 'Commissioning', text: 'We test the theatre and hand it over to the hospital.', art: 'commissioning' },
+  { title: 'Consulting', text: 'We work out what each theatre needs, clinically and technically.' },
+  { title: 'Planning', text: 'We draw up the layout, cabling plan and equipment schedule.' },
+  { title: 'Implementation', text: 'We install and integrate the equipment on site.' },
+  { title: 'Commissioning', text: 'We test the theatre and hand it over to the hospital.' },
 ];
 ---
 <Base title="Ican, medical visualisation for operating theatres and hospitals" description="We design and install operating theatre systems, and supply displays for surgery, diagnosis and clinical review across Southern Africa.">
@@ -61,17 +61,17 @@ const steps = [
 
   <section class="steps on-white" data-tone="light"><div class="wrap">
     <h2 class="label">What we do</h2>
-    <ol>
+    <ol data-carousel>
       {steps.map((s, i) => (
         <li class="on-grey">
-          <span class="t-title" aria-hidden="true">{i + 1}</span>
-          <Drawing name={s.art} class="step-art" />
+          <canvas data-number={i + 1} aria-hidden="true"></canvas>
           <h3 class="t-title">{s.title}</h3>
           <i class="node"></i>
           <p class="t-body muted">{s.text}</p>
         </li>
       ))}
     </ol>
+    <div class="pager" data-pager aria-hidden="true">{steps.map(() => <i></i>)}</div>
   </div></section>
 </Base>
 <style>
@@ -116,13 +116,19 @@ const steps = [
   .steps .wrap::before { content: ''; position: absolute; top: 80px; left: var(--margin); right: var(--margin); height: 1px; background: var(--line-light); }
   .steps ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 45px; }
   .steps li { position: relative; min-height: 493px; padding: 20px 20px 40px; overflow: hidden; }
-  .steps :global(.step-art) { position: absolute; right: 0; top: 15px; }
-  .steps :global(.step-art svg) { width: auto; max-width: none; }
+  .steps canvas { width: 224px; height: 224px; }
   .steps h3 { position: absolute; top: 284px; }
   .steps li::after { content: ''; position: absolute; left: 0; right: 0; top: 339px; height: 1px; background: var(--line-light); }
   .node { position: absolute; z-index: 1; right: 20px; top: 330px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--grey-300); background: var(--grey-100); }
   .steps li:last-child .node { background: var(--red); border-color: var(--red); }
-  .steps li p { margin-top: 326px; max-width: 290px; }
+  .steps li p { margin-top: 122px; max-width: 290px; }
+  .pager { display: none; }
   @media (max-width: 1279px) { .steps ol { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 699px) { .steps .wrap { padding-block: 96px 56px; } .steps .wrap::before { top: 56px; } .steps ol { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; } .steps li { min-height: 460px; } }
+  @media (max-width: 699px) { .steps .wrap { padding-block: 96px 56px; } .steps .wrap::before { top: 56px; } .steps ol { display: flex; gap: 12px; margin: 32px calc(var(--margin) * -1) 0; padding-inline: var(--margin); scroll-padding-inline: var(--margin); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .steps ol::-webkit-scrollbar { display: none; }
+    .steps li { flex: 0 0 min(300px, 78vw); min-height: 456px; scroll-snap-align: start; }
+    .pager { display: flex; gap: 10px; margin-top: 24px; }
+    .pager i { width: 8px; height: 8px; border-radius: 50%; background: var(--grey-300); transition: background-color 0.2s; }
+    .pager i:global(.is-on) { background: var(--red); }
+  }
 </style>

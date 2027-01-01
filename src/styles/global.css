@@ -8,6 +8,7 @@
   --grey-800: #1f1f1f;
   --black: #111;
   --red: #fc0404;
+  --hint: #757575; /* suggested text inside form fields */
   --line-light: rgb(17 17 17 / 0.18);
   --line-dark: rgb(255 255 255 / 0.2);
 
@@ -135,6 +136,14 @@ main { position: relative; z-index: 1; background: var(--white); }
 .pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .js .pic:not(.is-ready) { background: #b4b4b4 radial-gradient(circle, #8a8a8a 1px, transparent 1.4px) 0 0 / 6px 6px; }
 .js .pic:not(.is-ready) img { opacity: 0; }
+
+/* Group titles that stay in view. Beside the group on wide screens; below 900px a white
+   strip that runs behind the logo and menu, until the next group pushes it away. */
+.stick { position: sticky; top: 112px; align-self: start; }
+@media (max-width: 899px) {
+  .stick { top: 0; z-index: 3; background: var(--white); margin-inline: calc(var(--margin) * -1); padding: 84px var(--margin) 14px; border-bottom: 1px solid var(--line-light); }
+  .stick.t-heading, .stick .t-heading { font-size: 28px; line-height: 34px; letter-spacing: -0.035em; }
+}
 
 /* Two-column facts */
 .facts > div { display: grid; grid-template-columns: 260px minmax(0, 1fr); padding: 17px 0 16px; border-top: 1px solid var(--line-light); }

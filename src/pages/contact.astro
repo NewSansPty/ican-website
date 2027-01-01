@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import Select from '../components/Select.astro';
-import { productOptions } from '../data/products';
+import { productOptions, theatreProducts } from '../data/products';
 import { contact, services } from '../data/site';
 const reasons = [['General', 'General question'], ['Product', 'Product'], ['Project', 'Project'], ['Service', 'Service']];
 const after = [
@@ -15,31 +15,32 @@ const after = [
 <Base title="Contact us, Ican" description="Get in touch about a product, a project or a service." footer="contact">
   <section class="contact on-black" data-tone="dark"><div class="wrap">
     <h1 class="t-display">Get in touch.<br /><span class="dim">We’d love to hear from you.</span></h1>
-    <form data-contact data-to={contact.email} novalidate>
+    <form data-contact data-families={JSON.stringify(Object.fromEntries(theatreProducts.filter((p) => p.options).map((p) => [p.id, p.name])))} data-to={contact.email} novalidate>
       <fieldset class="row reason">
         <legend class="t-title">Reason for enquiry</legend>
         <div class="pills">{reasons.map(([v, l], i) => <label class="pill"><input type="radio" name="reason" value={v} checked={i === 0} />{l}</label>)}</div>
+        <p class="t-body-small dim note-required"><span class="star" aria-hidden="true">*</span>Required fields</p>
       </fieldset>
       <div class="extra" data-when="Product" inert><div class="row" data-field><span class="t-title" id="product-label">Product</span><Select name="product" placeholder="Choose a product" labelledby="product-label" groups={productOptions} /></div></div>
       <div class="extra" data-when="Service" inert><div class="row" data-field><span class="t-title" id="service-label">Service</span><Select name="service" placeholder="Choose a service" labelledby="service-label" groups={[{ options: services.map((s) => ({ id: s, name: s })) }]} /></div></div>
       <div class="extra" data-when="Project" inert><div class="row" data-field><label class="t-title" for="project">Project name</label><div class="cell"><input class="t-title" id="project" name="project" placeholder="Name of the hospital or project" autocomplete="off" /></div></div></div>
       <div class="row" data-field>
-        <label class="t-title" for="question">Your question</label>
-        <div class="cell"><textarea class="t-title" id="question" name="question" placeholder="Type your question" required aria-describedby="question-error"></textarea><span class="t-label dim req" aria-hidden="true">Required</span><p class="err t-label" id="question-error" data-error hidden><span>This field is required.</span></p></div>
+        <label class="t-title" for="question">Your question<span class="star" aria-hidden="true">*</span></label>
+        <div class="cell"><textarea class="t-title" id="question" name="question" placeholder="Type your question" required aria-describedby="question-error"></textarea><p class="err t-label" id="question-error" data-error hidden><span>This field is required.</span></p></div>
       </div>
       {after.map((f) => (
         <div class="row" data-field>
-          <label class="t-title" for={f.id}>{f.label}</label>
+          <label class="t-title" for={f.id}>{f.label}{f.required && <span class="star" aria-hidden="true">*</span>}</label>
           <div class="cell"><input class="t-title" id={f.id} name={f.id} type={(f.type ?? "text") as "text"} placeholder={f.placeholder} autocomplete={f.autocomplete as any} required={f.required} aria-describedby={f.required ? `${f.id}-error` : undefined} />
-            {f.required && <><span class="t-label dim req" aria-hidden="true">Required</span><p class="err t-label" id={`${f.id}-error`} data-error hidden><span>This field is required.</span></p></>}</div>
+            {f.required && <><p class="err t-label" id={`${f.id}-error`} data-error hidden><span>This field is required.</span></p></>}</div>
         </div>
       ))}
       <div class="row consent" data-field>
-        <span class="t-title">Your consent</span>
+        <span class="t-title">Your consent<span class="star" aria-hidden="true">*</span></span>
         <div class="cell">
           <div><label class="t-body tick"><input type="checkbox" name="consent" required aria-describedby="consent-note consent-error" /><i><svg width="12" height="9" viewBox="0 0 12 9" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 4.5 3.3 3.3L11 1" /></svg></i><span>I agree that Ican may use these details to reply to my enquiry, under the Protection of Personal Information Act (POPIA).</span></label>
           <p class="t-body-small dim note" id="consent-note">You can ask us to correct or delete them at any time.</p></div>
-          <span class="t-label dim req" aria-hidden="true">Required</span>
+          
           <p class="err t-label note" id="consent-error" data-error hidden><span>Please tick the box so that we can reply.</span></p>
         </div>
       </div>
@@ -64,12 +65,14 @@ const after = [
   @media (hover: hover) { .cell:hover, .row > :global(.select:hover) { border-color: var(--white); } }
   .cell:focus-within, .row > :global(.select:focus-within) { border-color: var(--white); box-shadow: inset 0 -1px var(--white); }
   .has-error .cell { border-color: var(--red); box-shadow: inset 0 -1px var(--red); }
-  .cell { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; }
+  .cell { display: grid; grid-template-columns: minmax(0, 1fr); }
   input:not([type='checkbox'], [type='radio']), textarea { width: 100%; background: none; border: 0; padding: 0; outline: none; color: var(--white); min-height: 28px; }
   textarea { resize: none; height: 100px; overflow: hidden; }
-  ::placeholder { color: var(--grey-300); opacity: 1; }
+  ::placeholder { color: var(--hint); opacity: 1; }
   input:-webkit-autofill { -webkit-text-fill-color: var(--white); box-shadow: inset 0 0 0 100px var(--grey-800); caret-color: var(--white); }
-  .req { padding-top: 7px; }
+  .star { color: var(--red); margin-left: 2px; }
+  .note-required { position: absolute; right: 0; top: 34px; }
+  .note-required .star { margin: 0 2px 0 0; }
   .err { grid-column: 1; display: flex; align-items: center; gap: 8px; padding-top: 8px; }
   .err::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
   .extra { height: 0; opacity: 0; overflow: hidden; visibility: hidden; position: relative; z-index: 5; }
@@ -88,7 +91,7 @@ const after = [
   @media (max-width: 799px) {
     .contact .wrap { padding-block: 128px 72px; }
     .row { grid-template-columns: 1fr; } .row > .t-title { padding-block: 22px 0; }
-    .reason legend { float: none; width: auto; padding: 0; } .reason .pills { padding: 16px 0 24px; } .reason::after { left: 0; }
+    .reason legend { float: none; width: auto; padding: 0; } .reason .pills { padding: 16px 0 24px; } .reason::after { left: 0; } .note-required { top: -30px; }
     .cell, .row > :global(.select) { padding-block: 10px 18px; } .send { padding-left: 0; padding-top: 32px; }
     .consent .cell { padding-top: 16px; }
   }

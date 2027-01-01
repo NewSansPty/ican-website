@@ -101,7 +101,9 @@ export function initContact() {
     pick('Product');
     selects.product.choose(q.get('product')!);
   } else if (q.has('reason')) pick(q.get('reason')!);
-  const product = $<HTMLInputElement>('input[name=product]', form)!.dataset.label;
+  // A spec sheet request for a product with two versions (Ally, SLiM) names the product and leaves the choice open.
+  const families = JSON.parse(form.dataset.families!) as Record<string, string>;
+  const product = $<HTMLInputElement>('input[name=product]', form)!.dataset.label || families[q.get('product') ?? ''];
   const ask: Record<string, string> = {
     'spec-sheet': `Please send me the spec sheet for the ${product || 'product'}.`,
     'iso-13485': 'Please send me your ISO 13485:2016 certificate.',

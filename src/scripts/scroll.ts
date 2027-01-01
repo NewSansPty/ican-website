@@ -1,5 +1,4 @@
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { $, $$, reduced } from './env';
 
 /**
@@ -30,26 +29,4 @@ export function initStack() {
       gsap.set(title, { clearProps: 'transform' });
     };
   });
-}
-
-/** Theatre systems: the photo starts small and grows to the edges of the screen. */
-export function initEnlarge() {
-  const stage = $('[data-enlarge]');
-  if (!stage || reduced) return;
-  const pic = stage.firstElementChild as HTMLElement;
-  gsap.matchMedia().add({ small: '(max-width: 699px)', large: '(min-width: 700px)' }, (c) => {
-    const top = () => stage.getBoundingClientRect().top + scrollY;
-    gsap.fromTo(pic, { scale: c.conditions!.small ? 0.72 : 0.5 }, {
-      scale: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: stage,
-        start: () => Math.max(0, top() - innerHeight * 0.75),
-        end: () => top() + stage.offsetHeight / 2 - innerHeight / 2 + 40,
-        scrub: 1,
-        invalidateOnRefresh: true,
-      },
-    });
-  });
-  addEventListener('load', () => ScrollTrigger.refresh());
 }

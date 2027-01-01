@@ -31,12 +31,16 @@ function play(pic: HTMLElement, img: HTMLImageElement) {
   const sctx = small.getContext('2d', { willReadFrequently: true });
   if (!ctx || !sctx) return pic.classList.add('is-ready');
 
-  // Same crop as object-fit: cover.
-  const k = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-  const [px, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
-  const sw = w / k;
-  const sh = h / k;
-  sctx.drawImage(img, (img.naturalWidth - sw) * px, (img.naturalHeight - sh) * py, sw, sh, 0, 0, cols, rows);
+  // The same centred crop as object-fit: cover. The whole image is drawn larger than the
+  // canvas instead of cutting a piece out of it: Safari counts that piece in the pixels of
+  // the downloaded file, which pushed the picture out of the centre.
+  const k = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight) / cell;
+  const iw = img.naturalWidth * k;
+  const ih = img.naturalHeight * k;
+  sctx.drawImage(img, (cols - iw) / 2, (rows - ih) / 2, iw, ih);
+  // Partly visible dots are shared equally between opposite edges.
+  const ox = (canvas.width - cols * cell) / 2 + cell / 2;
+  const oy = (canvas.height - rows * cell) / 2 + cell / 2;
   const data = sctx.getImageData(0, 0, cols, rows).data;
 
   const n = cols * rows;
@@ -60,25 +64,40 @@ function play(pic: HTMLElement, img: HTMLImageElement) {
   ctx.fillStyle = BLACK;
 
   let dots = 0;
-  let cleared = 0;
+  let opening = 0;
+  let open = 0;
+  const GROW = 0.35;
   const state = { dots: 0, clear: 0 };
   const draw = () => {
     for (const end = Math.floor(state.dots * n); dots < end; dots++) {
       const i = queue[dots];
-      const r = (1 - (lum[i] - lo) / (hi - lo || 1)) * cell * 0.62;
-      if (r < cell * 0.08) continue;
+      const r = Math.sqrt(1 - (lum[i] - lo) / (hi - lo || 1)) * cell * 0.46;
+      if (r < cell * 0.1) continue;
       ctx.beginPath();
-      ctx.arc((i % cols) * cell + cell / 2, ((i / cols) | 0) * cell + cell / 2, r, 0, 7);
+      ctx.arc((i % cols) * cell + ox, ((i / cols) | 0) * cell + oy, r, 0, 7);
       ctx.fill();
     }
-    for (const end = Math.floor(state.clear * n); cleared < end; cleared++) {
-      const i = queue[cleared];
-      ctx.clearRect((i % cols) * cell, ((i / cols) | 0) * cell, cell, cell);
+    if (!state.clear) return;
+    // Round holes open in the same dotted order and grow until the photo is clear.
+    const t = state.clear * (1 + GROW);
+    while (open < n && t > open / n) open++;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    for (let q = opening; q < open; q++) {
+      const i = queue[q];
+      const p = Math.min(1, (t - q / n) / GROW);
+      const x = (i % cols) * cell + ox;
+      const y = ((i / cols) | 0) * cell + oy;
+      const r = p * cell * 0.75;
+      ctx.moveTo(x + r, y);
+      ctx.arc(x, y, r, 0, 7);
+      if (p === 1 && q === opening) opening++;
     }
+    ctx.fill();
   };
   gsap.timeline({ onUpdate: draw, onComplete: () => canvas.remove() })
     .to(state, { dots: 1, duration: 0.55, ease: 'power1.out' })
-    .to(state, { clear: 1, duration: 0.85, ease: 'power1.inOut' }, '+=0.15');
+    .to(state, { clear: 1, duration: 1, ease: 'power1.inOut' }, '+=0.15');
 }
 
 export function initDither() {

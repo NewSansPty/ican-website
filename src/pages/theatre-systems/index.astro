@@ -10,7 +10,7 @@ const alts: Record<string, string> = { 'alex-dcp': 'Alex DCP control panel on a 
     <h1 class="t-display">Theatre systems</h1>
     <p class="intro t-title">Touch panels, video routing, cabling and synchronised clocks. We also integrate digital theatres.</p>
   </div></section>
-  <section class="photo on-black" data-tone="dark" data-enlarge>
+  <section class="photo on-black" data-tone="dark" data-pale>
     <Pic name="theatre-wide" alt="A digital operating theatre with wall and boom mounted displays" ratio="1360/640" sizes="100vw" eager />
   </section>
   <section class="section on-white" data-tone="light"><div class="wrap">
@@ -19,7 +19,7 @@ const alts: Record<string, string> = { 'alex-dcp': 'Alex DCP control panel on a 
       {theatreProducts.map((p) => (
         <li id={p.id}>
           <h3 class="t-lead">{p.name}</h3>
-          <div class="text"><p class="t-body muted">{p.description}</p><Actions product={p.options ? { ...p, id: p.options[0].id } : p} /></div>
+          <div class="text"><p class="t-body muted">{p.description}</p><Actions product={p.options && !p.mounts ? { ...p, id: p.options[0].id } : p} learnHref={p.id === 'alex-dcp' ? p.href : undefined} /></div>
           {p.href ? (
             <a class="shot" href={p.href} aria-label={`See more about ${p.name}`}><Pic name={p.image} alt={alts[p.id]} ratio="440/240" sizes="(min-width: 900px) 440px, 100vw" /></a>
           ) : (
@@ -31,9 +31,8 @@ const alts: Record<string, string> = { 'alex-dcp': 'Alex DCP control panel on a 
   </div></section>
 </Base>
 <style>
-  .photo { overflow: hidden; }
-  .photo :global(.pic) { transform-origin: 50% 40%; will-change: transform; }
-  @media (prefers-reduced-motion: reduce) { .photo { padding: 0 var(--margin) var(--margin); } }
+  .photo { padding: 0 var(--margin) var(--margin); }
+  .photo :global(.pic) { max-width: 1760px; margin-inline: auto; }
   .products { margin-top: 37px; border-bottom: 1px solid var(--line-light); }
   .products li { display: grid; grid-template-columns: 460px minmax(0, 1fr) 440px; border-top: 1px solid var(--line-light); padding-block: 47px 48px; min-height: 336px; }
   .products h3 { margin-top: -5px; padding-right: 20px; }
