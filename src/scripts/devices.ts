@@ -70,7 +70,7 @@ function ally() {
   ], () => art.settle([minute, hour]));
 }
 
-/** SynClock: light runs round the dial as the hands move to the time, then the date lines, then the case. */
+/** SynClock: light runs round the dial as the hands move to the time, then the date lines. */
 function synclock() {
   const art = openDrawing('synclock');
   if (!art) return;
@@ -79,7 +79,6 @@ function synclock() {
   const ticks = starts('M353 360');
   const dial = starts('M360 360');
   const details = [starts('M150 330'), starts('M150 372'), starts('M150 418')];
-  const wall = [starts('M100 150'), starts('M101 158')];
   const centre = '310 360';
   const layer = hands.parentNode!;
 
@@ -106,7 +105,6 @@ function synclock() {
       },
     },
     { dot: art.dots[1], answer: () => light(gsap.timeline(), details, { hold: 0.5, stagger: 0.22 }) },
-    { dot: art.dots[2], answer: () => light(gsap.timeline(), wall, { hold: 0.6, stagger: 0.12 }) },
   ], () => { hands.removeAttribute('style'); pair.forEach((p) => p.remove()); });
 }
 
