@@ -9,10 +9,10 @@ import Logo from './Logo.astro';
   .preloader { display: none; position: fixed; inset: 0; z-index: 100; background: var(--grey-800); }
   .preload .preloader { display: block; }
   .preload body { overflow: hidden; }
-  .preloader .mover { position: absolute; top: 34px; left: max(var(--margin), calc((100vw - 1840px) / 2 + var(--margin))); width: 81px; height: 28px; transform-origin: 0 0; }
+  .preloader .mover { position: absolute; inset: 0; margin: auto; width: min(324px, 50vw); height: min(112px, calc(50vw * 28 / 81)); transform-origin: 0 0; animation: logo-in 0.3s ease-out both; }
+  @keyframes logo-in { from { opacity: 0; } }
   .preloader .mover span { position: absolute; inset: 0; }
   .preloader svg { width: 100%; height: 100%; }
   .preloader .ghost { color: var(--grey-700); }
   .preloader .fill { color: var(--white); clip-path: inset(100% 0 0 0); }
-  @media (max-width: 699px) { .preloader .mover { top: 30px; } }
 </style>
