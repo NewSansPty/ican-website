@@ -1,5 +1,5 @@
 ---
-import { nav, contact } from '../data/site';
+import { nav, contact, marks } from '../data/site';
 import Arrow from './Arrow.astro';
 import Drawing from './Drawing.astro';
 interface Props { /** The Contact page leaves out the invitation to get in touch. */ variant?: 'default' | 'contact' }
@@ -33,9 +33,9 @@ const { variant = 'default' } = Astro.props;
       </div>
     </div>
     <div class="marks t-caption">
-      <div><Drawing name="sancert" class="mark" /><p>ISO 13485:2016<br /><span class="dim">SANCERT certified</span></p></div>
-      <div><Drawing name="bbbee" class="mark" /><p>B-BBEE<br /><span class="dim">Level 2</span></p></div>
-      <div><Drawing name="barco" class="mark mark-barco" /><p>Barco<br /><span class="dim">Gold Partner</span></p></div>
+      <a href={marks.iso} target="_blank" rel="noopener"><Drawing name="sancert" class="mark" /><span>ISO 13485:2016<br /><span class="dim">SANCERT certified</span></span><span class="vh"> (opens another site)</span></a>
+      <a href={marks.bbbee} target="_blank" rel="noopener"><Drawing name="bbbee" class="mark" /><span>B-BBEE<br /><span class="dim">Level 2</span></span><span class="vh"> (opens another site)</span></a>
+      <a href={marks.barco} target="_blank" rel="noopener"><Drawing name="barco" class="mark mark-barco" /><span>Barco<br /><span class="dim">Gold Partner</span></span><span class="vh"> (opens another site)</span></a>
       <p class="clock"><span>Cape Town</span><br /><time class="dim" data-clock>SAST</time></p>
     </div>
     <p class="legal t-caption dim">© <span data-year>{new Date().getFullYear()}</span> Ican. All rights reserved.</p>
@@ -70,7 +70,9 @@ const { variant = 'default' } = Astro.props;
   @media (hover: hover) { .flink:hover :global(.arrow) { opacity: 1; } }
   .flink:focus-visible :global(.arrow) { opacity: 1; }
   .marks { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding-bottom: 30px; border-bottom: 1px solid var(--line-dark); }
-  .marks > div { display: flex; align-items: center; gap: 14px; }
+  .marks > a { display: flex; align-items: center; gap: 14px; }
+  .marks .dim { transition: color 0.2s; }
+  @media (hover: hover) { .marks > a:hover .dim { color: var(--white); } }
   .marks :global(.mark) { width: 48px; }
   .marks :global(.mark-barco) { width: 76px; }
   /* The clock starts where the column of small links starts: see .top for the columns. */

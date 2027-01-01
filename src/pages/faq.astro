@@ -5,7 +5,6 @@ import { faq } from '../data/faq';
 <Base title="FAQs, Ican" description="What people ask us about planning a theatre, Barco displays and the equipment we install.">
   <section class="hero on-black" data-tone="dark"><div class="wrap grid">
     <h1 class="t-display">FAQs</h1>
-    <p class="intro t-title">What people ask us about planning a theatre, Barco displays and the equipment we install.</p>
   </div></section>
   <div class="on-white section faq" data-tone="light">
     {faq.map((g, gi) => (
@@ -32,7 +31,7 @@ import { faq } from '../data/faq';
   .split h2 { padding-right: 24px; }
   .item { border-top: 1px solid var(--line-light); }
   .item:last-child { border-bottom: 1px solid var(--line-light); }
-  button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 24px; text-align: left; padding: 20px 0; }
+  button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 24px; text-align: left; padding: 20px 8px 20px 0; } /* 8px: the circles sit under the red one in the menu */
   button:focus-visible { outline-offset: -2px; }
   i { position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--grey-100); flex: none; transition: background-color 0.2s, color 0.2s; }
   i::before, i::after { content: ''; position: absolute; left: 13px; top: 19px; width: 14px; height: 2px; background: currentColor; transition: transform 0.35s var(--ease); }

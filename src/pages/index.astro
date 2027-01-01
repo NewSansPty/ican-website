@@ -7,10 +7,10 @@ import StepIcon, { type Icon } from '../components/StepIcon.astro';
 const features = ['Touch control panels', 'Video routing', 'Theatre cabling', 'Synchronised clocks', 'Medical displays'];
 const bands = [
   { id: 'theatre', title: 'Theatre systems', label: 'Digital theatre integration', text: 'The touch panels, video routing, cabling and synchronised clocks used in an operating theatre.', image: 'life-kingsbury', alt: 'Operating theatre fitted by Ican at Life Kingsbury', link: 'See theatre systems', href: '/theatre-systems' },
-  { id: 'displays', title: 'Displays', label: 'Barco Gold Partner', text: 'Medical displays for diagnosis, surgery and clinical review.', image: 'radiologist', alt: 'Radiologist reading images on a Barco display', link: 'See displays', href: '/displays' },
+  { id: 'displays', title: 'Displays', label: 'Barco Gold Partner', text: 'Barco displays for radiologists, surgical teams and clinical staff.', image: 'radiologist', alt: 'Radiologist reading images on a Barco display', link: 'See displays', href: '/displays' },
 ];
 const steps: { icon: Icon; title: string; text: string }[] = [
-  { icon: 'consulting', title: 'Consulting', text: 'We work out what each theatre needs, clinically and technically.' },
+  { icon: 'consulting', title: 'Consulting', text: 'We work out the clinical and technical needs of each theatre.' },
   { icon: 'planning', title: 'Planning', text: 'We draw up the layout, cabling plan and equipment schedule.' },
   { icon: 'implementation', title: 'Implementation', text: 'We install and integrate the equipment on site.' },
   { icon: 'commissioning', title: 'Commissioning', text: 'We test the theatre and hand it over to the hospital.' },
@@ -18,7 +18,7 @@ const steps: { icon: Icon; title: string; text: string }[] = [
 ---
 <Base title="Ican, medical visualisation for operating theatres and hospitals" description="We design and install operating theatre systems, and supply displays for surgery, diagnosis and clinical review across Southern Africa.">
   <section class="hero hero-long home-hero on-white" data-tone="light"><div class="wrap grid">
-    <h1 class="t-display">We are a medical visualisation company.</h1>
+    <h1 class="t-display">Leaders in Surgical &amp; Diagnostic Visualisation</h1>
     <p class="intro t-title">We design and install operating theatre systems, and supply displays for surgery, diagnosis and clinical review across Southern Africa.</p>
   </div></section>
 
@@ -76,6 +76,8 @@ const steps: { icon: Icon; title: string; text: string }[] = [
 </Base>
 <style>
   .home-hero { padding-top: 146px; }
+  /* The long title gives the intro room to line up with the menu on a laptop. */
+  @media (min-width: 1200px) and (max-width: 1399px) { .home-hero h1 { font-size: 58px; } }
 
   .systems .wrap { display: grid; grid-template-columns: 276px minmax(0, 1016px); justify-content: space-between; gap: 48px; padding-block: 67px 72px; align-items: end; }
   .list { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; }

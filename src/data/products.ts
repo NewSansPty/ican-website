@@ -35,8 +35,8 @@ export const theatreProducts: TheatreProduct[] = [
   { id: 'alex-dcp', name: 'Alex DCP', image: 'alex-surface', href: '/theatre-systems/alex-dcp', description: 'A 32 inch touch control panel with a built-in clock.',
     options: [{ id: 'alex-dcp-recessed', name: 'Alex DCP, recessed' }, { id: 'alex-dcp-surface', name: 'Alex DCP, surface mount' }],
   },
-  { id: 'ally', name: 'Ally', image: 'ally', href: '/theatre-systems/ally', description: 'A 49.5 inch touch panel for the controls, video and calls of a theatre.' },
-  { id: 'vip-nexxis', name: 'ViP Nexxis', image: 'life-fourways', description: 'Routes video in one theatre or many, with conferencing.' },
+  { id: 'ally', name: 'Ally', image: 'ally', href: '/theatre-systems/ally', description: 'A 49.5 inch touch panel for theatre controls, video and calls.' },
+  { id: 'vip-nexxis', name: 'ViP Nexxis', image: 'life-fourways', description: 'Routes video within a theatre or between several, with video conferencing.' },
   {
     id: 'slim', name: 'SLiM AV and SLiM iP', image: 'life-kingsbury',
     description: 'Both route video in the theatre. We have installed SLiM AV for general, gynae and cardiac surgery. SLiM iP works with Barco Nexxis, which carries the video over an IP network.',
@@ -49,7 +49,7 @@ export const theatreProducts: TheatreProduct[] = [
 export const displayGroups: DisplayGroup[] = [
   {
     id: 'diagnostic', name: 'Diagnostic', formLabel: 'Diagnostic displays',
-    audience: 'For radiologists reading images to make a diagnosis.', note: 'High resolution, DICOM.',
+    audience: 'For radiologists reading images to make a diagnosis.', note: 'High-resolution DICOM displays.',
     items: [
       { id: 'mdnc-2221', name: 'Nio Color 2MP LED', detail: 'MDNC-2221, 2MP colour', image: 'mdnc-2221' },
       { id: 'mdcg-3221', name: 'Coronis 3MP LED', detail: 'MDCG-3221, 3MP greyscale', image: 'mdcg-3221' },

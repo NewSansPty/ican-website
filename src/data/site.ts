@@ -7,6 +7,13 @@ export const contact = {
   linkedin: 'https://www.linkedin.com/company/ican-automation',
 };
 
+/** Where the three logos in the footer lead, as on ican.co.za. Its B-BBEE address no longer works and its ISO link was for ISO 9001. */
+export const marks = {
+  iso: 'https://www.iso.org/iso-13485-medical-devices.html',
+  bbbee: 'https://www.thedtic.gov.za/financial-and-non-financial-support/b-bbee/',
+  barco: 'https://www.barco.com/en/markets/Healthcare',
+};
+
 /** Main menu. The footer uses the same list, in the same order. */
 export const nav = [
   { label: 'Theatre systems', href: '/theatre-systems' },
