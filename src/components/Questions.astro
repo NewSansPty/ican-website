@@ -1,0 +1,33 @@
+---
+/** Questions that open and close, one at a time. Used on the FAQs page and on product pages. */
+interface Props { items: [string, string][]; /** Start of each answer's id, unique on the page. */ id: string; /** Opens the first answer. */ open?: boolean }
+const { items, id, open: first = false } = Astro.props;
+---
+<div class="questions">
+  {items.map(([q, a], i) => {
+    const open = first && i === 0;
+    return (
+      <div class="item" data-faq>
+        <h3><button class="t-title" aria-expanded={open ? 'true' : 'false'} aria-controls={`${id}-${i + 1}`}><span>{q}</span><i aria-hidden="true"></i></button></h3>
+        <div class="panel" id={`${id}-${i + 1}`} data-faq-panel inert={!open} style={open ? undefined : 'height:0'}><p class="t-body muted">{a}</p></div>
+      </div>
+    );
+  })}
+</div>
+<style>
+  .item { border-top: 1px solid var(--line-light); }
+  .item:last-child { border-bottom: 1px solid var(--line-light); }
+  button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 24px; text-align: left; padding: 20px 8px 19px 0; } /* 8px: the circles sit under the red one in the menu */
+  button:focus-visible { outline-offset: -2px; }
+  i { position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--grey-100); flex: none; transition: background-color 0.2s, color 0.2s; }
+  :global(.on-grey) i { background: var(--white); }
+  i::before, i::after { content: ''; position: absolute; left: 13px; top: 19px; width: 14px; height: 2px; background: currentColor; transition: transform 0.35s var(--ease); }
+  i::after { transform: rotate(90deg); }
+  @media (hover: hover) { button:hover i { background: var(--black); color: var(--white); } }
+  button[aria-expanded='true'] i { background: var(--red); color: var(--white); }
+  button[aria-expanded='true'] i::after { transform: rotate(0); }
+  .panel { overflow: hidden; }
+  .panel p { max-width: 680px; padding: 12px 64px 40px 0; }
+  @media (min-width: 900px) and (max-width: 1099px) { .panel p { padding-right: 40px; } }
+  @media (max-width: 699px) { .panel p { padding-right: 0; padding-top: 4px; } }
+</style>

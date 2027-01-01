@@ -1,0 +1,14 @@
+---
+/** FAQs at the end of a product page, in the same columns as its specification. */
+import Questions from './Questions.astro';
+interface Props { items: [string, string][]; ground: 'on-white' | 'on-grey' }
+const { items, ground } = Astro.props;
+---
+<section class:list={['product-faq section', ground]} data-tone="light"><div class="wrap split">
+  <h2 class="label">FAQs</h2>
+  <Questions items={items} id="faq" open />
+</div></section>
+<style>
+  .product-faq { padding-bottom: 96px; }
+  .label { align-self: start; }
+</style>

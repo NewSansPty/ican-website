@@ -24,3 +24,22 @@ export const faq = [
     ['Do you service panels that are already installed?', 'Yes. Send us the hospital, the theatre number and a short description of the problem.'],
   ] },
 ] as { title: string; items: [string, string][] }[];
+
+/** Placeholder questions for the product pages. Answers use facts from Ican's own pages and specifications; Ican still has to approve them. */
+export const productFaq: Record<'alex-dcp' | 'ally', [string, string][]> = {
+  'alex-dcp': [
+    ['What does the Alex DCP control?', 'Theatre controls such as lights, temperature, calls and alarms, on one 32 inch touch screen. It also has a built-in digital clock.'],
+    ['Should I choose recessed or surface mount?', 'The recessed version sits flush in the theatre wall. The surface mount version is fixed to the wall and has gas and electrical sockets, so choose it if you need those on the panel.'],
+    ['Does it work with SynClock?', 'Yes. It sends calls for the next patient, soil and tearoom to SynClock Call, a 7 inch wall clock.'],
+    ['Can it be fitted in a theatre that is already in use?', 'We upgrade existing theatres as well as plan new ones. Tell us about the theatre and we will work out what it needs.'],
+    ['What do I do if an installed panel has a problem?', 'Send us the hospital, the theatre number and a short description of the problem.'],
+  ],
+  ally: [
+    ['What does Ally control?', 'Lighting, temperature, audio and the door lock, from one upright touch screen. Staff can also make an emergency call or a code blue call.'],
+    ['Does the screen work with gloves?', 'Yes. Staff can use the touch screen with gloves on.'],
+    ['What can Ally do with video?', 'It shows live video and sends it to other screens. It also handles capture, streaming and video conferencing.'],
+    ['What else can it show?', 'PACS images, a whiteboard and surgical timers, as well as the time, date and temperature.'],
+    ['How much wall space does it need?', 'Ally is 1379 mm high, 750 mm wide and 100 mm deep, and weighs 50 kg. It is mounted on the wall inside the theatre.'],
+    ['How is it different from the Alex DCP?', 'Ally has a larger screen, 49.5 inch against 32 inch, and adds video. The Alex DCP can be recessed in the wall, and its surface mount version has gas and electrical sockets.'],
+  ],
+};

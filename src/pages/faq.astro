@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Questions from '../components/Questions.astro';
 import { faq } from '../data/faq';
 ---
 <Base title="FAQs, Ican" description="What people ask us about planning a theatre, Barco displays and the equipment we install.">
@@ -9,18 +10,7 @@ import { faq } from '../data/faq';
   <div class="on-white section faq" data-tone="light">
     {faq.map((g, gi) => (
       <section class="wrap split"><h2 class="t-heading stick">{g.title}</h2>
-        <div>
-          {g.items.map(([q, a], i) => {
-            const open = gi === 0 && i === 0;
-            const id = `faq-${gi + 1}-${i + 1}`;
-            return (
-              <div class="item" data-faq>
-                <h3><button class="t-title" aria-expanded={open ? "true" : "false"} aria-controls={id}><span>{q}</span><i aria-hidden="true"></i></button></h3>
-                <div class="panel" id={id} data-faq-panel inert={!open} style={open ? undefined : 'height:0'}><p class="t-body muted">{a}</p></div>
-              </div>
-            );
-          })}
-        </div>
+        <Questions items={g.items} id={`faq-${gi + 1}`} open={gi === 0} />
       </section>
     ))}
   </div>
@@ -28,22 +18,8 @@ import { faq } from '../data/faq';
 <style>
   .faq { padding-bottom: 120px; display: grid; gap: var(--clear); grid-template-columns: minmax(0, 1fr); }
   .faq .wrap { width: 100%; }
-  .item { border-top: 1px solid var(--line-light); }
-  .item:last-child { border-bottom: 1px solid var(--line-light); }
-  button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 24px; text-align: left; padding: 20px 8px 19px 0; } /* 8px: the circles sit under the red one in the menu */
-  button:focus-visible { outline-offset: -2px; }
-  i { position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--grey-100); flex: none; transition: background-color 0.2s, color 0.2s; }
-  i::before, i::after { content: ''; position: absolute; left: 13px; top: 19px; width: 14px; height: 2px; background: currentColor; transition: transform 0.35s var(--ease); }
-  i::after { transform: rotate(90deg); }
-  @media (hover: hover) { button:hover i { background: var(--black); color: var(--white); } }
-  button[aria-expanded='true'] i { background: var(--red); color: var(--white); }
-  button[aria-expanded='true'] i::after { transform: rotate(0); }
-  .panel { overflow: hidden; }
-  .panel p { max-width: 680px; padding: 12px 64px 40px 0; }
   /* The questions start where the specification tables start (.split). Long titles wrap early, to keep clear space before the questions. */
   @media (min-width: 900px) { .split h2 { margin-top: calc(var(--cap) * -1); max-width: 304px; } }
   @media (min-width: 900px) and (max-width: 1099px) { .split h2 { max-width: 240px; } }
-  @media (min-width: 900px) and (max-width: 1099px) { .panel p { padding-right: 40px; } }
-  @media (max-width: 899px) { .faq { padding-block: 0 72px; gap: 16px; } .split { row-gap: 24px; } .item:first-child { border-top: 0; } }
-  @media (max-width: 699px) { .panel p { padding-right: 0; padding-top: 4px; } }
+  @media (max-width: 899px) { .faq { padding-block: 0 72px; gap: 16px; } .split { row-gap: 24px; } .faq :global(.item:first-child) { border-top: 0; } }
 </style>

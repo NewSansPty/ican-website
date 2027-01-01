@@ -5,6 +5,8 @@ import Device from '../../components/Device.astro';
 import Specs from '../../components/Specs.astro';
 import Pic from '../../components/Pic.astro';
 import Actions from '../../components/Actions.astro';
+import ProductFaq from '../../components/ProductFaq.astro';
+import { productFaq } from '../../data/faq';
 import { theatreProducts } from '../../data/products';
 const product = theatreProducts.find((p) => p.id === 'alex-dcp')!;
 const mounts = [
@@ -34,6 +36,7 @@ const mounts = [
       ))}
     </div>
   </div></section>
+  <ProductFaq items={productFaq['alex-dcp']} ground="on-white" />
 </Base>
 <style>
   .mounting { padding-bottom: 96px; }
