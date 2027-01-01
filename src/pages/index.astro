@@ -114,6 +114,7 @@ const steps: { icon: Icon; title: string; text: string }[] = [
   .about-top h2 { max-width: 632px; padding-right: 24px; }
   /* Space on the right and even lines, so that no word ends up alone. */
   @media (max-width: 699px) { .about-top h2 { padding-right: 40px; text-wrap: balance; } }
+  @media (max-width: 409px) { .about-top h2 { padding-right: 0; max-width: 300px; } }
   .about-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 56px; }
   .about-text .label { align-self: start; margin-top: 8px; }
   .about-text .t-lead { display: grid; gap: 32px; max-width: 640px; }
