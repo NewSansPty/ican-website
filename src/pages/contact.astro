@@ -38,8 +38,7 @@ const after = [
       <div class="row consent" data-field>
         <span class="t-title">Your consent<span class="star" aria-hidden="true">*</span></span>
         <div class="cell">
-          <div><label class="t-body tick"><input type="checkbox" name="consent" required aria-describedby="consent-note consent-error" /><i><svg width="12" height="9" viewBox="0 0 12 9" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 4.5 3.3 3.3L11 1" /></svg></i><span>I agree that Ican may use these details to reply to my enquiry, under the Protection of Personal Information Act (POPIA).</span></label>
-          <p class="t-body-small dim note" id="consent-note">You can ask us to correct or delete them at any time.</p></div>
+          <label class="t-body-small tick"><input type="checkbox" name="consent" required aria-describedby="consent-error" /><i><svg width="9" height="7" viewBox="0 0 12 9" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 4.5 3.3 3.3L11 1" /></svg></i><span>I agree that Ican may use these details to reply to my enquiry, under the Protection of Personal Information Act (POPIA).</span></label>
           
           <p class="err t-label note" id="consent-error" data-error hidden><span>Please tick the box so that we can reply.</span></p>
         </div>
@@ -76,15 +75,15 @@ const after = [
   .err { grid-column: 1; display: flex; align-items: center; gap: 8px; padding-top: 8px; }
   .err::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
   .extra { height: 0; opacity: 0; overflow: hidden; visibility: hidden; position: relative; z-index: 5; }
-  .tick { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 16px; cursor: pointer; position: relative; max-width: 760px; }
-  .tick input { position: absolute; opacity: 0; width: 24px; height: 24px; margin: 0; }
-  .tick i { width: 24px; height: 24px; border: 1.5px solid var(--grey-300); border-radius: 4px; display: grid; place-items: center; color: transparent; transition: background-color 0.2s, border-color 0.2s; }
+  .tick { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; cursor: pointer; position: relative; max-width: 640px; }
+  .tick input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; }
+  .tick i { width: 18px; height: 18px; border: 1.5px solid var(--grey-300); border-radius: 3px; margin-top: 2.5px; display: grid; place-items: center; color: transparent; transition: background-color 0.2s, border-color 0.2s; }
   .tick:hover i { border-color: var(--white); background: var(--grey-700); }
   .tick input:checked + i { background: var(--white); border-color: var(--white); color: var(--black); }
   .tick input:focus-visible + i { outline: 1.5px solid var(--white); outline-offset: 3px; }
   .has-error .tick i { border-color: var(--red); }
-  .note { margin-left: 40px; }
-  p.note:not(.err) { margin-top: 8px; }
+  .consent .cell { padding-top: 28px; } /* the smaller text sits on the baseline of "Your consent" */
+  .note { margin-left: 30px; }
   .send { padding: 40px 0 0 460px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
   .send p { max-width: 420px; } .send p a { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 1099px) { .row { grid-template-columns: 260px minmax(0, 1fr); } .reason legend { width: 260px; } .reason::after { left: 260px; } .send { padding-left: 260px; } }

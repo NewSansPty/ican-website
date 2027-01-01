@@ -2,21 +2,18 @@
 import { nav, contact } from '../data/site';
 import Arrow from './Arrow.astro';
 import Drawing from './Drawing.astro';
-import Logo from './Logo.astro';
-interface Props { variant?: 'default' | 'contact' }
+interface Props { /** The Contact page leaves out the invitation to get in touch. */ variant?: 'default' | 'contact' }
 const { variant = 'default' } = Astro.props;
 ---
 <footer class="footer" data-footer data-tone="dark">
   <div class="wrap">
     <div class="top">
       <div class="cta">
-        {variant === 'default' ? (
+        {variant === 'default' && (
           <>
             <p class="t-heading">Get in touch.<br /><span class="dim">We’d love to hear from you.</span></p>
             <a class="btn btn-white btn-tile" href="/contact">Send a message <i class="tile"><Arrow /></i></a>
           </>
-        ) : (
-          <a class="big-logo" href="/" aria-label="Ican, home"><Logo /></a>
         )}
         <div class="details">
           <p class="t-label">
@@ -54,13 +51,15 @@ const { variant = 'default' } = Astro.props;
   .wrap :global(a) { pointer-events: auto; }
   .top { display: grid; grid-template-columns: 690px 406px 1fr; flex: 1; align-content: start; padding-bottom: 44px; }
   .cta .btn { margin-top: 32px; }
-  .big-logo { display: block; width: 160px; height: 55.5px; margin-top: 4px; }
-  .big-logo :global(svg) { width: 100%; height: 100%; }
   .details { display: flex; gap: 40px; margin-top: 50px; }
   .details p { display: grid; gap: 4px; align-content: start; width: 224px; padding-top: 2px; }
+  /* Without the invitation the details start the row: the tops of the letters line up with the links. */
+  .details:first-child { margin-top: 0; }
+  .details:first-child p { padding-top: 7.5px; }
+  .details:first-child .address { padding-top: 5.5px; }
   .address { max-width: 336px; }
   .main-links { display: grid; gap: 16px; align-content: start; justify-items: start; padding-top: 4px; }
-  .small-links { display: grid; gap: 14px; align-content: start; justify-items: start; padding-top: 10px; }
+  .small-links { display: grid; gap: 14px; align-content: start; justify-items: start; padding-top: 7.5px; }
   .flink { position: relative; display: inline-block; }
   .flink::before { content: ''; position: absolute; inset: -7px 0; }
   .flink :global(.arrow) { position: absolute; left: calc(100% + 10px); top: 50%; margin-top: -7px; opacity: 0; transition: opacity 0.2s; }
