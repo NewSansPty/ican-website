@@ -2,10 +2,10 @@ import { $, $$ } from './env';
 import { dotField } from './dots';
 
 // Each number is a line one dot wide, left open in a grid of 19 x 19 equal dots.
-// 8px dots (the size of the section marker) every 12px fill the 224px block edge to edge.
+// 4px dots every 6px fill the 112px block edge to edge. Larger dots leave too few to draw a clear 2 or 3.
 const GRID = 19;
-const STEP = 12;
-const RADIUS = 4;
+const STEP = 6;
+const RADIUS = 2;
 const NUMBERS: Record<string, string[]> = {
   1: ['...#...', '..##...', '.#.#...', '...#...', '...#...', '...#...', '...#...', '...#...', '...#...', '...#...', '.#####.'],
   2: ['.#####.', '#.....#', '......#', '......#', '.....#.', '....#..', '...#...', '..#....', '.#.....', '#......', '#######'],
@@ -26,7 +26,7 @@ export function initSteps() {
         }
       }
       return seeds;
-    }, { reach: 70, push: 5, color: getComputedStyle(canvas).color });
+    }, { reach: 40, push: 3, color: getComputedStyle(canvas).color });
   }
 
   const list = $('[data-carousel]');

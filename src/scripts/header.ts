@@ -81,6 +81,15 @@ export function initHeader(lenis?: Lenis) {
   };
   burger.addEventListener('click', () => toggle(!menuOpen));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOpen) { toggle(false); burger.focus(); } });
-  $$('a', menu).forEach((a) => a.addEventListener('click', () => toggle(false)));
+  // The open menu fades straight into the next page. It closes for links that stay here,
+  // and when the browser's back button returns to this page.
+  $$<HTMLAnchorElement>('a', menu).forEach((a) => a.addEventListener('click', (e) => {
+    if (a.protocol !== location.protocol || e.metaKey || e.ctrlKey || e.shiftKey) toggle(false);
+  }));
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted || !menuOpen) return;
+    toggle(false);
+    gsap.getTweensOf(menu).forEach((t) => t.progress(1));
+  });
   matchMedia('(min-width: 900px)').addEventListener('change', () => toggle(false));
 }

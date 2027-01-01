@@ -157,3 +157,11 @@ main { position: relative; z-index: 1; background: var(--white); }
 @media (max-width: 1099px) { .split { grid-template-columns: 1fr; row-gap: 32px; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+
+/* Soft fade between pages. Browsers without it simply open the next page.
+   The logo and menu have their own layer, so that they stay in place. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.3s; animation-timing-function: ease-in-out; }
+/* The menu swaps at once: fading it would show its labels twice, because the red dot moves them. */
+::view-transition-old(navigation) { animation: none; opacity: 0; }
+::view-transition-new(navigation) { animation: none; }
