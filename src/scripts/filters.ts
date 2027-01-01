@@ -32,7 +32,20 @@ export function initFilters(lenis?: Lenis) {
       .to(list, { opacity: 1, duration: 0.4, clearProps: 'opacity' });
   };
   buttons.forEach((b) => b.addEventListener('click', () => apply(b.value, true)));
-  const fromHash = (animate: boolean) => { const v = location.hash.slice(1); if (v && buttons.some((b) => b.value === v)) apply(v, animate); };
+  const fromHash = (animate: boolean) => {
+    const v = location.hash.slice(1);
+    if (!v) return;
+    if (buttons.some((b) => b.value === v)) {
+      apply(v, animate);
+      if (animate) lenis ? lenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0);
+      return;
+    }
+    // A link to one screen, which the current filter may hide.
+    const target = document.getElementById(v);
+    if (!target?.closest('[hidden]')) return;
+    apply('all', false);
+    lenis ? lenis.scrollTo(target, { immediate: true, force: true }) : target.scrollIntoView();
+  };
   fromHash(false);
   addEventListener('hashchange', () => fromHash(true));
 }

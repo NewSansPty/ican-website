@@ -18,8 +18,6 @@ export interface TheatreProduct extends Product {
   href?: string;
   /** Names used in the contact form when one entry covers two products. */
   options?: { id: string; name: string }[];
-  /** Versions of one product that each get their own Enquire button. */
-  mounts?: { id: string; label: string }[];
 }
 export interface Display extends Product {
   detail: string;
@@ -37,11 +35,7 @@ export const theatreProducts: TheatreProduct[] = [
   { id: 'alex-dcp', name: 'Alex DCP', image: 'alex-surface', href: '/theatre-systems/alex-dcp', description: 'A 32 inch touch control panel with a built-in clock.',
     options: [{ id: 'alex-dcp-recessed', name: 'Alex DCP, recessed' }, { id: 'alex-dcp-surface', name: 'Alex DCP, surface mount' }],
   },
-  { id: 'ally', name: 'Ally', image: 'ally', description: 'A touch panel that mounts on the wall.',
-    // The two mounts are named after the Alex DCP's. Ican to confirm.
-    mounts: [{ id: 'ally-recessed', label: 'Recessed' }, { id: 'ally-surface', label: 'Surface mount' }],
-    options: [{ id: 'ally-recessed', name: 'Ally, recessed' }, { id: 'ally-surface', name: 'Ally, surface mount' }],
-  },
+  { id: 'ally', name: 'Ally', image: 'ally', href: '/theatre-systems/ally', description: 'A 49.5 inch touch panel for the controls, video and calls of a theatre.' },
   { id: 'vip-nexxis', name: 'ViP Nexxis', image: 'life-fourways', description: 'Routes video in one theatre or many, with conferencing.' },
   {
     id: 'slim', name: 'SLiM AV and SLiM iP', image: 'life-kingsbury',
@@ -111,3 +105,22 @@ export const productOptions = [
 
 export const enquireHref = (id: string) => `/contact?product=${id}`;
 export const specSheetHref = (p: Product) => p.specSheet ?? `/contact?product=${p.id}&ask=spec-sheet`;
+
+/** The one product shown with a photo in each submenu. Change the id to feature another. */
+const FEATURED_SYSTEM = 'ally';
+const FEATURED_DISPLAY = 'mdnc-6121';
+const system = theatreProducts.find((p) => p.id === FEATURED_SYSTEM)!;
+const display = displayGroups.flatMap((g) => g.items).find((d) => d.id === FEATURED_DISPLAY)!;
+const systemHref = (p: TheatreProduct) => p.href ?? `/theatre-systems#${p.id}`;
+
+/** Panels under the main menu, by the address of their menu item. */
+export const submenus: Record<string, { links: { name: string; href: string; text?: string }[]; featured: { name: string; text: string; href: string; image: string; alt: string; cutout?: boolean } }> = {
+  '/theatre-systems': {
+    links: theatreProducts.map((p) => ({ name: p.name, href: systemHref(p) })),
+    featured: { name: system.name, text: system.description, href: systemHref(system), image: system.image, alt: '' },
+  },
+  '/displays': {
+    links: displayGroups.map((g) => ({ name: g.name, href: `/displays#${g.id}`, text: g.audience })),
+    featured: { name: display.name, text: display.detail, href: `/displays#${display.id}`, image: display.image, alt: '', cutout: true },
+  },
+};

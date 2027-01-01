@@ -2,6 +2,8 @@
 import { nav, contact } from '../data/site';
 import Arrow from './Arrow.astro';
 import Logo from './Logo.astro';
+import SubMenu from './SubMenu.astro';
+import { submenus } from '../data/products';
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
 const here = (href: string) => path === href || path.startsWith(href + '/');
 ---
@@ -12,7 +14,16 @@ const here = (href: string) => path === href || path.startsWith(href + '/');
   </a>
   <nav class="nav" aria-label="Main">
     <ul>
-      {nav.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : here(n.href) ? 'true' : undefined}>{n.label}</a></li>)}
+      {nav.map((n) => {
+        const sub = submenus[n.href];
+        const id = `sub${n.href.replace('/', '-')}`;
+        return (
+          <li data-has-sub={sub ? '' : undefined}>
+            <a class="top" href={n.href} aria-current={path === n.href ? 'page' : here(n.href) ? 'true' : undefined} aria-expanded={sub ? 'false' : undefined} aria-controls={sub ? id : undefined}>{n.label}{sub && <svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m1 1 3.5 3.5L8 1" /></svg>}</a>
+            {sub && <SubMenu id={id} label={n.label} {...sub} />}
+          </li>
+        );
+      })}
     </ul>
     <a class="btn btn-tinted btn-tile" href="/contact" aria-current={here('/contact') ? 'page' : undefined}>Contact us <i class="tile"><Arrow /></i></a>
   </nav>
@@ -41,10 +52,16 @@ const here = (href: string) => path === href || path.startsWith(href + '/');
   .brand { view-transition-name: brand; }
   .nav, .burger { view-transition-name: navigation; }
   .nav { position: absolute; top: 20px; right: max(var(--margin), calc((100vw - 1840px) / 2 + var(--margin))); display: flex; gap: 4px; padding: 4px; border-radius: 54px; background: var(--black); color: var(--white); }
-  .nav ul { display: flex; gap: 4px; }
-  .nav li a { display: flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 24px; font: var(--label); letter-spacing: -0.012em; transition: background-color 0.2s; }
-  .nav li a[aria-current]::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 8px; }
-  @media (hover: hover) { .nav li a:hover { background: var(--grey-700); } }
+  .nav > ul { display: flex; gap: 4px; }
+  .nav .top { display: flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 24px; font: var(--label); letter-spacing: -0.012em; transition: background-color 0.2s; }
+  .nav .top[aria-current]::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 8px; }
+  @media (hover: hover) { .nav .top:hover { background: var(--grey-700); } }
+  .nav .top svg { margin-left: 8px; transition: transform 0.25s var(--ease); }
+  .nav .top[aria-expanded='true'] { background: var(--grey-700); }
+  .nav .top[aria-expanded='true'] svg { transform: rotate(180deg); }
+  /* Keeps the panel open while the cursor crosses the gap below the bar. */
+  .nav:has(:global(.is-open))::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 8px; }
+  .nav:global(.is-switching) :global(.sub) { transition: none; }
   .nav a:focus-visible { outline-offset: -3px; }
   .burger { display: none; position: absolute; z-index: 2; top: 20px; right: var(--margin); height: 56px; padding: 0 8px 0 24px; border-radius: 54px; background: var(--black); color: var(--white); font: var(--label); align-items: center; gap: 16px; }
   .burger:focus-visible { outline-color: var(--red); }

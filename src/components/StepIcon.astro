@@ -1,0 +1,18 @@
+---
+/** Dotted icons for "What we do". Each digit is one dot: 1 is the smallest, 4 the largest. */
+const ICONS = {
+  // A target: what each theatre needs
+  consulting: ['..333..', '.31113.', '3123213', '3134313', '3123213', '.31113.', '..333..'],
+  // A floor plan: outer walls, three rooms, doorways between them
+  planning: ['4444444', '4111411', '4111414', '4411414', '4111114', '4111444', '4441114'],
+  // Two devices joined by a cable
+  implementation: ['4441111', '4442221', '4441121', '1111121', '1111444', '1111444', '1111444'],
+  // A tick
+  commissioning: ['1111111', '1111124', '1111242', '4212421', '2424211', '1242111', '1121111'],
+};
+export type Icon = keyof typeof ICONS;
+interface Props { name: Icon }
+const RADIUS = [0, 0.8, 1.7, 2.7, 3.7];
+const dots = ICONS[Astro.props.name].flatMap((row, y) => [...row].map((c, x) => ({ x: x * 10 + 4, y: y * 10 + 4, r: RADIUS[Number(c)] })).filter((d) => d.r));
+---
+<svg class="step-icon" width="68" height="68" viewBox="0 0 68 68" fill="currentColor" aria-hidden="true">{dots.map((d) => <circle cx={d.x} cy={d.y} r={d.r} />)}</svg>

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductHero from '../../components/ProductHero.astro';
+import Device from '../../components/Device.astro';
+import Specs from '../../components/Specs.astro';
+import { theatreProducts } from '../../data/products';
+const product = theatreProducts.find((p) => p.id === 'ally')!;
+const intro = 'A 49.5 inch touch panel that brings the controls, video and calls of a theatre onto one screen.';
+// Facts from Ican's Ally specification, last updated on 11 February 2026.
+---
+<Base title="Ally, Ican" description={intro}>
+  <ProductHero name="Ally" intro={intro} />
+  <Device drawing="ally" label="Line drawing of Ally" box={[40, 74, 500]} photo="ally" alt="Ally mounted on a theatre wall"
+    notes={[{ text: 'Clock, date and temperature', y: 150 }, { text: '49.5 inch touch screen, also works with gloves', y: 365 }, { text: 'Keyboard tray', y: 660 }]} />
+  <Specs product={product} rows={[
+    ['Screen', '49.5 inch upright touch screen, 2160 x 3840'],
+    ['Controls', 'Lighting, temperature, audio and door lock'],
+    ['Video', 'Live video, routing, capture, streaming and video conferencing'],
+    ['Calls', 'Emergency call and code blue'],
+    ['Also on screen', 'PACS images, whiteboard and surgical timers'],
+    ['Mounting', 'On the wall, inside the theatre'],
+    ['Size', '1379 x 750 x 100 mm, 50 kg'],
+    ['Works with', 'TARS, the server that connects Ally to the theatre'],
+  ]} />
+</Base>

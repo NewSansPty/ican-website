@@ -3,16 +3,17 @@ import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import Drawing from '../components/Drawing.astro';
 import Arrow from '../components/Arrow.astro';
+import StepIcon, { type Icon } from '../components/StepIcon.astro';
 const features = ['Touch control panels', 'Video routing', 'Theatre cabling', 'Synchronised clocks', 'Medical displays'];
 const bands = [
   { id: 'theatre', title: 'Theatre systems', label: 'Digital theatre integration', text: 'The touch panels, video routing, cabling and synchronised clocks used in an operating theatre.', image: 'life-kingsbury', alt: 'Operating theatre fitted by Ican at Life Kingsbury', link: 'See theatre systems', href: '/theatre-systems' },
   { id: 'displays', title: 'Displays', label: 'Barco Gold Partner', text: 'Medical displays for diagnosis, surgery and clinical review.', image: 'radiologist', alt: 'Radiologist reading images on a Barco display', link: 'See displays', href: '/displays' },
 ];
-const steps = [
-  { title: 'Consulting', text: 'We work out what each theatre needs, clinically and technically.' },
-  { title: 'Planning', text: 'We draw up the layout, cabling plan and equipment schedule.' },
-  { title: 'Implementation', text: 'We install and integrate the equipment on site.' },
-  { title: 'Commissioning', text: 'We test the theatre and hand it over to the hospital.' },
+const steps: { icon: Icon; title: string; text: string }[] = [
+  { icon: 'consulting', title: 'Consulting', text: 'We work out what each theatre needs, clinically and technically.' },
+  { icon: 'planning', title: 'Planning', text: 'We draw up the layout, cabling plan and equipment schedule.' },
+  { icon: 'implementation', title: 'Implementation', text: 'We install and integrate the equipment on site.' },
+  { icon: 'commissioning', title: 'Commissioning', text: 'We test the theatre and hand it over to the hospital.' },
 ];
 ---
 <Base title="Ican, medical visualisation for operating theatres and hospitals" description="We design and install operating theatre systems, and supply displays for surgery, diagnosis and clinical review across Southern Africa.">
@@ -61,15 +62,15 @@ const steps = [
 
   <section class="steps on-white" data-tone="light"><div class="wrap">
     <h2 class="label">What we do</h2>
-    <ol data-carousel>
-      {steps.map((s, i) => (
+    <ul data-carousel>
+      {steps.map((s) => (
         <li class="on-grey">
-          <canvas data-number={i + 1} aria-hidden="true"></canvas>
-          <h3 class="t-title">{s.title}</h3>
+          <StepIcon name={s.icon} />
+          <h3 class="t-lead">{s.title}</h3>
           <p class="t-body muted">{s.text}</p>
         </li>
       ))}
-    </ol>
+    </ul>
     <div class="pager" data-pager aria-hidden="true">{steps.map(() => <i></i>)}</div>
   </div></section>
 </Base>
@@ -113,16 +114,16 @@ const steps = [
 
   .steps .wrap { padding-block: 128px 80px; position: relative; }
   .steps .wrap::before { content: ''; position: absolute; top: 80px; left: var(--margin); right: var(--margin); height: 1px; background: var(--line-light); }
-  .steps ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 45px; }
-  .steps li { padding: 20px 20px 32px; }
-  .steps canvas { display: block; width: 112px; height: 112px; color: var(--grey-600); }
-  .steps h3 { margin-top: 40px; }
-  .steps li p { margin-top: 10px; max-width: 290px; }
+  .steps ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 45px; }
+  /* Icon at the top, text at the bottom, and the space between them left empty. */
+  .steps li { display: flex; flex-direction: column; min-height: 400px; padding: 32px 32px 30px; }
+  .steps h3 { margin-top: auto; padding-top: 48px; }
+  .steps li p { margin-top: 12px; max-width: 290px; }
   .pager { display: none; }
-  @media (max-width: 1279px) { .steps ol { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 699px) { .steps .wrap { padding-block: 96px 56px; } .steps .wrap::before { top: 56px; } .steps ol { display: flex; gap: 12px; margin: 32px calc(var(--margin) * -1) 0; padding-inline: var(--margin); scroll-padding-inline: var(--margin); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .steps ol::-webkit-scrollbar { display: none; }
-    .steps li { flex: 0 0 min(300px, 78vw); scroll-snap-align: start; }
+  @media (max-width: 1279px) { .steps ul { grid-template-columns: 1fr 1fr; } .steps li { min-height: 340px; } }
+  @media (max-width: 699px) { .steps .wrap { padding-block: 96px 56px; } .steps .wrap::before { top: 56px; } .steps ul { display: flex; gap: 12px; margin: 32px calc(var(--margin) * -1) 0; padding-inline: var(--margin); scroll-padding-inline: var(--margin); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .steps ul::-webkit-scrollbar { display: none; }
+    .steps li { flex: 0 0 min(300px, 78vw); min-height: 360px; padding: 28px 24px 26px; scroll-snap-align: start; }
     .pager { display: flex; gap: 10px; margin-top: 24px; }
     .pager i { width: 8px; height: 8px; border-radius: 50%; background: var(--grey-300); transition: background-color 0.2s; }
     .pager i:global(.is-on) { background: var(--red); }

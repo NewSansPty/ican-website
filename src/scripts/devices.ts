@@ -48,6 +48,28 @@ function alex() {
   ], () => art.settle([minute, hour]));
 }
 
+/** Ally: the clock sets itself, a light passes over the keys, then over the keyboard tray. */
+function ally() {
+  const art = openDrawing('ally');
+  if (!art) return;
+  const { starts, square, bright, light } = art;
+  const minute = starts('M167 85V');
+  const hour = starts('M167 85L');
+  const centre = '167 85';
+  const keys = square([70, 450, 200, 60], 20);
+  const clockLines = bright([130, 50, 75, 70]);
+  const tray = [starts('M1 588'), starts('M10 602')];
+
+  gsap.set(minute, { rotation: -90, svgOrigin: centre });
+  gsap.set(hour, { rotation: -7.5, svgOrigin: centre });
+
+  return inTurn(art, [
+    { dot: art.dots[0], answer: () => light(gsap.timeline(), clockLines).to([minute, hour], { rotation: 0, duration: 1.4, ease: 'power2.inOut' }, 0) },
+    { dot: art.dots[1], answer: () => light(gsap.timeline(), keys, { at: 0.15, hold: 0.1, out: 0.6, stagger: (i) => ((i % 8) + Math.floor(i / 8)) * 0.09 }) },
+    { dot: art.dots[2], answer: () => light(gsap.timeline(), tray, { hold: 0.6, stagger: 0.12 }) },
+  ], () => art.settle([minute, hour]));
+}
+
 /** SynClock: light runs round the dial as the hands move to the time, then the date lines, then the case. */
 function synclock() {
   const art = openDrawing('synclock');
@@ -89,4 +111,4 @@ function synclock() {
 }
 
 /** Returns the functions that wait for the visitor to reach each drawing. */
-export const initDevices = () => [alex(), synclock()];
+export const initDevices = () => [alex(), ally(), synclock()];

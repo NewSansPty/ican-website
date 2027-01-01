@@ -4,13 +4,14 @@ import { reduced } from './env';
 interface Seed { x: number; y: number; r: number; red: boolean }
 interface Dot extends Seed { dx: number; dy: number; vx: number; vy: number; glow: number }
 
-interface Options { /** How far from the cursor dots react, in pixels. */ reach?: number; push?: number; /** One fixed colour and size for every dot; they only lean away. */ color?: string }
+const REACH = 130; // How far from the cursor dots react, in pixels.
+const PUSH = 26;
 
 /**
  * Dots that lean away from the cursor, grow and light up, then spring back.
- * Used for the footer and for the numbered blocks on Home.
+ * Used for the footer.
  */
-export function dotField(canvas: HTMLCanvasElement, zone: HTMLElement, layout: (w: number, h: number) => Seed[], { reach: REACH = 130, push: PUSH = 26, color }: Options = {}) {
+export function dotField(canvas: HTMLCanvasElement, zone: HTMLElement, layout: (w: number, h: number) => Seed[]) {
   const ctx = canvas.getContext('2d')!;
   let dots: Dot[] = [];
   let w = 0;
@@ -29,9 +30,9 @@ export function dotField(canvas: HTMLCanvasElement, zone: HTMLElement, layout: (
     ctx.clearRect(0, 0, w, h);
     for (const d of dots) {
       const g = Math.round(69 + d.glow * 186);
-      ctx.fillStyle = color ?? (d.red ? '#fc0404' : `rgb(${g} ${g} ${g})`);
+      ctx.fillStyle = d.red ? '#fc0404' : `rgb(${g} ${g} ${g})`;
       ctx.beginPath();
-      ctx.arc(d.x + d.dx, d.y + d.dy, color ? d.r : d.r * (1 + d.glow * (d.red ? 0.6 : 1.3)), 0, 7);
+      ctx.arc(d.x + d.dx, d.y + d.dy, d.r * (1 + d.glow * (d.red ? 0.6 : 1.3)), 0, 7);
       ctx.fill();
     }
   };

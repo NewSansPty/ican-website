@@ -19,7 +19,7 @@ import { displayGroups, enquireHref, specSheetHref } from '../data/products';
       <Group id={g.id} title={g.name}>
         <Fragment slot="text">{g.audience}{g.note && <span class="muted"> {g.note}</span>}</Fragment>
           {g.items.map((d) => (
-            <li>
+            <li id={d.id}>
               <Pic name={d.image} alt={`Barco ${d.name}`} ratio="293/220" sizes="(min-width: 1100px) 22vw, (min-width: 700px) 32vw, 50vw" />
               <h3 class="t-title">{d.name}</h3>
               <p class="t-body-small muted">{d.detail}</p>

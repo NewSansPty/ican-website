@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import { reduced } from './env';
 import { runPreloader } from './preloader';
 import { initHeader } from './header';
+import { initSubmenus } from './submenu';
 import { initFooter } from './footer';
 import { initStack } from './scroll';
 import { initSteps } from './steps';
@@ -17,13 +18,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 let lenis: Lenis | undefined;
 if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  lenis = new Lenis({ lerp: 0.12, anchors: { offset: -100 } });
+  lenis = new Lenis({ lerp: 0.12, anchors: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis!.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
 
 initHeader(lenis);
+initSubmenus();
 initFooter();
 initStack();
 initSteps();
