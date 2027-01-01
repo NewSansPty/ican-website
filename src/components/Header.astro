@@ -62,8 +62,9 @@ const here = (href: string) => path === href || path.startsWith(href + '/');
   .nav:has(:global(.sub.is-open)) { background: var(--grey-800); }
   .nav > ul { display: flex; gap: 4px; }
   .nav > ul > li { position: relative; }
-  .nav .top { display: flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 24px; font: var(--label); letter-spacing: -0.012em; transition: background-color 0.2s; }
-  .nav .top[aria-current]::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 8px; }
+  .nav .top { position: relative; display: flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 24px; font: var(--label); letter-spacing: -0.012em; transition: background-color 0.2s; }
+  /* The dot sits in the pill's own margin, so the menu is equally wide on every page. */
+  .nav .top[aria-current]::before { content: ''; position: absolute; left: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
   @media (hover: hover) { .nav .top:hover { background: var(--grey-700); } }
   .nav .top svg { margin-left: 8px; transition: transform 0.25s var(--ease); }
   .nav .top[aria-expanded='true'] { background: var(--grey-700); }

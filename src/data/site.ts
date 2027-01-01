@@ -12,7 +12,7 @@ export const nav = [
   { label: 'Theatre systems', href: '/theatre-systems' },
   { label: 'Displays', href: '/displays' },
   { label: 'Projects', href: '/projects' },
-  { label: 'FAQ', href: '/faq' },
+  { label: 'FAQs', href: '/faq' },
 ];
 
 /** Placeholder list agreed with Erwin on 31 December 2026. Ican to confirm. */

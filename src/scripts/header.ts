@@ -54,6 +54,17 @@ export function initHeader(lenis?: Lenis) {
   paint();
   gsap.ticker.add(paint);
 
+  // The intro under each page title lines up with the first word of the menu (--menu-at in global.css).
+  const nav = $('.nav')!;
+  const first = $('.top', nav)!;
+  const align = () => {
+    if (!nav.offsetWidth) return;
+    const at = nav.getBoundingClientRect().right - first.getBoundingClientRect().left - parseFloat(getComputedStyle(first).paddingLeft);
+    document.documentElement.style.setProperty('--menu-at', `${at.toFixed(2)}px`);
+  };
+  document.fonts.ready.then(align);
+  matchMedia('(min-width: 900px)').addEventListener('change', align);
+
   // Menu for tablet and mobile
   const burger = $<HTMLButtonElement>('[data-burger]')!;
   const label = $('[data-burger-label]')!;

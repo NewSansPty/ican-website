@@ -26,6 +26,8 @@
   --band: 80px;
   /* Where the large footer links start, measured from the left margin. The FAQ questions use it too. */
   --links-at: 690px;
+  /* Where the first word of the menu starts, measured from the right margin. scripts/header.ts keeps it exact. */
+  --menu-at: 628px;
 }
 @media (max-width: 1379px) { :root { --links-at: calc((100% - 48px) * 6 / 11.4 + 24px); } }
 @media (max-width: 1099px) {
@@ -86,6 +88,10 @@ main { position: relative; z-index: 1; background: var(--white); }
 .hero .filters { margin-top: 30px; }
 .hero:has(.filters) { padding-bottom: 43px; }
 @media (max-width: 1240px) { .hero .intro { padding-left: 0; } }
+/* On desktop the intro lines up with the first word of the menu. Long titles need a wider window for it. */
+@media (min-width: 1200px) { .hero:not(.hero-long) .intro { grid-column: 1 / -1; margin-left: calc(100% - var(--menu-at)); padding-left: 0; } }
+@media (min-width: 1360px) { .hero-long .intro { grid-column: 1 / -1; margin-left: calc(100% - var(--menu-at)); padding-left: 0; } }
+@media (max-width: 1199px) { .hero-long h1, .hero-long .intro { grid-column: 1 / -1; padding: 0; } .hero-long .intro { grid-row: 2; max-width: 560px; } }
 @media (max-width: 899px) {
   .hero { padding-top: 136px; padding-bottom: 36px; }
   .hero h1, .hero .intro { grid-column: 1 / -1; padding: 0; }
