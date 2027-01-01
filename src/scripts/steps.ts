@@ -1,31 +1,32 @@
 import { $, $$ } from './env';
 import { dotField } from './dots';
 
-// Each number is left open in a grid of 16 x 16 red dots.
-const GRID = 16;
+// Each number is a line one dot wide, left open in a grid of 19 x 19 equal dots.
+// 8px dots (the size of the section marker) every 12px fill the 224px block edge to edge.
+const GRID = 19;
+const STEP = 12;
+const RADIUS = 4;
 const NUMBERS: Record<string, string[]> = {
-  1: ['....##..', '...###..', '..####..', '.#####..', '.##.##..', '....##..', '....##..', '....##..', '....##..', '....##..', '.#######', '.#######'],
-  2: ['.######.', '########', '##....##', '......##', '.....###', '....###.', '...###..', '..###...', '.###....', '###.....', '########', '########'],
-  3: ['.######.', '########', '##....##', '......##', '......##', '..#####.', '..#####.', '......##', '......##', '##....##', '########', '.######.'],
-  4: ['.....##.', '....###.', '...####.', '..##.##.', '.##..##.', '##...##.', '##...##.', '########', '########', '.....##.', '.....##.', '.....##.'],
+  1: ['...#...', '..##...', '.#.#...', '...#...', '...#...', '...#...', '...#...', '...#...', '...#...', '...#...', '.#####.'],
+  2: ['.#####.', '#.....#', '......#', '......#', '.....#.', '....#..', '...#...', '..#....', '.#.....', '#......', '#######'],
+  3: ['.#####.', '#.....#', '......#', '......#', '......#', '..####.', '......#', '......#', '......#', '#.....#', '.#####.'],
+  4: ['.....#.', '....##.', '...#.#.', '..#..#.', '.#...#.', '#....#.', '#....#.', '#######', '.....#.', '.....#.', '.....#.'],
 };
 
 /** Home, "What we do": dotted number blocks, and the position dots under the mobile carousel. */
 export function initSteps() {
   for (const canvas of $$<HTMLCanvasElement>('[data-number]')) {
     const shape = NUMBERS[canvas.dataset.number!];
-    dotField(canvas, canvas.parentElement!, (w) => {
-      const step = w / GRID;
+    dotField(canvas, canvas.parentElement!, () => {
       const seeds = [];
       for (let y = 0; y < GRID; y++) {
         for (let x = 0; x < GRID; x++) {
-          if (shape[y - 2]?.[x - 4] === '#') continue;
-          // Larger towards the bottom, like the footer.
-          seeds.push({ x: (x + 0.5) * step, y: (y + 0.5) * step, r: step * (0.3 + (y / (GRID - 1)) * 0.14), red: true });
+          if (shape[y - 4]?.[x - 6] === '#') continue;
+          seeds.push({ x: x * STEP + RADIUS, y: y * STEP + RADIUS, r: RADIUS, red: false });
         }
       }
       return seeds;
-    }, { reach: 70, push: 9, swell: 0.12 });
+    }, { reach: 70, push: 5, color: getComputedStyle(canvas).color });
   }
 
   const list = $('[data-carousel]');
