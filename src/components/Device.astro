@@ -11,7 +11,7 @@ const [x, y, w] = box.map((v, i) => `${(v / (i === 1 ? 760 : 780)) * 100}%`);
     <Drawing name={drawing} label={label} class="device-art" />
     {notes.map((n) => <p class="t-label" style={`top:${(n.y / 760) * 100}%`}>{n.text}</p>)}
   </div>
-  <Pic name={photo} alt={alt} sizes="(min-width: 900px) 46vw, 100vw" class="device-photo" />
+  <Pic name={photo} alt={alt} sizes="(min-width: 900px) 46vw, 100vw" class="device-photo" hero />
 </section>
 <style define:vars={{ x, y, w }}>
   .device { display: grid; grid-template-columns: minmax(0, 780fr) minmax(0, 660fr); }

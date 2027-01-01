@@ -11,7 +11,7 @@ export function initHeader(lenis?: Lenis) {
   const [dark, light] = [$('.brand-dark', brand)!, $('.brand-light', brand)!];
   const main = $('main')!;
   const bands = $$('[data-tone]', main);
-  const photo = $('[data-pale] [data-pic]', main);
+  const photo = $('[data-pale] .pic', main);
   let last = '';
   let menuOpen = false;
 
