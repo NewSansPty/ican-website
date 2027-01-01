@@ -8,7 +8,7 @@ const { rows, product } = Astro.props;
   <h2 class="label">Specification</h2>
   <div>
     <dl class="facts t-title">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-    {product && <Actions product={product} specLabel={product.specSheet ? 'Download spec sheet (PDF)' : 'Ask for the spec sheet (PDF)'} />}
+    {product && <Actions product={product} />}
   </div>
 </div></section>
 <style>
