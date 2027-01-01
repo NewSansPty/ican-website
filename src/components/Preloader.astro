@@ -1,18 +1,58 @@
 ---
-/** Plays once per visit, on the first page only. See scripts/preloader.ts. */
+/**
+ * Plays once per visit, on the first page only. The logo is set out like a technical drawing:
+ * guides, corner circles, then the outline. All of that is CSS, so it starts before any script
+ * has loaded. scripts/preloader.ts fills the logo and moves it into the menu.
+ */
 import Logo from './Logo.astro';
+// Positions in the logo's own units (477 x 165.6).
+const R = 30.8;
+const solid = { x: [0, 476.7], y: [44.8, 165.5] };
+const dashed = { x: [100.9, 237.3, 295.8, 387.5, 445.9], y: [75.6, 134.7] };
+const corners = [[9.1, 75.6], [100.9, 75.6], [100.9, 134.7], [237.3, 134.7], [295.8, 75.6], [295.8, 134.7], [387.5, 75.6], [445.9, 75.6]];
+const guides = [
+  ...solid.y.map((v) => ({ axis: 'y', v, dash: false })), ...solid.x.map((v) => ({ axis: 'x', v, dash: false })),
+  ...dashed.y.map((v) => ({ axis: 'y', v, dash: true })), ...dashed.x.map((v) => ({ axis: 'x', v, dash: true })),
+];
 ---
 <div class="preloader" data-preloader aria-hidden="true">
-  <div class="mover" data-mover><span class="ghost"><Logo /></span><span class="fill" data-fill><Logo /></span></div>
+  <div class="guides" data-guides>{guides.map((g, i) => <i class:list={[g.axis, g.dash && 'dash']} style={`--v:${g.v};--i:${i}`}></i>)}</div>
+  <div class="mover" data-mover>
+    <svg class="corners" data-corners viewBox="0 0 477 165.6" fill="none">
+      {corners.map(([x, y], i) => <g style={`--i:${i}`}><circle pathLength="1" cx={x} cy={y} r={R} /><path d={`M${x - 5} ${y}h10M${x} ${y - 5}v10`} /></g>)}
+    </svg>
+    <span class="outline" data-outline><Logo /></span>
+    <span class="fill" data-fill><Logo /></span>
+  </div>
 </div>
 <style is:global>
-  .preloader { display: none; position: fixed; inset: 0; z-index: 100; background: var(--grey-800); }
+  .preloader { --w: min(324px, 50vw); --k: calc(var(--w) / 477); display: none; position: fixed; inset: 0; z-index: 100; overflow: hidden; background: var(--grey-800); }
   .preload .preloader { display: block; }
   .preload body { overflow: hidden; }
-  .preloader .mover { position: absolute; inset: 0; margin: auto; width: min(324px, 50vw); height: min(112px, calc(50vw * 28 / 81)); transform-origin: 0 0; animation: logo-in 0.3s ease-out both; }
-  @keyframes logo-in { from { opacity: 0; } }
-  .preloader .mover span { position: absolute; inset: 0; }
-  .preloader svg { width: 100%; height: 100%; }
-  .preloader .ghost { color: var(--grey-700); }
-  .preloader .fill { color: var(--white); clip-path: inset(100% 0 0 0); }
+  .preloader .mover { position: absolute; inset: 0; margin: auto; width: var(--w); height: calc(var(--k) * 165.6); transform-origin: 0 0; }
+  .preloader .mover > * { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .preloader span svg { width: 100%; height: 100%; overflow: visible; }
+
+  /* Guides run across the whole screen, measured from the middle of the logo. */
+  .guides i { position: absolute; background: #3d3d3d; animation: 0.6s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--i) * 0.03s) both; }
+  .guides .y { left: 0; right: 0; height: 1px; top: calc(50% + (var(--v) - 82.8) * var(--k)); transform-origin: 0 0; animation-name: guide-y; }
+  .guides .x { top: 0; bottom: 0; width: 1px; left: calc(50% + (var(--v) - 238.5) * var(--k)); transform-origin: 0 0; animation-name: guide-x; }
+  .guides .dash { background: none; }
+  .guides .dash.y { background: repeating-linear-gradient(90deg, #3a3a3a 0 4px, transparent 4px 8px); }
+  .guides .dash.x { background: repeating-linear-gradient(#3a3a3a 0 4px, transparent 4px 8px); }
+  @keyframes guide-y { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes guide-x { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+  /* Stroke widths are in logo units: about 1px and 1.3px on screen. */
+  .corners { --line: 1.5; stroke: #7a7a7a; stroke-width: var(--line); }
+  .corners circle { stroke-dasharray: 1; animation: draw 0.5s ease-in-out calc(0.35s + var(--i) * 0.03s) both; }
+  .corners path { animation: show 0.2s calc(0.35s + var(--i) * 0.03s) both; }
+  .preloader .outline path { fill: none; stroke: var(--white); stroke-width: 1.9; stroke-dasharray: 1; animation: draw 0.85s cubic-bezier(0.5, 0, 0.2, 1) 0.75s both; }
+  /* The dot of the i is the one red mark, as in the drawings on the site. */
+  .preloader .outline path:last-child { fill: var(--red); stroke: none; transform-box: fill-box; transform-origin: center; animation: dot 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s both; }
+  .preloader .fill { color: var(--white); opacity: 0; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes show { from { opacity: 0; } }
+  @keyframes dot { from { transform: scale(0); } }
+  @media (max-width: 647px) { .corners { --line: 2.4; } .preloader .outline path { stroke-width: 3; } }
 </style>
