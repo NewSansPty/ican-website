@@ -17,6 +17,7 @@ const steps: { icon: Icon; title: string; text: string }[] = [
 ];
 ---
 <Base title="Ican, medical visualisation for operating theatres and hospitals" description="We design and install operating theatre systems, and supply displays for surgery, diagnosis and clinical review across Southern Africa.">
+  <div class="fold">
   <section class="hero hero-long home-hero on-white" data-tone="light"><div class="wrap grid">
     <h1 class="t-display">Leaders in Surgical &amp; Diagnostic Visualisation</h1>
     <p class="intro t-title">We design and install operating theatre systems, and supply displays for surgery, diagnosis and clinical review across Southern Africa.</p>
@@ -24,11 +25,12 @@ const steps: { icon: Icon; title: string; text: string }[] = [
 
   <section class="systems on-black" data-tone="dark"><div class="wrap">
     <div class="list">
-      <h2 class="t-label">Theatre systems and<br />medical displays</h2>
+      <h2 class="t-label">Theatre systems and <br />medical displays</h2>
       <ul class="t-label">{features.map((f) => <li>{f}</li>)}</ul>
     </div>
     <Drawing name="theatre" class="art" label="Line drawing of an operating theatre with a control panel, displays, clock and cabling" />
   </div></section>
+  </div>
 
   <section class="about on-grey" data-tone="light"><div class="wrap">
     <div class="about-top">
@@ -75,15 +77,32 @@ const steps: { icon: Icon; title: string; text: string }[] = [
   </div></section>
 </Base>
 <style>
-  .home-hero { padding-top: 146px; }
-  /* The long title gives the intro room to line up with the menu on a laptop. */
-  @media (min-width: 1200px) { .home-hero h1 { font-size: clamp(54px, calc(54px + (100vw - 1360px) / 14), 64px); line-height: 1.094; } }
+  .fold { --least: 290px; --most: 1000px; }
 
-  .systems .wrap { display: grid; grid-template-columns: 276px minmax(0, 1016px); justify-content: space-between; gap: 48px; padding-block: 67px 72px; align-items: end; }
-  .list { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; }
-  .list li { border-top: 1px solid var(--line-dark); padding: 12px 0; }
-  @media (max-width: 1099px) { .systems .wrap { grid-template-columns: 1fr; } .systems :global(.art) { order: -1; } .list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } }
-  @media (max-width: 699px) { .systems .wrap { padding-block: 48px; gap: 40px; } .list { grid-template-columns: 1fr; gap: 28px; } .systems :global(.art) { margin-inline: calc(var(--margin) * -0.6); } }
+  /* The drawing takes the height that is left, next to or above the list. */
+  .systems .wrap { height: 100%; display: grid; grid-template-columns: 276px minmax(0, 1016px); grid-template-rows: minmax(0, 1fr); justify-content: space-between; gap: 48px; padding-block: clamp(26px, 7svh, 67px); }
+  .systems :global(.art) { min-height: 0; }
+  .systems :global(.art svg) { height: 100%; }
+  .list { display: flex; flex-direction: column; justify-content: space-between; }
+  .list li { border-top: 1px solid var(--line-dark); padding: clamp(6px, 1.4svh, 12px) 0; }
+  @media (max-width: 1279px) { .systems .wrap { grid-template-columns: 200px minmax(0, 1fr); gap: 36px; } }
+  @media (max-width: 899px) {
+    .fold { --least: 480px; --most: calc(620px + 46vw); }
+    .systems .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 36px; padding-block: 40px; }
+    .systems :global(.art) { order: -1; }
+    .list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  }
+  /* On a phone the list gives its height to the drawing. */
+  @media (max-width: 699px) {
+    .fold { --least: 248px; --most: calc(500px + 50vw); }
+    .systems .wrap { gap: 20px; padding-block: 20px; }
+    .systems :global(.art) { margin-inline: calc(var(--margin) * -0.6); }
+    .list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .list h2 br { display: none; }
+    .list h2, .list ul { font: 500 13px/17px var(--font); }
+    .list ul { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; color: var(--grey-300); }
+    .list li { border: 0; padding: 0; }
+  }
 
   .about .wrap { padding-block: var(--band) 112px; }
   .about-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: end; padding-bottom: 64px; border-bottom: 1px solid var(--line-light); }

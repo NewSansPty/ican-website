@@ -9,9 +9,11 @@ const intro = 'A 49.5 inch touch panel for theatre controls, video and calls.';
 // Facts from Ican's Ally specification, last updated on 11 February 2026.
 ---
 <Base title="Ally, Ican" description={intro}>
+  <div class="fold product-fold">
   <ProductHero name="Ally" intro={intro} />
-  <Device drawing="ally" label="Line drawing of Ally" box={[40, 74, 500]} photo="ally" alt="Ally mounted on a theatre wall"
-    notes={[{ text: 'Clock, date and temperature', y: 150 }, { text: '49.5 inch touch screen, also works with gloves', y: 365 }, { text: 'Keyboard tray', y: 660 }]} />
+  <Device drawing="ally" label="Line drawing of Ally" view={[0, 0, 500, 612]} photo="ally" alt="Ally mounted on a theatre wall"
+    notes={[{ text: 'Clock, date and temperature', y: 76 }, { text: '49.5 inch touch screen, also works with gloves', y: 291 }, { text: 'Keyboard tray', y: 586 }]} />
+  </div>
   <Specs product={product} rows={[
     ['Screen', '49.5 inch upright touch screen, 2160 x 3840'],
     ['Controls', 'Lighting, temperature, audio and door lock'],

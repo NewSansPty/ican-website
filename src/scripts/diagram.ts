@@ -15,7 +15,7 @@ const START = 'M404.5 424V440H';
 export function initDiagram() {
   const art = openDrawing('theatre');
   if (!art) return;
-  const { svg, starts, square, bright, light, beat, settle, add } = art;
+  const { pixel, starts, square, bright, light, beat, settle, add } = art;
   const [clockDot, panelDot, screenDot, remoteDot] = art.dots;
   const trace = starts('M742.5 165');
   const key = starts('M397.3 214');
@@ -44,8 +44,8 @@ export function initDiagram() {
       const t = light(gsap.timeline(), screenLines);
       light(t, [trace], { hold: 1.5 });
       return t.fromTo(trace,
-        { attr: { pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1.002 } },
-        { attr: { 'stroke-dashoffset': 0 }, duration: 1.2, ease: 'none', immediateRender: false, onComplete: () => ['pathLength', 'stroke-dasharray', 'stroke-dashoffset'].forEach((a) => trace.removeAttribute(a)) }, 0);
+        { attr: { pathLength: 1, 'stroke-width': pixel(), 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1.002 } },
+        { attr: { 'stroke-dashoffset': 0 }, duration: 1.2, ease: 'none', immediateRender: false, onComplete: () => ['pathLength', 'stroke-width', 'stroke-dasharray', 'stroke-dashoffset'].forEach((a) => trace.removeAttribute(a)) }, 0);
     },
   };
   const remote: Device = {
@@ -59,7 +59,7 @@ export function initDiagram() {
     light(t, [key], { hold: 0.35 }).add(beat(panelDot), 0.15);
     for (const d of [clock, screen, remote]) {
       // 1.5px on every screen, although the drawing itself is scaled.
-      const pulse = add(d.route, { stroke: RED, 'stroke-width': String(Math.min(7, (1.5 * 1017) / (svg.clientWidth || 1017))) }, dotLayer, dotLayer.parentNode!);
+      const pulse = add(d.route, { stroke: RED, 'stroke-width': String(Math.min(7, 1.5 * pixel())) }, dotLayer, dotLayer.parentNode!);
       const length = pulse.getTotalLength();
       const tail = 46;
       pulse.setAttribute('stroke-dasharray', `${tail} ${length + tail}`);

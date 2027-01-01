@@ -13,9 +13,11 @@ const mounts = [
 ].map((m) => ({ ...m, product: { ...product, ...product.options!.find((o) => o.id === m.id)! } }));
 ---
 <Base title="Alex DCP, Ican" description="A theatre control panel with a 32 inch touch screen and a built-in digital clock.">
+  <div class="fold product-fold">
   <ProductHero name="Alex DCP" intro="A theatre control panel with a 32 inch touch screen and a built-in digital clock." />
-  <Device drawing="alex" label="Line drawing of the Alex DCP" box={[40, 74, 500]} photo="alex-surface" alt="Alex DCP, surface mount version"
-    notes={[{ text: 'Integrated digital clock', y: 150 }, { text: '32 inch touch screen', y: 289 }, { text: 'Gas and electrical sockets, surface mount version', y: 520 }]} />
+  <Device drawing="alex" label="Line drawing of the Alex DCP" view={[0, 0, 500, 612]} photo="alex-surface" alt="Alex DCP, surface mount version"
+    notes={[{ text: 'Integrated digital clock', y: 76 }, { text: '32 inch touch screen', y: 215 }, { text: 'Gas and electrical sockets, surface mount version', y: 446 }]} />
+  </div>
   <Specs rows={[
     ['Screen', '32 inch touch screen'], ['Clock', 'Digital, built in'], ['Mounting', 'Recessed or surface mount'],
     ['Sockets', 'Gas and electrical, on the surface mount version'], ['Works with', 'SynClock Call: next patient, soil, tearoom'],

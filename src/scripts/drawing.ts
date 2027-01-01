@@ -66,5 +66,8 @@ export function openDrawing(name: string) {
     io.observe(art);
   };
 
-  return { svg, dots, box, starts, square, bright, light, beat, settle, add, whenReached };
+  /** Drawing units that make one pixel on this screen. */
+  const pixel = () => 1 / (svg.getScreenCTM()?.a || 1);
+
+  return { svg, pixel, dots, box, starts, square, bright, light, beat, settle, add, whenReached };
 }

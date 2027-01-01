@@ -48,8 +48,8 @@ const here = (href: string) => path === href || path.startsWith(href + '/');
   .brand span :global(svg) { width: 100%; height: 100%; }
   /* Until the script masks the two logos, show the one that suits the top of the page. */
   html:not(.ready) .brand-light { display: none; }
-  html:not(.ready):has(main > [data-tone='dark']:first-child) .brand-light { display: block; }
-  html:not(.ready):has(main > [data-tone='dark']:first-child) .brand-dark { display: none; }
+  html:not(.ready):has(main > [data-tone='dark']:first-child, main > .fold > [data-tone='dark']:first-child) .brand-light { display: block; }
+  html:not(.ready):has(main > [data-tone='dark']:first-child, main > .fold > [data-tone='dark']:first-child) .brand-dark { display: none; }
   .brand { view-transition-name: brand; }
   .nav, .burger { view-transition-name: navigation; }
   /* An open panel dims the page. The logo stays above it, all white. */

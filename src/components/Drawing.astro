@@ -1,12 +1,17 @@
 ---
 /** Inlines a line drawing from src/assets/svg so that scripts can animate it (scripts/drawing.ts). */
-interface Props { name: string; class?: string; label?: string }
-const { name, class: cls, label } = Astro.props;
+interface Props { name: string; class?: string; label?: string; /** Part of the drawing to show, in its own units. */ view?: number[] }
+const { name, class: cls, label, view } = Astro.props;
 const files = import.meta.glob<string>('../assets/svg/*.svg', { eager: true, query: '?raw', import: 'default' });
 let svg = files[`../assets/svg/${name}.svg`];
 if (!svg) throw new Error(`No drawing called ${name}.svg in src/assets/svg`);
+if (view) svg = svg.replace(/viewBox="[^"]+"/, `viewBox="${view.join(' ')}"`);
 // Keep ids unique when several drawings share a page.
 svg = svg.replace(/id="([^"]+)"/g, `id="${name}-$1"`).replace(/url\(#([^)]+)\)/g, `url(#${name}-$1)`).replace(/(xlink:)?href="#([^"]+)"/g, `$1href="#${name}-$2"`);
 ---
 <div class:list={['drawing', cls]} data-drawing={name} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} set:html={svg} />
-<style is:global>.drawing svg { width: 100%; height: auto; overflow: visible; }</style>
+<style is:global>
+  .drawing svg { width: 100%; height: auto; overflow: visible; }
+  /* Lines keep their thickness, about 1px, at every size of the drawing. Dashed ones are in the middle of an animation and set their own. */
+  .drawing [stroke]:not([stroke-dasharray]) { vector-effect: non-scaling-stroke; }
+</style>
