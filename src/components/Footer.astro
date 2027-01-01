@@ -52,7 +52,7 @@ const { variant = 'default' } = Astro.props;
   .top { display: grid; grid-template-columns: var(--links-at) 406px 1fr; flex: 1; align-content: start; padding-bottom: 44px; }
   .cta .btn { margin-top: 32px; }
   .details { display: flex; gap: 40px; margin-top: 50px; }
-  .details p { display: grid; gap: 4px; align-content: start; width: 224px; padding-top: 2px; }
+  .details p { display: grid; gap: 4px; align-content: start; justify-items: start; width: 224px; padding-top: 2px; }
   /* Without the invitation the details start the row: the tops of the letters line up with the links. */
   .details:first-child { margin-top: 0; }
   .details:first-child p { padding-top: 7.5px; }
@@ -63,6 +63,7 @@ const { variant = 'default' } = Astro.props;
   .flink { position: relative; display: inline-block; }
   .flink::before { content: ''; position: absolute; inset: -7px 0; }
   .flink :global(.arrow) { position: absolute; left: calc(100% + 10px); top: 50%; margin-top: -7px; opacity: 0; transition: opacity 0.2s; }
+  .details p :global(.arrow) { left: calc(100% + 8px); }
   .main-links :global(.arrow) { width: 20px; height: 20px; margin-top: -9px; }
   .address :global(.arrow) { position: static; display: inline-block; vertical-align: -2px; margin: 0 0 0 8px; }
   .address:hover, .address:focus-visible { color: var(--white); }
