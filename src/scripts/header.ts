@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import type Lenis from 'lenis';
-import { $, $$, reduced } from './env';
+import { $, $$, reduced, wide } from './env';
 
 /**
  * Two logos sit on top of each other, one black and one white. Each is masked
@@ -63,7 +63,7 @@ export function initHeader(lenis?: Lenis) {
     document.documentElement.style.setProperty('--menu-at', `${at.toFixed(2)}px`);
   };
   document.fonts.ready.then(align);
-  matchMedia('(min-width: 900px)').addEventListener('change', align);
+  wide.addEventListener('change', align);
 
   // Menu for tablet and mobile
   const burger = $<HTMLButtonElement>('[data-burger]')!;
@@ -118,5 +118,5 @@ export function initHeader(lenis?: Lenis) {
     toggle(false);
     gsap.getTweensOf(menu).forEach((t) => t.progress(1));
   });
-  matchMedia('(min-width: 900px)').addEventListener('change', () => toggle(false));
+  wide.addEventListener('change', () => toggle(false));
 }

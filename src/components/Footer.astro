@@ -85,7 +85,10 @@ const { variant = 'default' } = Astro.props;
   .dots { flex: none; width: 100%; height: 200px; margin-top: -40px; }
   @media (max-width: 1379px) { .top { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 2.4fr); column-gap: 24px; } .details { flex-wrap: wrap; gap: 24px 32px; } .clock { --links: calc((100% - 48px) * 9 / 11.4 + 48px); } }
   @media (min-width: 700px) and (max-width: 1099px) { .main-links { padding-top: 1px; } .small-links, .details:first-child p { padding-top: 3px; } .details:first-child .address { padding-top: 1px; } }
-  @media (max-width: 899px) {
+  /* Tablets held sideways: the contact details side by side, as on a desktop, so that the footer fits the screen. */
+  @media (--tablet) { .details { flex-wrap: nowrap; gap: 24px; } .details p { width: auto; flex: none; } }
+  @media (--tablet) and (max-height: 740px) { .wrap { padding-top: 112px; } .top { padding-bottom: 24px; } .cta .btn { margin-top: 24px; } .details:not(:first-child) { margin-top: 32px; } .marks { padding-bottom: 23px; } .dots { margin-top: -56px; } }
+  @media (--stacked) {
     .top { grid-template-columns: 1fr 1fr; row-gap: 56px; padding-bottom: 64px; }
     .cta { grid-column: 1 / -1; }
     .clock { width: auto; }

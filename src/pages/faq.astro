@@ -19,7 +19,7 @@ import { faq } from '../data/faq';
   .faq { padding-bottom: 120px; display: grid; gap: var(--clear); grid-template-columns: minmax(0, 1fr); }
   .faq .wrap { width: 100%; }
   /* The questions start where the specification tables start (.split). Long titles wrap early, to keep clear space before the questions. */
-  @media (min-width: 900px) { .split h2 { margin-top: calc(var(--cap) * -1); max-width: 304px; } }
-  @media (min-width: 900px) and (max-width: 1099px) { .split h2 { max-width: 240px; } }
-  @media (max-width: 899px) { .faq { padding-block: 0 72px; gap: 16px; } .split { row-gap: 24px; } .faq :global(.item:first-child) { border-top: 0; } }
+  @media (--wide) { .split h2 { margin-top: calc(var(--cap) * -1); max-width: 304px; } }
+  @media (--wide) and (max-width: 1099px) { .split h2 { max-width: 240px; } }
+  @media (--stacked) { .faq { padding-block: 0 72px; gap: 16px; } .split { row-gap: 24px; } .faq :global(.item:first-child) { border-top: 0; } }
 </style>

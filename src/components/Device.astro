@@ -24,6 +24,6 @@ const [, y, w, h] = view;
   .notes { position: relative; flex: 1; height: var(--tall); }
   .notes p { position: absolute; left: 8px; right: 0; max-width: 224px; transform: translateY(-10px); }
   .device :global(.device-photo) { height: 100%; }
-  @media (max-width: 899px) { .device { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); } .area { margin: 32px var(--margin); } }
+  @media (--stacked) { .device { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); } .area { margin: 32px var(--margin); } }
   @media (max-width: 699px) { .area { margin-block: 16px; } .set { --tall: min(100cqh, calc((100cqw - 120px) * var(--h) / var(--w))); } .notes p { font: 500 13px/16px var(--font); transform: translateY(-8px); } }
 </style>

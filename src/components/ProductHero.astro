@@ -12,6 +12,6 @@ const { name, intro } = Astro.props;
   .product-hero { padding-top: calc(var(--hero-top) - var(--back-gap) - 40px); }
   .grid { margin-top: var(--back-gap); }
   :global(.product-fold) { --least: 296px; --most: calc(264px + 54vw); }
-  @media (max-width: 899px) { :global(.product-fold) { --least: 480px; --most: calc(304px + 180vw); } }
+  @media (--stacked) { :global(.product-fold) { --least: 480px; --most: calc(304px + 180vw); } }
   @media (max-width: 699px) { :global(.product-fold) { --least: 336px; } }
 </style>

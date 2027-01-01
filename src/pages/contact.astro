@@ -88,7 +88,7 @@ const after = [
   .send { padding: 40px 0 0 464px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
   .send p { max-width: 424px; } .send p a { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 1099px) { .row { grid-template-columns: 264px minmax(0, 1fr); } .reason legend { width: 264px; } .reason::after { left: 264px; } .send { padding-left: 264px; } }
-  @media (max-width: 799px) {
+  @media (max-width: 799px), (--portrait) {
     .contact .wrap { padding-block: var(--hero-top) 72px; }
     .row { grid-template-columns: 1fr; } .row > .t-title { padding-block: 24px 0; }
     .reason legend { float: none; width: auto; padding: 0; } .reason .pills { padding: 16px 0 24px; } .reason::after { left: 0; }

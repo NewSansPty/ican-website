@@ -84,16 +84,18 @@ const steps: { icon: Icon; title: string; text: string }[] = [
   .systems :global(.art) { min-height: 0; }
   .systems :global(.art svg) { height: 100%; }
   /* On tall windows the list also starts below the logo's clear space. */
-  @media (min-width: 900px) and (min-height: 760px) { .list { padding-top: calc(var(--clear) - 4px - clamp(24px, round(7svh, 8px), 64px)); } }
+  @media (--wide) and (min-height: 760px) { .list { padding-top: calc(var(--clear) - 4px - clamp(24px, round(7svh, 8px), 64px)); } }
   .list { display: flex; flex-direction: column; justify-content: space-between; }
   .list li { border-top: 1px solid var(--line-dark); padding: clamp(4px, round(1.4svh, 4px), 12px) 0; }
   @media (max-width: 1279px) { .systems .wrap { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; } }
-  @media (max-width: 899px) {
+  @media (--stacked) {
     .fold { --least: 480px; --most: calc(620px + 46vw); }
     .systems .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 40px; padding-block: 40px; }
     .systems :global(.art) { order: -1; }
     .list { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   }
+  /* Tablets held upright: room for the drawing to be as wide as the text. */
+  @media (--portrait) { .fold { --most: calc(704px + 44vw); } }
   /* On a phone the title and the drawing, as wide as the text, share the first screen. The list follows below it.
      ::before holds the height of that first screen open across the first two rows. */
   @media (max-width: 699px) {
@@ -118,7 +120,7 @@ const steps: { icon: Icon; title: string; text: string }[] = [
   .about-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 56px; }
   .about-text .label { align-self: start; margin-top: 8px; }
   .about-text .t-lead { display: grid; gap: 32px; max-width: 640px; }
-  @media (max-width: 899px) { .about .wrap { padding-bottom: var(--band); } .about-top { grid-template-columns: 1fr; gap: 40px; padding-bottom: 48px; } .about-top :global(.pic) { order: -1; } .about-text { grid-template-columns: 1fr; padding-top: 40px; gap: 32px; } }
+  @media (--stacked) { .about .wrap { padding-bottom: var(--band); } .about-top { grid-template-columns: 1fr; gap: 40px; padding-bottom: 48px; } .about-top :global(.pic) { order: -1; } .about-text { grid-template-columns: 1fr; padding-top: 40px; gap: 32px; } }
 
   .card { color: var(--white); overflow: hidden; position: relative; }
   .theatre { background: var(--grey-600); }
@@ -152,6 +154,8 @@ const steps: { icon: Icon; title: string; text: string }[] = [
   .steps li p { margin-top: 12px; max-width: 288px; }
   .pager { display: none; }
   @media (max-width: 1279px) { .steps ul { grid-template-columns: 1fr 1fr; } .steps li { min-height: 344px; } }
+  @media (--tablet) { .steps ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .steps li { min-height: 360px; padding: 24px; } .steps li p { min-height: 84px; } }
+  @media (--tablet) and (max-width: 1099px) { .steps li p { min-height: 112px; } }
   @media (max-width: 699px) { .steps .wrap { padding-block: calc(var(--clear) + 40px) 56px; } .steps ul { display: flex; gap: 16px; margin: 32px calc(var(--margin) * -1) 0; padding-inline: var(--margin); scroll-padding-inline: var(--margin); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .steps ul::-webkit-scrollbar { display: none; }
     .steps li { flex: 0 0 min(304px, 78vw); min-height: 360px; padding: 24px; scroll-snap-align: start; }

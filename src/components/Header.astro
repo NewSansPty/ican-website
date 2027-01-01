@@ -68,6 +68,8 @@ const here = (href: string) => path === href || path.startsWith(href + '/');
   /* An open panel dims the page. The logo stays above it, all white. */
   .dim-page { position: fixed; inset: 0; background: var(--black); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
   .header:has(:global(.sub.is-open)) .dim-page { opacity: 0.7; }
+  /* On a touch screen a tap outside the panel only closes it. */
+  @media (pointer: coarse) { .header:has(:global(.sub.is-open)) .dim-page { pointer-events: auto; } }
   .header:has(:global(.sub.is-open)) .brand-dark { color: var(--white); }
   .nav { position: absolute; top: 20px; right: max(var(--margin), calc((100vw - 1840px) / 2 + var(--margin))); display: flex; gap: 4px; padding: 4px; border-radius: 54px; background: var(--black); color: var(--white); }
   /* One step lighter while the page is dimmed, or the menu would sink into the dark bands. */
@@ -115,7 +117,7 @@ const here = (href: string) => path === href || path.startsWith(href + '/');
   .links .all { border-top: 1px solid var(--line-dark); margin-top: 8px; padding-top: 7px; }
   .menu a:focus-visible, .row:focus-visible { outline-offset: -2px; }
   .menu p { display: flex; flex-wrap: wrap; gap: 16px 32px; }
-  @media (max-width: 899px) { .nav { display: none; } .burger { display: inline-flex; } }
+  @media (--stacked) { .nav { display: none; } .burger { display: inline-flex; } }
   @media (max-width: 699px) { .burger, .nav { top: 16px; } }
-  @media (min-width: 900px) { .menu { display: none; } }
+  @media (--wide) { .menu { display: none; } }
 </style>

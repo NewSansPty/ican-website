@@ -28,6 +28,6 @@ const { items, id, open: first = false } = Astro.props;
   button[aria-expanded='true'] i::after { transform: rotate(0); }
   .panel { overflow: hidden; }
   .panel p { max-width: 680px; padding: 12px 64px 40px 0; }
-  @media (min-width: 900px) and (max-width: 1099px) { .panel p { padding-right: 40px; } }
+  @media (--wide) and (max-width: 1099px) { .panel p { padding-right: 40px; } }
   @media (max-width: 699px) { .panel p { padding-right: 0; padding-top: 4px; } }
 </style>

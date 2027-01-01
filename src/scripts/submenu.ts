@@ -2,6 +2,7 @@ import { $, $$ } from './env';
 
 /**
  * Panels under "Theatre systems" and "Displays". They open on hover and on keyboard focus.
+ * On a touch screen a tap opens the panel, a second tap closes it, and "All ..." in the panel opens the page.
  * Short waits let the cursor cross the other menu item on its way to the panel.
  */
 export function initSubmenus() {
@@ -26,14 +27,24 @@ export function initSubmenus() {
   for (const item of items) {
     const link = $('a', item)!;
     item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') later(item, current ? 180 : 60); });
+    let touch = false;
+    link.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
+    link.addEventListener('click', (e) => {
+      if (!touch) return;
+      touch = false;
+      e.preventDefault();
+      e.stopPropagation();
+      open(item === current ? undefined : item);
+    });
     link.addEventListener('focus', () => { if (link.matches(':focus-visible')) open(item); });
   }
   // Any other menu item closes the panel.
   $$('li:not([data-has-sub]):not([data-sub] li), .btn', nav).forEach((el) => {
-    el.addEventListener('pointerenter', () => later(undefined, 120));
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') later(undefined, 120); });
     el.addEventListener('focusin', () => open());
   });
-  nav.addEventListener('pointerleave', () => later(undefined, 220));
+  nav.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') later(undefined, 220); });
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && current && !nav.contains(e.target as Node)) later(undefined, 60); });
   nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget as Node)) open(); });
   // Links to a part of this page do not load a new one.
   nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) open(); });

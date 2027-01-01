@@ -19,7 +19,11 @@ const shape = src.width / src.height;
 const [rw, rh] = (ratio ?? '1/0').split('/').map(Number);
 const wider = Math.max(1, shape / (rw / rh));
 const fit = (size: string) => tall ? `max(${size}, ${tall} * ${shape.toFixed(3)})` : wider > 1.01 ? `calc(${size} * ${wider.toFixed(3)})` : size;
-const drawn = sizes.split(', ').map((part) => { const [, when = '', size] = part.match(/^(\(.+\) )?(.+)$/)!; return when + fit(size); }).join(', ');
+// A tablet held upright has the stacked layout, whatever its width (styles/breakpoints.mjs).
+const parts = sizes.split(', ');
+const desktop = parts.findIndex((p) => p.startsWith('(min-width: 900px)'));
+if (desktop >= 0) parts.unshift(`(min-width: 900px) and (max-width: 1099px) and (orientation: portrait) ${parts[desktop + 1].replace(/^\(.+\) /, '')}`);
+const drawn = parts.map((part) => { const [, when = '', size] = part.match(/^(\(.+\) )?(.+)$/)!; return when + fit(size); }).join(', ');
 const widths = [480, 640, 800, 960, 1120, 1280, 1600, 2000, 2400, 2880, 3520].filter((w) => w < src.width * 0.95);
 const img = await getImage({ src, widths: [...widths, Math.min(src.width, 3520)], format: 'webp', quality: (quality as Record<string, number>)[name] ?? 82 });
 ---

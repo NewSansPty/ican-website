@@ -1,4 +1,4 @@
-import { $ } from './env';
+import { $, wide } from './env';
 import { dotField } from './dots';
 
 export function initFooter() {
@@ -17,11 +17,10 @@ export function initFooter() {
   const below = 20 - size(5);
   const canvas = $<HTMLCanvasElement>('[data-dots]', footer)!;
   const links = $('[data-small-links]', footer)!;
-  const desktop = matchMedia('(min-width: 900px)');
   dotField(canvas, footer, (w, h) => {
     let step = 20;
     let redX = 0;
-    if (desktop.matches) redX = links.getBoundingClientRect().left - canvas.getBoundingClientRect().left + RED;
+    if (wide.matches) redX = links.getBoundingClientRect().left - canvas.getBoundingClientRect().left + RED;
     else {
       const cols = Math.round(w / step);
       step = w / cols;
